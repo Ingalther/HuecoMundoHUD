@@ -2147,7 +2147,23 @@ def main():
                                  'resource/ui/*/*/*.res', 'resource/ui/*/*/*/*.res', 'scripts/hudlayout.res',
                                  'scripts/hudanimations_manifest.txt'], work)
     print(f'extracted {n} stock files')
+    # The artwork is drawn with Windows fonts (Bahnschrift, Constantia...). Without them (Linux) the pictures the
+    # repository ships stay as they are (the same ones a Windows build draws): materials/ is kept, not redrawn.
+    import art
+    try:
+        art.font(art.SANS, 12)
+        art.font(art.SERIF, 12)
+        have_fonts = True
+    except OSError:
+        have_fonts = False
+    kept = {}  # drawn files outside materials/ that a build without the fonts keeps too
+    if not have_fonts:
+        for rel in ('resource/game.ico',):
+            if os.path.isfile(os.path.join(OUT, rel)):
+                kept[rel] = open(os.path.join(OUT, rel), 'rb').read()
     for entry in HUD_PARTS:  # only the HUD parts: tools/, docs/, README... stay
+        if entry == 'materials' and not have_fonts:
+            continue
         p = os.path.join(OUT, entry)
         if os.path.isdir(p):
             shutil.rmtree(p)
@@ -2275,11 +2291,19 @@ def main():
           f'"chapters"\n{{\n{bgs}\n}}\n"BackgroundMaps"\n{{\n{bgs}\n}}\n')
     write(os.path.join(OUT, 'info.vdf'), f'"{HUD_NAME}"\n{{\n\t"ui_version"\t"3"\n}}\n')
 
-    print('  generating artwork...')
-    pdir = os.path.join(work, 'tex')
-    vpk.extract('tf2_textures', ['materials/vgui/class_portraits/*.vtf', 'materials/vgui/class_sel_sm_*.vtf',
-                                 'materials/sprites/obj_icons/*.vtf', 'materials/hud/objectives_flagpanel*.vtf'], pdir)
-    build_art.build(OUT, portraits=pdir)
+    if have_fonts:
+        print('  generating artwork...')
+        pdir = os.path.join(work, 'tex')
+        vpk.extract('tf2_textures', ['materials/vgui/class_portraits/*.vtf', 'materials/vgui/class_sel_sm_*.vtf',
+                                     'materials/sprites/obj_icons/*.vtf', 'materials/hud/objectives_flagpanel*.vtf'],
+                    pdir)
+        build_art.build(OUT, portraits=pdir)
+    else:
+        print("  artwork: Windows fonts not found, keeping the HUD's own pictures")
+        for rel, data in kept.items():
+            os.makedirs(os.path.dirname(os.path.join(OUT, rel)), exist_ok=True)
+            with open(os.path.join(OUT, rel), 'wb') as f:
+                f.write(data)
     redirect_objective_materials()
     shutil.rmtree(work, ignore_errors=True)
     print('built ->', OUT)
