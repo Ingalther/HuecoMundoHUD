@@ -117,6 +117,17 @@ def retint(val):
 
 
 # ------------------------------------------------------------------ fonts
+# Shipped SIL OFL fonts for Linux (loaded via block-format CustomFontFiles in clientscheme & chatscheme).
+# Windows keeps its existing Bahnschrift / Constantia faces untouched via [$WINDOWS] / [$LINUX] conditionals.
+SHIPPED_FONTS = (
+    ('BarlowSemiCondensed-Regular.ttf', 'Barlow Semi Condensed'),
+    ('BarlowSemiCondensed-Italic.ttf', 'Barlow Semi Condensed'),
+    ('BarlowSemiCondensed-SemiBold.ttf', 'Barlow Semi Condensed SemiBold'),
+    ('BarlowSemiCondensed-SemiBoldItalic.ttf', 'Barlow Semi Condensed SemiBold'),
+    ('BarlowSemiCondensed-Bold.ttf', 'Barlow Semi Condensed'),
+    ('BarlowSemiCondensed-BoldItalic.ttf', 'Barlow Semi Condensed'),
+    ('CrimsonText-Regular.ttf', 'Crimson Text'),
+)
 FONT_REMAP = {
     'tf2 build': 'Bahnschrift SemiBold Condensed',
     'tf2 secondary': 'Bahnschrift SemiCondensed',
@@ -265,7 +276,62 @@ def retint_scheme(src_text):
     base = kv.find(scheme, 'BaseSettings')
     if base is not None:
         kv.setmany(base, **{'Tooltip.TextColor': '226 226 220 255', 'Tooltip.BgColor': '14 15 16 240'})
+    normalize_base(root)
     return kv.dump(root) + '\n'
+
+
+def append_custom_fonts(files):
+    """Append shipped TTFs using the block format {"font" "..." "name" "..."} required by Linux TF2."""
+    nums = [int(e[0]) for e in files if e[0].isdigit()]
+    next_id = max(nums + [0]) + 1
+    for i, (src_fn, fam) in enumerate(SHIPPED_FONTS):
+        blk = [['font', 'resource/fonts/' + src_fn.lower(), None], ['name', fam, None]]
+        files.append([str(next_id + i), blk, None])
+
+
+def add_linux_font_fallbacks(fonts):
+    """Keep Windows Bahnschrift/Constantia untouched ([$WINDOWS]) while pairing shipped SIL OFL faces ([$LINUX])."""
+    for fnt in fonts:
+        if not isinstance(fnt[1], list):
+            continue
+        for sub in fnt[1]:
+            if not isinstance(sub[1], list):
+                continue
+            entries = sub[1]
+            weight = 400
+            for e in entries:
+                if e[0].lower() == 'weight' and not isinstance(e[1], list):
+                    try:
+                        weight = int(e[1])
+                    except ValueError:
+                        pass
+            has_bold_cond = any(x[0].lower() == 'name' and not isinstance(x[1], list)
+                                and x[1].lower() in ('bahnschrift semibold condensed', 'bahnschrift bold condensed')
+                                for x in entries)
+            new_entries = []
+            for e in entries:
+                if e[0].lower() == 'name' and not isinstance(e[1], list) and e[2] is None:
+                    low = e[1].lower()
+                    if low == 'bahnschrift semicondensed':
+                        linux_fam = 'Barlow Semi Condensed' if weight <= 400 else 'Barlow Semi Condensed SemiBold'
+                        new_entries.append([e[0], e[1], '[$WINDOWS]'])
+                        new_entries.append([e[0], linux_fam, '[$LINUX]'])
+                        continue
+                    if low in ('bahnschrift semibold condensed', 'bahnschrift bold condensed'):
+                        new_entries.append([e[0], e[1], '[$WINDOWS]'])
+                        new_entries.append([e[0], 'Barlow Semi Condensed', '[$LINUX]'])
+                        continue
+                    if low == 'constantia':
+                        new_entries.append([e[0], e[1], '[$WINDOWS]'])
+                        new_entries.append([e[0], 'Crimson Text', '[$LINUX]'])
+                        continue
+                elif e[0].lower() == 'weight' and not isinstance(e[1], list) and e[2] is None and has_bold_cond:
+                    if str(e[1]) in ('600', '800'):
+                        new_entries.append([e[0], str(e[1]), '[$WINDOWS]'])
+                        new_entries.append([e[0], '700', '[$LINUX]'])
+                        continue
+                new_entries.append(e)
+            sub[1] = new_entries
 
 
 def build_scheme(src_text):
@@ -331,6 +397,10 @@ def build_scheme(src_text):
     for name, blk in HM_FONTS.items():
         kv.remove(fonts, name)
         fonts.append([name, blk, None])
+    add_linux_font_fallbacks(fonts)
+    files = kv.find(scheme, 'CustomFontFiles')
+    if files is not None:
+        append_custom_fonts(files)
 
     borders = kv.find(scheme, 'Borders')
     changed = 0
@@ -1708,6 +1778,11 @@ def build_chatscheme(src_text, client_text):
     borders = kv.find(scheme, 'Borders')
     kv.remove(borders, 'HM_ChatWell')
     borders.append(['HM_ChatWell', scalable_border('chat_well', 0, 0), None])
+    files = kv.find(scheme, 'CustomFontFiles')
+    if files is None:
+        files = []
+        scheme.append(['CustomFontFiles', files, None])
+    append_custom_fonts(files)
     return kv.dump(root) + '\n'
 
 
@@ -2171,6 +2246,7 @@ def main():
                 patch_menu(root, rel)
                 changed = True
             if changed:
+                normalize_base(root)
                 write(os.path.join(OUT, rel), kv.dump(root) + '\n')
                 shipped += 1
     print(f'  res files shipped: {shipped}')
@@ -2186,6 +2262,10 @@ def main():
     if os.path.exists(ss):  # GameUI dialogs (loading window...) take their colours from here
         write(os.path.join(OUT, 'resource/sourcescheme.res'),
               retint_scheme(open(ss, encoding='utf-8', errors='replace').read()))
+    os.makedirs(os.path.join(OUT, 'resource', 'fonts'), exist_ok=True)
+    for src_fn, _ in SHIPPED_FONTS:
+        shutil.copy(os.path.join(HERE, 'fonts', src_fn), os.path.join(OUT, 'resource', 'fonts', src_fn.lower()))
+    shutil.copy(os.path.join(HERE, 'fonts', 'OFL.txt'), os.path.join(OUT, 'resource', 'fonts', 'ofl.txt'))
     write(os.path.join(OUT, 'scripts/hudanimations_hm.txt'), ANIMS + ANIMS_HITMARKER + ANIMS_MENU)
     write(os.path.join(OUT, 'scripts/hudanimations_manifest.txt'),
           'hudanimations_manifest\n{\n\t"file"\t\t"scripts/hudanimations.txt"\n'
@@ -2250,8 +2330,17 @@ def remove_other_copies(keep):
             print('removed another copy of the HUD (two copies mix their files) ->', p)
 
 
+def normalize_base(node):
+    """Lowercase #base include paths and convert backslashes for Linux case-sensitive filesystems."""
+    for ent in node:
+        if ent[0].lower() == '#base' and isinstance(ent[1], str):
+            ent[1] = ent[1].replace('\\', '/').lower()
+
+
 def set_desktop_icon(ico):
-    """Point the Steam desktop shortcut at the HUD's icon (original line kept as a comment)."""
+    """Point the Steam desktop shortcut at the HUD's icon (Windows only)."""
+    if os.name != 'nt':
+        return
     url = os.path.join(os.path.expanduser('~'), 'Desktop', 'Team Fortress 2.url')
     if not os.path.exists(url):
         return

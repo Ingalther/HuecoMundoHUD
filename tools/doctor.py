@@ -154,7 +154,18 @@ def move_out(path):
 
 def tf2_running():
     if os.name != 'nt':
-        return []
+        found = []
+        if os.path.isdir('/proc'):
+            for pid in os.listdir('/proc'):
+                if not pid.isdigit():
+                    continue
+                try:
+                    comm = open(f'/proc/{pid}/comm', encoding='utf-8', errors='replace').read().strip()
+                except OSError:
+                    continue
+                if comm in ('tf_linux64', 'hl2_linux') and comm not in found:
+                    found.append(comm)
+        return found
     try:
         out = subprocess.run(['tasklist', '/FO', 'CSV', '/NH'], capture_output=True, text=True, errors='replace',
                              timeout=20).stdout.lower()

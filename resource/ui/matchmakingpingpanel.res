@@ -1,5 +1,5 @@
 // Hueco Mundo HUD - made by Ingalther. Licence: CC BY-NC-SA 4.0 (credit required, no selling).
-#base "MatchMakingDashboardSidePanel.res"
+#base "matchmakingdashboardsidepanel.res"
 "Resource/UI/MatchMakingPingPanel.res"
 {
 	"PingPanel"

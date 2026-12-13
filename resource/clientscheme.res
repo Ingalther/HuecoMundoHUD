@@ -664,7 +664,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"24"
 				"tall_lodef"		"80"
 				"weight"		"500"
@@ -674,7 +675,8 @@
 			}
 			"2"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"32"
 				"tall_hidef"		"120"
 				"weight"		"500"
@@ -684,7 +686,8 @@
 			}
 			"3"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"44"
 				"weight"		"500"
 				"additive"		"0"
@@ -693,7 +696,8 @@
 			}
 			"4"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"48"
 				"weight"		"500"
 				"additive"		"0"
@@ -702,7 +706,8 @@
 			}
 			"5"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"24"
 				"weight"		"500"
 				"additive"		"0"
@@ -713,7 +718,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"44"
 				"tall_lodef"		"52"
 				"weight"		"500"
@@ -725,7 +731,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"35"
 				"tall_lodef"		"40"
 				"weight"		"500"
@@ -737,7 +744,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"36"
 				"tall_hidef"		"48"
 				"weight"		"500"
@@ -749,7 +757,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"30"
 				"weight"		"500"
 				"additive"		"0"
@@ -760,7 +769,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"30"
 				"weight"		"500"
 				"additive"		"0"
@@ -771,7 +781,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"24"
 				"tall_lodef"		"28"
 				"weight"		"500"
@@ -783,7 +794,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"24"
 				"weight"		"500"
 				"yres"		"1 1199"
@@ -792,7 +804,8 @@
 			}
 			"2"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"10"
 				"weight"		"500"
 				"additive"		"0"
@@ -803,7 +816,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"24"
 				"weight"		"500"
 				"additive"		"0"
@@ -814,7 +828,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"18"
 				"weight"		"500"
 				"additive"		"0"
@@ -825,7 +840,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"18"
 				"tall_hidef"		"24"
 				"tall_lodef"		"18"
@@ -838,7 +854,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"18"
 				"tall_hidef"		"24"
 				"tall_lodef"		"20"
@@ -851,7 +868,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"14"
 				"tall_lodef"		"16"
 				"weight"		"500"
@@ -863,7 +881,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"16"
 				"weight"		"500"
 				"additive"		"0"
@@ -874,7 +893,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"14"
 				"weight"		"500"
 				"additive"		"0"
@@ -885,7 +905,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"14"
 				"weight"		"500"
 				"additive"		"0"
@@ -897,7 +918,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"11"
 				"weight"		"500"
 				"additive"		"0"
@@ -908,7 +930,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"11"
 				"weight"		"500"
 				"additive"		"0"
@@ -920,7 +943,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"11"
 				"weight"		"500"
 				"additive"		"0"
@@ -931,7 +955,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"4"
 				"weight"		"500"
 				"additive"		"0"
@@ -942,7 +967,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"10"
 				"weight"		"500"
 				"additive"		"0"
@@ -953,7 +979,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"16"
 				"weight"		"500"
 				"additive"		"0"
@@ -964,7 +991,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"9"
 				"weight"		"0"
 				"additive"		"0"
@@ -975,7 +1003,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"9"
 				"weight"		"0"
 				"additive"		"0"
@@ -986,7 +1015,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"6"
 				"weight"		"0"
 				"additive"		"0"
@@ -997,7 +1027,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"12"
 				"tall_hidef"		"14"
 				"tall_lodef"		"16"
@@ -1010,7 +1041,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"11"
 				"weight"		"500"
 				"additive"		"0"
@@ -1085,7 +1117,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"18"
 				"tall_hidef"		"24"
 				"tall_lodef"		"18"
@@ -1098,7 +1131,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"16"
 				"tall_hidef"		"22"
 				"tall_lodef"		"22"
@@ -1158,7 +1192,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"15"
 				"weight"		"700"
 				"antialias"		"1"
@@ -1168,7 +1203,8 @@
 			}
 			"2"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"15" [$WIN32]
 				"tall"		"21" [$X360]
 				"weight"		"700"
@@ -1179,7 +1215,8 @@
 			}
 			"3"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"18"
 				"weight"		"900"
 				"antialias"		"1"
@@ -1188,7 +1225,8 @@
 			}
 			"4"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"21"
 				"weight"		"900"
 				"antialias"		"1"
@@ -1197,7 +1235,8 @@
 			}
 			"5"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"24"
 				"weight"		"1000"
 				"antialias"		"1"
@@ -1355,7 +1394,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"24"
 				"antialias"		"1"
 				"weight"		"500"
@@ -1365,7 +1405,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"11"
 				"tall_lodef"		"14"
 				"antialias"		"1"
@@ -1376,7 +1417,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"12"
 				"antialias"		"1"
 				"weight"		"500"
@@ -1399,7 +1441,8 @@
 		{
 			"1"
 			{
-				"name"		"Constantia"
+				"name"		"Constantia" [$WINDOWS]
+				"name"		"Crimson Text" [$LINUX]
 				"tall"		"28"
 				"tall_lodef"		"48"
 				"tall_hidef"		"48"
@@ -1414,7 +1457,8 @@
 		{
 			"1"
 			{
-				"name"		"Constantia"
+				"name"		"Constantia" [$WINDOWS]
+				"name"		"Crimson Text" [$LINUX]
 				"tall"		"40"
 				"tall_lodef"		"48"
 				"tall_hidef"		"48"
@@ -1429,7 +1473,8 @@
 		{
 			"1"
 			{
-				"name"		"Constantia"
+				"name"		"Constantia" [$WINDOWS]
+				"name"		"Crimson Text" [$LINUX]
 				"tall"		"24"
 				"tall_lodef"		"36"
 				"tall_hidef"		"36"
@@ -1442,7 +1487,8 @@
 		{
 			"1"
 			{
-				"name"		"Constantia"
+				"name"		"Constantia" [$WINDOWS]
+				"name"		"Crimson Text" [$LINUX]
 				"tall"		"14" [!$OSX]
 				"tall"		"15" [$OSX]
 				"tall_lodef"		"32"
@@ -1480,7 +1526,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"10"
 				"tall_hidef"		"12"
 				"tall_lodef"		"14"
@@ -1493,7 +1540,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"14"
 				"weight"		"500"
 				"range"		"0x0000 0x007F"
@@ -1505,7 +1553,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"20"
 				"weight"		"500"
 				"range"		"0x0000 0x007F"
@@ -1517,7 +1566,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"20"
 				"tall_hidef"		"24"
 				"tall_lodef"		"24"
@@ -1531,7 +1581,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"14"
 				"weight"		"500"
 				"range"		"0x0000 0x007F"
@@ -1543,7 +1594,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"20"
 				"weight"		"500"
 				"range"		"0x0000 0x007F"
@@ -1555,7 +1607,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"34"
 				"tall_hidef"		"38"
 				"tall_lodef"		"38"
@@ -1569,7 +1622,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"36"
 				"tall_hidef"		"48"
 				"weight"		"500"
@@ -1581,7 +1635,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"52"
 				"tall_lodef"		"80"
 				"range"		"0x0000 0x00FF"
@@ -1591,7 +1646,8 @@
 			}
 			"2"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"72"
 				"tall_hidef"		"120"
 				"range"		"0x0000 0x00FF"
@@ -1601,7 +1657,8 @@
 			}
 			"3"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"100"
 				"range"		"0x0000 0x00FF"
 				"weight"		"400"
@@ -1610,7 +1667,8 @@
 			}
 			"4"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"140"
 				"range"		"0x0000 0x00FF"
 				"weight"		"400"
@@ -1619,7 +1677,8 @@
 			}
 			"5"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"180"
 				"range"		"0x0000 0x00FF"
 				"weight"		"400"
@@ -1631,7 +1690,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"36"
 				"weight"		"500"
 				"range"		"0x0000 0x007F"
@@ -1643,7 +1703,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"14"
 				"weight"		"400"
 				"additive"		"0"
@@ -1654,7 +1715,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"20"
 				"weight"		"400"
 				"additive"		"0"
@@ -1665,7 +1727,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"14"
 				"weight"		"400"
 				"additive"		"0"
@@ -1676,7 +1739,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"10"
 				"weight"		"400"
 				"additive"		"0"
@@ -1687,7 +1751,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"7"
 				"weight"		"400"
 				"additive"		"0"
@@ -1698,7 +1763,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"10"
 				"tall_hidef"		"12"
 				"tall_lodef"		"14"
@@ -1754,7 +1820,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"15"
 				"weight"		"700"
 				"yres"		"480 599"
@@ -1762,7 +1829,8 @@
 			}
 			"2"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"16"
 				"weight"		"700"
 				"yres"		"600 767"
@@ -1770,7 +1838,8 @@
 			}
 			"3"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"18"
 				"weight"		"700"
 				"yres"		"768 1023"
@@ -1778,7 +1847,8 @@
 			}
 			"4"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"25"
 				"weight"		"700"
 				"yres"		"1024 1199"
@@ -1786,7 +1856,8 @@
 			}
 			"5"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"30"
 				"weight"		"700"
 				"yres"		"1200 10000"
@@ -1797,7 +1868,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"10"
 				"weight"		"700"
 				"yres"		"480 599"
@@ -1805,7 +1877,8 @@
 			}
 			"2"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"10"
 				"weight"		"700"
 				"yres"		"600 767"
@@ -1813,7 +1886,8 @@
 			}
 			"3"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"13"
 				"weight"		"700"
 				"yres"		"768 1023"
@@ -1821,7 +1895,8 @@
 			}
 			"4"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"14"
 				"weight"		"700"
 				"yres"		"1024 1199"
@@ -1829,7 +1904,8 @@
 			}
 			"5"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"15"
 				"weight"		"700"
 				"yres"		"1200 10000"
@@ -1852,7 +1928,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"14"
 				"tall_lodef"		"18"
 				"range"		"0x0000 0x00FF"
@@ -1865,7 +1942,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"12"
 				"weight"		"500"
 				"range"		"0x0000 0x017F"
@@ -1877,7 +1955,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"8"
 				"weight"		"500"
 				"range"		"0x0000 0x017F"
@@ -1927,7 +2006,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"36"
 				"tall_lodef"		"28"
 				"weight"		"500"
@@ -1937,7 +2017,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"30"
 				"tall_lodef"		"22"
 				"weight"		"500"
@@ -1947,7 +2028,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"28"
 				"tall_lodef"		"24"
 				"weight"		"500"
@@ -1975,7 +2057,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"22"
 				"weight"		"500"
 			}
@@ -1984,7 +2067,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"18"
 				"weight"		"500"
 			}
@@ -2022,7 +2106,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"36"
 				"weight"		"500"
 				"additive"		"0"
@@ -2033,7 +2118,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"11"
 				"weight"		"600"
 				"additive"		"0"
@@ -2044,7 +2130,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"18"
 				"weight"		"400"
 				"additive"		"0"
@@ -2128,7 +2215,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"8"
 				"weight"		"500"
 				"additive"		"0"
@@ -2139,7 +2227,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"9"
 				"weight"		"500"
 				"additive"		"0"
@@ -2150,7 +2239,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"12"
 				"weight"		"500"
 				"additive"		"0"
@@ -2161,7 +2251,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"18"
 				"weight"		"500"
 				"additive"		"0"
@@ -2172,7 +2263,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"7"
 				"weight"		"500"
 				"additive"		"0"
@@ -2193,7 +2285,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"8"
 				"weight"		"500"
 				"additive"		"0"
@@ -2204,7 +2297,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"11"
 				"weight"		"500"
 				"additive"		"0"
@@ -2215,7 +2309,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"14"
 				"weight"		"500"
 				"additive"		"0"
@@ -2226,7 +2321,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"9"
 				"weight"		"500"
 				"additive"		"0"
@@ -2237,7 +2333,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"9"
 				"weight"		"500"
 				"blur"		"3"
@@ -2384,7 +2481,8 @@
 		{
 			"1"
 			{
-				"name"		"Constantia"
+				"name"		"Constantia" [$WINDOWS]
+				"name"		"Crimson Text" [$LINUX]
 				"tall"		"20"
 				"antialias"		"1"
 				"custom"		"1" [$OSX]
@@ -2395,7 +2493,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"10"
 				"weight"		"400"
 				"yres"		"480 599"
@@ -2404,7 +2503,8 @@
 			}
 			"2"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"14"
 				"weight"		"400"
 				"additive"		"0"
@@ -2413,7 +2513,8 @@
 			}
 			"3"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"22"
 				"weight"		"400"
 				"additive"		"0"
@@ -2425,7 +2526,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"10"
 				"weight"		"400"
 				"yres"		"480 599"
@@ -2435,7 +2537,8 @@
 			}
 			"2"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"14"
 				"weight"		"400"
 				"additive"		"0"
@@ -2445,7 +2548,8 @@
 			}
 			"3"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"22"
 				"weight"		"400"
 				"additive"		"0"
@@ -2458,7 +2562,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"10"
 				"weight"		"800"
 				"yres"		"480 599"
@@ -2467,7 +2572,8 @@
 			}
 			"2"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"14"
 				"weight"		"800"
 				"additive"		"0"
@@ -2476,7 +2582,8 @@
 			}
 			"3"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"18"
 				"weight"		"800"
 				"additive"		"0"
@@ -2488,7 +2595,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"13"
 				"weight"		"400"
 				"additive"		"0"
@@ -2499,7 +2607,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"16"
 				"weight"		"400"
 				"additive"		"0"
@@ -2510,7 +2619,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"12"
 				"weight"		"400"
 				"additive"		"0"
@@ -2611,7 +2721,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"11"
 				"weight"		"500"
 				"additive"		"0"
@@ -2675,7 +2786,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"11"
 				"weight"		"500"
 				"additive"		"0"
@@ -2686,7 +2798,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"14"
 				"weight"		"500"
 				"additive"		"0"
@@ -2697,7 +2810,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"18"
 				"tall_hidef"		"24"
 				"tall_lodef"		"18"
@@ -2710,7 +2824,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"24"
 				"weight"		"500"
 				"additive"		"0"
@@ -2721,7 +2836,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"18"
 				"tall_hidef"		"24"
 				"tall_lodef"		"20"
@@ -2734,7 +2850,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"14"
 				"weight"		"500"
 				"additive"		"0"
@@ -2745,7 +2862,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"24"
 				"weight"		"500"
 				"additive"		"0"
@@ -2756,7 +2874,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"15"
 				"weight"		"500"
 				"range"		"0x0000 0x007F"
@@ -2768,7 +2887,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"9"
 				"weight"		"400"
 				"additive"		"0"
@@ -2779,7 +2899,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"11"
 				"weight"		"500"
 				"antialias"		"1"
@@ -2789,7 +2910,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"11"
 				"weight"		"500"
 				"blur"		"3"
@@ -2801,7 +2923,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"12"
 				"weight"		"500"
 				"additive"		"0"
@@ -2874,9 +2997,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"40"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -2888,9 +3013,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"40"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -2902,9 +3029,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"18"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -2916,9 +3045,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift Bold Condensed"
+				"name"		"Bahnschrift Bold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"21"
-				"weight"		"800"
+				"weight"		"800" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -2930,9 +3061,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift Bold Condensed"
+				"name"		"Bahnschrift Bold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"32"
-				"weight"		"800"
+				"weight"		"800" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -2944,9 +3077,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"13"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -2956,9 +3091,11 @@
 			}
 			"2"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"16"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -2968,9 +3105,11 @@
 			}
 			"3"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"20"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -2980,9 +3119,11 @@
 			}
 			"4"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"21"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -2992,9 +3133,11 @@
 			}
 			"5"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"22"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3004,9 +3147,11 @@
 			}
 			"6"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"23"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3016,9 +3161,11 @@
 			}
 			"7"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"24"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3028,9 +3175,11 @@
 			}
 			"8"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"26"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3040,9 +3189,11 @@
 			}
 			"9"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"28"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3052,9 +3203,11 @@
 			}
 			"10"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"28"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3064,9 +3217,11 @@
 			}
 			"11"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"29"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3076,9 +3231,11 @@
 			}
 			"12"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"32"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3088,9 +3245,11 @@
 			}
 			"13"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"36"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3100,9 +3259,11 @@
 			}
 			"14"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"40"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3112,9 +3273,11 @@
 			}
 			"15"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"54"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3127,7 +3290,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"8"
 				"weight"		"400"
 				"additive"		"0"
@@ -3141,7 +3305,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"12"
 				"weight"		"400"
 				"additive"		"0"
@@ -3155,7 +3320,8 @@
 		{
 			"1"
 			{
-				"name"		"Constantia"
+				"name"		"Constantia" [$WINDOWS]
+				"name"		"Crimson Text" [$LINUX]
 				"tall"		"20"
 				"weight"		"400"
 				"additive"		"0"
@@ -3169,9 +3335,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"40"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"0"
@@ -3183,9 +3351,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"26"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3197,9 +3367,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"40"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3211,9 +3383,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"21"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3225,9 +3399,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"42"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3239,9 +3415,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"19"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3253,9 +3431,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"16"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3267,9 +3447,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"20"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3281,9 +3463,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"32"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3295,9 +3479,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"16"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3309,9 +3495,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"13"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1"
@@ -3323,9 +3511,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"17"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"0"
@@ -3337,7 +3527,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"11"
 				"weight"		"400"
 				"additive"		"0"
@@ -3351,9 +3542,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"10"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"0"
@@ -3365,9 +3558,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"12"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"0"
@@ -3379,7 +3574,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"10"
 				"weight"		"500"
 				"additive"		"0"
@@ -3393,9 +3589,11 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiBold Condensed"
+				"name"		"Bahnschrift SemiBold Condensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"14"
-				"weight"		"600"
+				"weight"		"600" [$WINDOWS]
+				"weight"		"700" [$LINUX]
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"0"
@@ -6443,5 +6641,40 @@
 		"15"		"resource/linux_fonts/LiberationSans-Bold.ttf"
 		"16"		"resource/linux_fonts/LiberationMono-Regular.ttf"
 		"17"		"resource/linux_fonts/FiraSans-Regular.ttf"
+		"18"
+		{
+			"font"		"resource/fonts/barlowsemicondensed-regular.ttf"
+			"name"		"Barlow Semi Condensed"
+		}
+		"19"
+		{
+			"font"		"resource/fonts/barlowsemicondensed-italic.ttf"
+			"name"		"Barlow Semi Condensed"
+		}
+		"20"
+		{
+			"font"		"resource/fonts/barlowsemicondensed-semibold.ttf"
+			"name"		"Barlow Semi Condensed SemiBold"
+		}
+		"21"
+		{
+			"font"		"resource/fonts/barlowsemicondensed-semibolditalic.ttf"
+			"name"		"Barlow Semi Condensed SemiBold"
+		}
+		"22"
+		{
+			"font"		"resource/fonts/barlowsemicondensed-bold.ttf"
+			"name"		"Barlow Semi Condensed"
+		}
+		"23"
+		{
+			"font"		"resource/fonts/barlowsemicondensed-bolditalic.ttf"
+			"name"		"Barlow Semi Condensed"
+		}
+		"24"
+		{
+			"font"		"resource/fonts/crimsontext-regular.ttf"
+			"name"		"Crimson Text"
+		}
 	}
 }

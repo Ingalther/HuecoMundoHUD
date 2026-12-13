@@ -608,36 +608,6 @@
 			}
 		}
 	}
-	"HM_Card_HM_TeamBlu"
-	{
-		"ControlName"		"ImagePanel"
-		"fieldName"		"HM_Card_HM_TeamBlu"
-		"xpos"		"c38"
-		"ypos"		"c91"
-		"zpos"		"5"
-		"wide"		"46"
-		"tall"		"23"
-		"visible"		"1"
-		"enabled"		"1"
-		"scaleImage"		"1"
-		"image"		"replay/thumbnails/hm/team_tag_blu"
-		"mouseinputenabled"		"0"
-	}
-	"HM_Card_HM_TeamRed"
-	{
-		"ControlName"		"ImagePanel"
-		"fieldName"		"HM_Card_HM_TeamRed"
-		"xpos"		"c90"
-		"ypos"		"c91"
-		"zpos"		"5"
-		"wide"		"46"
-		"tall"		"23"
-		"visible"		"1"
-		"enabled"		"1"
-		"scaleImage"		"1"
-		"image"		"replay/thumbnails/hm/team_tag_red"
-		"mouseinputenabled"		"0"
-	}
 	"HM_TeamBluCard"
 	{
 		"ControlName"		"ImagePanel"

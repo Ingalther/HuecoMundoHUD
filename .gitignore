@@ -1,6 +1,12 @@
 __pycache__/
 *.pyc
+# the bot's token, virtualenv and case database on the VDS
+discord/bot/.env
+discord/bot/venv/
+discord/bot/modbot.db
 # update.bat's install check (tools/doctor.py) writes this next to it
 hm_report.txt
 # HUD Settings > METERS: the pick update.bat's build keeps (tools/build.py METERS_FILE)
 hm_meters.txt
+tools/.venv/
+*.sound.cache

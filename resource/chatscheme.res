@@ -252,7 +252,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"15"
 				"weight"		"700"
 				"yres"		"480 599"
@@ -260,7 +261,8 @@
 			}
 			"2"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"16"
 				"weight"		"700"
 				"yres"		"600 767"
@@ -268,7 +270,8 @@
 			}
 			"3"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"18"
 				"weight"		"700"
 				"yres"		"768 1023"
@@ -276,7 +279,8 @@
 			}
 			"4"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"25"
 				"weight"		"700"
 				"yres"		"1024 1199"
@@ -284,7 +288,8 @@
 			}
 			"5"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
 				"tall"		"30"
 				"weight"		"700"
 				"yres"		"1200 10000"
@@ -295,7 +300,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed"
+				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
+				"name"		"Barlow Semi Condensed" [$LINUX]
 				"tall"		"8"
 				"weight"		"400"
 				"additive"		"0"
@@ -740,5 +746,40 @@
 		"14"		"resource/linux_fonts/LiberationSans-Regular.ttf"
 		"15"		"resource/linux_fonts/LiberationSans-Bold.ttf"
 		"16"		"resource/linux_fonts/LiberationMono-Regular.ttf"
+		"17"
+		{
+			"font"		"resource/fonts/barlowsemicondensed-regular.ttf"
+			"name"		"Barlow Semi Condensed"
+		}
+		"18"
+		{
+			"font"		"resource/fonts/barlowsemicondensed-italic.ttf"
+			"name"		"Barlow Semi Condensed"
+		}
+		"19"
+		{
+			"font"		"resource/fonts/barlowsemicondensed-semibold.ttf"
+			"name"		"Barlow Semi Condensed SemiBold"
+		}
+		"20"
+		{
+			"font"		"resource/fonts/barlowsemicondensed-semibolditalic.ttf"
+			"name"		"Barlow Semi Condensed SemiBold"
+		}
+		"21"
+		{
+			"font"		"resource/fonts/barlowsemicondensed-bold.ttf"
+			"name"		"Barlow Semi Condensed"
+		}
+		"22"
+		{
+			"font"		"resource/fonts/barlowsemicondensed-bolditalic.ttf"
+			"name"		"Barlow Semi Condensed"
+		}
+		"23"
+		{
+			"font"		"resource/fonts/crimsontext-regular.ttf"
+			"name"		"Crimson Text"
+		}
 	}
 }

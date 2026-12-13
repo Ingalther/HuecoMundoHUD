@@ -1,5 +1,5 @@
 // Hueco Mundo HUD - made by Ingalther. Licence: CC BY-NC-SA 4.0 (credit required, no selling).
-#base "LobbyContainerFrame.res"
+#base "lobbycontainerframe.res"
 "Resource/UI/LobbyContainerFrame_Comp.res"
 {
 	"StartPartyButton"
