@@ -198,14 +198,16 @@
 	"TFCharacterImage"
 	{
 		"fieldName"		"TFCharacterImage"
-		"xpos"		"c-250"
-		"ypos"		"-80"
-		"zpos"		"-99"
-		"wide"		"0"
-		"tall"		"0"
-		"visible"		"0"
+		"xpos"		"0"
+		"ypos"		"0"
+		"zpos"		"-201"
+		"wide"		"f0"
+		"tall"		"f0"
+		"visible"		"1"
 		"enabled"		"1"
 		"scaleImage"		"1"
+		"image"		"../console/background_huecomundo_widescreen"
+		"mouseinputenabled"		"0"
 	}
 	"RankModelPanel"
 	{
@@ -3050,6 +3052,7 @@
 		"enabled"		"1"
 		"image"		"loadout_bottom_gradient"
 		"tileImage"		"1"
+		"mouseinputenabled"		"0"
 	}
 	"FooterLine"
 	{

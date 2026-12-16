@@ -6676,5 +6676,20 @@
 			"font"		"resource/fonts/crimsontext-regular.ttf"
 			"name"		"Crimson Text"
 		}
+		"25"
+		{
+			"font"		"resource/fonts/crimsontext-bold.ttf"
+			"name"		"Crimson Text"
+		}
+		"26"
+		{
+			"font"		"resource/fonts/crimsontext-italic.ttf"
+			"name"		"Crimson Text"
+		}
+		"27"
+		{
+			"font"		"resource/fonts/crimsontext-bolditalic.ttf"
+			"name"		"Crimson Text"
+		}
 	}
 }

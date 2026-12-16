@@ -165,6 +165,7 @@
 		"enabled"		"1"
 		"image"		"loadout_bottom_gradient"
 		"tileImage"		"1"
+		"mouseinputenabled"		"0"
 	}
 	"FooterLine"
 	{

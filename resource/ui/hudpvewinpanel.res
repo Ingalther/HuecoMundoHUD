@@ -51,6 +51,7 @@
 			"PaintBackgroundType"		"2"
 			"fgcolor_override"		"black"
 			"bgcolor_override"		"91 122 142 200"
+			"zpos"		"-1"
 		}
 		"WinningTeamLabel"
 		{

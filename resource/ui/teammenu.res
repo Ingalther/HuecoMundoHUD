@@ -382,6 +382,7 @@
 		"image"		"replay/thumbnails/hm/footer"
 		"tileImage"		"1"
 		"PaintBackgroundType"		"0"
+		"mouseinputenabled"		"0"
 	}
 	"BlueCount"
 	{

@@ -127,6 +127,9 @@ SHIPPED_FONTS = (
     ('BarlowSemiCondensed-Bold.ttf', 'Barlow Semi Condensed'),
     ('BarlowSemiCondensed-BoldItalic.ttf', 'Barlow Semi Condensed'),
     ('CrimsonText-Regular.ttf', 'Crimson Text'),
+    ('CrimsonText-Bold.ttf', 'Crimson Text'),         # bold and italic titles drew in the regular face
+    ('CrimsonText-Italic.ttf', 'Crimson Text'),
+    ('CrimsonText-BoldItalic.ttf', 'Crimson Text'),
 )
 FONT_REMAP = {
     'tf2 build': 'Bahnschrift SemiBold Condensed',
@@ -2101,7 +2104,10 @@ def patch_menu(root, rel):
             chip = chips.get(name[name.find('numberlabel') + len('numberlabel'):])
             if chip:
                 kv.setmany(ent[1], **dict(zip(BOX, chip)))
-            kv.setmany(ent[1], zpos=5, border='HM_KeyChip', paintborder=1)
+            # the stock labels name a font no scheme defines (HudMenuNumberFont, falling back to a tiny Default) and
+            # draw dull (grey over their colour): a real font, dark on the chip, centred
+            kv.setmany(ent[1], zpos=5, border='HM_KeyChip', paintborder=1, font='HM_Menu', dulltext=0, brighttext=0,
+                       fgcolor='10 10 12 255', textAlignment='center')
 
 
 def patch_disguise_status(root):
@@ -2137,6 +2143,11 @@ def patch_cp_progress(root):
 
 
 def main():
+    import doctor
+    running = doctor.tf2_running()
+    if running:  # Windows locks the files TF2 has open: deleting them halfway would leave a broken HUD
+        sys.exit(f"TF2 is still running ({', '.join(running)}). Close it, then run the update again. "
+                 'Nothing was changed.')
     install = '--install' in sys.argv
     if not os.path.isfile(os.path.join(vpk.TF, 'tf2_misc_dir.vpk')):  # update.bat shows this and stops
         sys.exit(f"TF2's game files are not in {vpk.TF}\n"
@@ -2262,6 +2273,11 @@ def main():
                 patch_menu(root, rel)
                 changed = True
             if changed:
+                silence_other_health_warnings(root, rel)
+                shadows_behind(root)
+                footer_clicks_through(root)
+                if rel == 'resource/ui/mainmenuoverride.res':
+                    fill_wide_menu(root)
                 normalize_base(root)
                 write(os.path.join(OUT, rel), kv.dump(root) + '\n')
                 shipped += 1
@@ -2290,6 +2306,11 @@ def main():
     write(os.path.join(OUT, 'scripts/chapterbackgrounds.txt'),
           f'"chapters"\n{{\n{bgs}\n}}\n"BackgroundMaps"\n{{\n{bgs}\n}}\n')
     write(os.path.join(OUT, 'info.vdf'), f'"{HUD_NAME}"\n{{\n\t"ui_version"\t"3"\n}}\n')
+    # the main menu's class picture (TFCharacterImage, fill_wide_menu) shows the scene stretched behind it: the game
+    # picks that picture from this file
+    write(os.path.join(OUT, 'scripts/characterbackgrounds.txt'),
+          '"CharacterBackgrounds"\n{\n\t"hm_fill"\n\t{\n\t\t"image"\t"../console/background_huecomundo_widescreen"\n'
+          '\t\t"weight"\t"1"\n\t}\n}\n')
 
     if have_fonts:
         print('  generating artwork...')
@@ -2324,7 +2345,81 @@ def main():
                 elif os.path.exists(src):
                     shutil.copy(src, os.path.join(dst, entry))
         print('installed ->', dst)
+        clear_sound_cache(dst)
         set_desktop_icon(os.path.join(dst, 'resource', 'game.ico'))
+
+
+def silence_other_health_warnings(root, rel):
+    """The health panels inside other screens (target ID, match status, killcam, disguise, spectator...) are the
+    game's CTFHudPlayerHealth too: with HealthDeathWarning they fired HudHealthDyingPulse for someone else's low
+    health, flashing your own counter (and their healthy one stopped your own warning). Only your own warns now."""
+    if rel == 'resource/ui/hudplayerhealth.res':
+        return
+    for ent in kv.walk(root):
+        if not isinstance(ent[1], list):
+            continue
+        blk = ent[1]
+        ctrl = (kv.get(blk, 'ControlName') or '').lower()
+        fld = (kv.get(blk, 'fieldName') or '').lower()
+        if kv.get(blk, 'HealthDeathWarning') is not None or ctrl == 'ctfspectatorguihealth' or fld == 'spectatorguihealth':
+            kv.set(blk, 'HealthDeathWarning', '0.0')
+
+
+def shadows_behind(root):
+    """A label's drop shadow (its twin named ...Dropshadow) one step behind the label."""
+    for blk in [root] + [ent[1] for ent in kv.walk(root) if isinstance(ent[1], list)]:
+        for e in blk:
+            if not isinstance(e[1], list) or not e[0].lower().endswith('dropshadow'):
+                continue
+            main = kv.find(blk, e[0][:-len('dropshadow')])
+            if main is None:
+                continue
+            try:
+                z = int(float(kv.get(main, 'zpos', 0)))
+                if int(float(kv.get(e[1], 'zpos', 0))) >= z:
+                    kv.set(e[1], 'zpos', z - 1)
+            except ValueError:
+                pass
+
+
+def footer_clicks_through(root):
+    """The menus' footer bands (ShadedBar, BackgroundFooter) sit over the bottom of the screen: they no longer take
+    the clicks meant for what is under them."""
+    for ent in kv.walk(root):
+        if isinstance(ent[1], list) and ent[0] in ('ShadedBar', 'BackgroundFooter'):
+            kv.set(ent[1], 'mouseinputenabled', 0)
+
+
+def fill_wide_menu(root):
+    """The main menu's scene is 16:9, right-aligned at the screen's height: wider screens (21:9) were black to its
+    left. The class picture's panel (unused, and hidden by the game in a game like the scene) shows the scene
+    stretched over the whole screen behind it (scripts/characterbackgrounds.txt names the picture)."""
+    body = kv.find(root, 'Resource/UI/MainMenuOverride.res')
+    blk = kv.find(body, 'TFCharacterImage') if body is not None else None
+    if blk is None:
+        return
+    blk[:] = [e for e in blk if not isinstance(e[1], list)]
+    kv.setmany(blk, xpos=0, ypos=0, zpos=-201, wide='f0', tall='f0', visible=1, enabled=1, scaleImage=1,
+               image='../console/background_huecomundo_widescreen', mouseinputenabled=0)
+
+
+def clear_sound_cache(dst):
+    """TF2 keeps the start of a mod's sounds in .sound.cache files; stale ones play changed sounds broken. They go
+    (in the installed HUD, wherever update.bat ran from, and any named after the HUD beside it) and TF2 writes fresh
+    ones."""
+    found = []
+    for base in {os.path.normcase(os.path.abspath(p)) for p in (dst, OUT)}:
+        for d, _, files in os.walk(base):
+            found += [os.path.join(d, f) for f in files if f.lower().endswith('.sound.cache')]
+    custom = os.path.dirname(os.path.abspath(dst))
+    if os.path.isdir(custom):
+        found += [os.path.join(custom, f) for f in os.listdir(custom)
+                  if f.lower().startswith(HUD_NAME.lower()) and f.lower().endswith('.sound.cache')]
+    for f in found:
+        try:
+            os.remove(f)
+        except OSError:
+            pass
 
 
 def is_our_install(path):

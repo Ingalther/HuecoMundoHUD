@@ -86,6 +86,7 @@
 		"visible"		"1"
 		"enabled"		"1"
 		"image"		"replay/thumbnails/hm/footer"
+		"mouseinputenabled"		"0"
 	}
 	"FooterLine"
 	{

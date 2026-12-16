@@ -1,0 +1,9 @@
+// Hueco Mundo HUD - made by Ingalther. Licence: CC BY-NC-SA 4.0 (credit required, no selling).
+"CharacterBackgrounds"
+{
+	"hm_fill"
+	{
+		"image"	"../console/background_huecomundo_widescreen"
+		"weight"	"1"
+	}
+}

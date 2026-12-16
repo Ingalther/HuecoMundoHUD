@@ -69,7 +69,7 @@
 		"fgcolor"		"Black"
 		"xpos"		"60"
 		"ypos"		"6"
-		"zpos"		"3"
+		"zpos"		"2"
 		"wide"		"360"
 		"tall"		"38"
 		"autoResize"		"0"
