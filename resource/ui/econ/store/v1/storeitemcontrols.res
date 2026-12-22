@@ -59,5 +59,6 @@
 			"image"		"store_cart"
 			"scaleImage"		"1"
 		}
+		"fgcolor"		"200 200 196 255"
 	}
 }

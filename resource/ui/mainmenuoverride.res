@@ -66,6 +66,7 @@
 					"enabled"		"1"
 					"scaleImage"		"1"
 				}
+				"fgcolor"		"200 200 196 255"
 			}
 		}
 		"SaxxySettings"
@@ -791,6 +792,7 @@
 				"image"		"close_button"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"MOTD_HeaderIcon"
 		{
@@ -956,6 +958,7 @@
 			"defaultBgColor_override"		"40 41 41 255"
 			"armedFgColor_override"		"208 209 209 255"
 			"depressedFgColor_override"		"208 209 209 255"
+			"fgcolor"		"208 209 209 255"
 		}
 		"MOTD_PrevButton"
 		{
@@ -1138,6 +1141,7 @@
 				"image"		"replay/thumbnails/hm/blank"
 			}
 			"actionsignallevel"		"2"
+			"fgcolor"		"0 0 0 0"
 		}
 		"HM_Card_HM_LayoutCentered"
 		{
@@ -1230,6 +1234,7 @@
 				"image"		"replay/thumbnails/hm/blank"
 			}
 			"actionsignallevel"		"2"
+			"fgcolor"		"0 0 0 0"
 		}
 		"HM_Card_HM_LayoutMinmode"
 		{
@@ -1336,6 +1341,7 @@
 			"depressedFgColor_override"		"8 9 10 255"
 			"sound_depressed"		"UI/buttonclick.wav"
 			"sound_released"		"UI/buttonclickrelease.wav"
+			"fgcolor"		"226 226 220 255"
 		}
 		"HM_Char2D"
 		{
@@ -1363,6 +1369,7 @@
 			"depressedFgColor_override"		"8 9 10 255"
 			"sound_depressed"		"UI/buttonclick.wav"
 			"sound_released"		"UI/buttonclickrelease.wav"
+			"fgcolor"		"226 226 220 255"
 		}
 		"HM_PopupNote3"
 		{
@@ -1440,6 +1447,7 @@
 				"image"		"replay/thumbnails/hm/blank"
 			}
 			"actionsignallevel"		"2"
+			"fgcolor"		"0 0 0 0"
 		}
 		"HM_Card_HM_MetersCenter"
 		{
@@ -1551,6 +1559,7 @@
 				"image"		"replay/thumbnails/hm/blank"
 			}
 			"actionsignallevel"		"2"
+			"fgcolor"		"0 0 0 0"
 		}
 		"HM_Card_HM_MetersUnder"
 		{
@@ -1643,6 +1652,7 @@
 				"image"		"replay/thumbnails/hm/blank"
 			}
 			"actionsignallevel"		"2"
+			"fgcolor"		"0 0 0 0"
 		}
 		"HM_Card_HM_MetersSide"
 		{
@@ -1735,6 +1745,7 @@
 				"image"		"replay/thumbnails/hm/blank"
 			}
 			"actionsignallevel"		"2"
+			"fgcolor"		"0 0 0 0"
 		}
 		"HM_Card_HM_MetersSideRows"
 		{
@@ -1854,6 +1865,7 @@
 			"depressedFgColor_override"		"8 9 10 255"
 			"sound_depressed"		"UI/buttonclick.wav"
 			"sound_released"		"UI/buttonclickrelease.wav"
+			"fgcolor"		"226 226 220 255"
 		}
 		"HM_Fix0Desc"
 		{
@@ -1913,6 +1925,7 @@
 			"depressedFgColor_override"		"8 9 10 255"
 			"sound_depressed"		"UI/buttonclick.wav"
 			"sound_released"		"UI/buttonclickrelease.wav"
+			"fgcolor"		"226 226 220 255"
 		}
 		"HM_Fix1Desc"
 		{
@@ -1972,6 +1985,7 @@
 			"depressedFgColor_override"		"8 9 10 255"
 			"sound_depressed"		"UI/buttonclick.wav"
 			"sound_released"		"UI/buttonclickrelease.wav"
+			"fgcolor"		"226 226 220 255"
 		}
 		"HM_Fix2Desc"
 		{
@@ -2031,6 +2045,7 @@
 			"depressedFgColor_override"		"8 9 10 255"
 			"sound_depressed"		"UI/buttonclick.wav"
 			"sound_released"		"UI/buttonclickrelease.wav"
+			"fgcolor"		"226 226 220 255"
 		}
 		"HM_Fix3Desc"
 		{
@@ -2090,6 +2105,7 @@
 			"depressedFgColor_override"		"8 9 10 255"
 			"sound_depressed"		"UI/buttonclick.wav"
 			"sound_released"		"UI/buttonclickrelease.wav"
+			"fgcolor"		"226 226 220 255"
 		}
 		"HM_Fix4Desc"
 		{
@@ -2149,6 +2165,7 @@
 			"depressedFgColor_override"		"8 9 10 255"
 			"sound_depressed"		"UI/buttonclick.wav"
 			"sound_released"		"UI/buttonclickrelease.wav"
+			"fgcolor"		"226 226 220 255"
 		}
 		"HM_Fix5Desc"
 		{
@@ -2246,6 +2263,7 @@
 				"image"		"close_button"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"Notifications_TitleLabel"
 		{
@@ -2358,6 +2376,7 @@
 				"enabled"		"1"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 	}
 	"CompetitiveAccessInfoPanel"
@@ -2694,6 +2713,7 @@
 				"defaultFgColor_override"		"200 200 196 255"
 				"armedFgColor_override"		"208 209 209 255"
 				"depressedFgColor_override"		"226 226 220 255"
+				"fgcolor"		"200 200 196 255"
 			}
 			"LeaveSafeModeButton"
 			{
@@ -2727,6 +2747,7 @@
 				"defaultFgColor_override"		"200 200 196 255"
 				"armedFgColor_override"		"208 209 209 255"
 				"depressedFgColor_override"		"226 226 220 255"
+				"fgcolor"		"200 200 196 255"
 			}
 			"Explanation"
 			{
@@ -2794,6 +2815,7 @@
 		"defaultFgColor_override"		"200 200 196 255"
 		"armedFgColor_override"		"208 209 209 255"
 		"depressedFgColor_override"		"226 226 220 255"
+		"fgcolor"		"200 200 196 255"
 	}
 	"ReportPlayerButton"
 	{
@@ -2854,6 +2876,7 @@
 				"scaleImage"		"1"
 				"proportionaltoparent"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 	}
 	"CallVoteButton"
@@ -2915,6 +2938,7 @@
 				"scaleImage"		"1"
 				"proportionaltoparent"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 	}
 	"MutePlayersButton"
@@ -2976,6 +3000,7 @@
 				"scaleImage"		"1"
 				"proportionaltoparent"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 	}
 	"RequestCoachButton"
@@ -3037,6 +3062,7 @@
 				"scaleImage"		"1"
 				"proportionaltoparent"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 	}
 	"BackgroundFooter"
@@ -3119,6 +3145,7 @@
 		"depressedFgColor_override"		"46 214 140 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"image_armedcolor"		"46 214 140 255"
+		"fgcolor"		"196 198 194 255"
 	}
 	"StoreHasNewItemsImage"
 	{
@@ -3186,6 +3213,7 @@
 		"depressedFgColor_override"		"46 214 140 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"image_armedcolor"		"46 214 140 255"
+		"fgcolor"		"196 198 194 255"
 	}
 	"SettingsButtonSDK"
 	{
@@ -3329,6 +3357,7 @@
 		"depressedFgColor_override"		"46 214 140 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"image_armedcolor"		"46 214 140 255"
+		"fgcolor"		"196 198 194 255"
 	}
 	"TF2SettingsButton"
 	{
@@ -3383,6 +3412,7 @@
 		"depressedFgColor_override"		"46 214 140 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"image_armedcolor"		"46 214 140 255"
+		"fgcolor"		"196 198 194 255"
 	}
 	"NewUserForumsButton"
 	{
@@ -3481,6 +3511,7 @@
 		"depressedFgColor_override"		"46 214 140 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"image_armedcolor"		"46 214 140 255"
+		"fgcolor"		"196 198 194 255"
 	}
 	"CommentaryButton"
 	{
@@ -3621,6 +3652,7 @@
 		"depressedFgColor_override"		"46 214 140 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"image_armedcolor"		"46 214 140 255"
+		"fgcolor"		"196 198 194 255"
 	}
 	"ReplayButton"
 	{
@@ -3675,6 +3707,7 @@
 		"depressedFgColor_override"		"46 214 140 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"image_armedcolor"		"46 214 140 255"
+		"fgcolor"		"196 198 194 255"
 	}
 	"ReportBugButton"
 	{
@@ -3866,6 +3899,7 @@
 		"image_drawcolor"		"150 152 150 255"
 		"image_armedcolor"		"46 214 140 255"
 		"pinCorner"		"0"
+		"fgcolor"		"196 198 194 255"
 	}
 	"HM_ServerBrowserButton"
 	{

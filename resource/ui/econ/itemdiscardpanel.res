@@ -364,6 +364,7 @@
 				"image"		"close_button"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"PositionLabel"
 		{
@@ -426,6 +427,7 @@
 				"image"		"blog_forward"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 	}
 	"DiscardButtonExplanation"
@@ -528,6 +530,7 @@
 				"image"		"close_button"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"PrevButton"
 		{
@@ -572,6 +575,7 @@
 				"image"		"blog_back"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"PositionLabel"
 		{
@@ -634,6 +638,7 @@
 				"image"		"blog_forward"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 	}
 	"DeleteButtonExplanation"
@@ -735,6 +740,7 @@
 				"image"		"close_button"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"PrevButton"
 		{
@@ -779,6 +785,7 @@
 				"image"		"blog_back"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"PositionLabel"
 		{

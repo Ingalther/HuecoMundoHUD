@@ -391,6 +391,7 @@
 					"image"		"glyph_options"
 					"scaleImage"		"1"
 				}
+				"fgcolor"		"200 200 196 255"
 			}
 			"CloseButton"
 			{
@@ -437,6 +438,7 @@
 					"image"		"close_button"
 					"scaleImage"		"1"
 				}
+				"fgcolor"		"200 200 196 255"
 			}
 		}
 		"JoinPartyLobbyContainer"
@@ -579,6 +581,7 @@
 				"image"		"glyph_quit"
 				"drawcolor_override"		"TanLight"
 			}
+			"fgcolor"		"TanLight"
 		}
 		"DisconnectButton"
 		{
@@ -634,6 +637,7 @@
 				"image"		"glyph_disconnect"
 				"drawcolor_override"		"TanLight"
 			}
+			"fgcolor"		"TanLight"
 		}
 		"ResumeButton"
 		{
@@ -686,6 +690,7 @@
 				"image"		"icon_resume"
 				"drawcolor_override"		"TanLight"
 			}
+			"fgcolor"		"TanLight"
 		}
 		"FindAGameButton"
 		{
@@ -740,6 +745,7 @@
 				"image"		"glyph_multiplayer"
 				"drawcolor_override"		"TanLight"
 			}
+			"fgcolor"		"226 226 220 255"
 		}
 	}
 }

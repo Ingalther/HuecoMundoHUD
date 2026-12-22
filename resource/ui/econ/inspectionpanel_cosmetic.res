@@ -70,6 +70,7 @@
 				"defaultFgColor_override"		"100 101 101 255"
 				"armedFgColor_override"		"109 110 110 255"
 				"depressedFgColor_override"		"209 210 210 255"
+				"fgcolor"		"100 101 101 255"
 			}
 			"RotateRightButton"
 			{
@@ -96,6 +97,7 @@
 				"defaultFgColor_override"		"100 101 101 255"
 				"armedFgColor_override"		"109 110 110 255"
 				"depressedFgColor_override"		"209 210 210 255"
+				"fgcolor"		"100 101 101 255"
 			}
 			"ZoomButton"
 			{
@@ -671,6 +673,7 @@
 		"defaultFgColor_override"		"100 101 101 255"
 		"armedFgColor_override"		"109 110 110 255"
 		"depressedFgColor_override"		"209 210 210 255"
+		"fgcolor"		"100 101 101 255"
 	}
 	"IconsMoveRightButton"
 	{
@@ -698,6 +701,7 @@
 		"defaultFgColor_override"		"100 101 101 255"
 		"armedFgColor_override"		"109 110 110 255"
 		"depressedFgColor_override"		"209 210 210 255"
+		"fgcolor"		"100 101 101 255"
 	}
 	"ClassUsageMouseoverLabel"
 	{

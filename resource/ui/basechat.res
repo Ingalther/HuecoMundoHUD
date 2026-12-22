@@ -57,6 +57,7 @@
 		"defaultFgColor_override"		"8 9 10 255"
 		"armedFgColor_override"		"8 9 10 255"
 		"depressedFgColor_override"		"226 226 220 255"
+		"fgcolor"		"8 9 10 255"
 	}
 	"HudChatHistory"
 	{

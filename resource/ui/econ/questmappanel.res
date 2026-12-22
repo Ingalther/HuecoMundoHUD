@@ -208,6 +208,7 @@
 					"image"		"close_button"
 					"scaleImage"		"1"
 				}
+				"fgcolor"		"200 200 196 255"
 			}
 			"PowerSwitchButton"
 			{
@@ -438,6 +439,7 @@
 					"image"		"glyph_workshop_edit"
 					"scaleImage"		"1"
 				}
+				"fgcolor"		"200 200 196 255"
 			}
 			"ScreenBorder"
 			{
@@ -700,6 +702,7 @@
 							"defaultBgColor_override"		"StoreGreen"
 							"armedBgColor_override"		"CreditsGreen"
 							"depressedBgColor_override"		"CreditsGreen"
+							"fgcolor"		"TanLight"
 						}
 					}
 					"IntroStage1"

@@ -838,6 +838,7 @@
 			"visible"		"0"
 			"image"		"replay/thumbnails/hm/blank"
 		}
+		"fgcolor"		"0 0 0 0"
 	}
 	"HM_Card_HM_JoinBlue"
 	{
@@ -897,6 +898,7 @@
 			"visible"		"0"
 			"image"		"replay/thumbnails/hm/blank"
 		}
+		"fgcolor"		"0 0 0 0"
 	}
 	"HM_Card_HM_JoinRed"
 	{
@@ -956,6 +958,7 @@
 			"visible"		"0"
 			"image"		"replay/thumbnails/hm/blank"
 		}
+		"fgcolor"		"0 0 0 0"
 	}
 	"HM_Card_HM_JoinAuto"
 	{
@@ -1015,6 +1018,7 @@
 			"visible"		"0"
 			"image"		"replay/thumbnails/hm/blank"
 		}
+		"fgcolor"		"0 0 0 0"
 	}
 	"HM_Card_HM_JoinSpec"
 	{

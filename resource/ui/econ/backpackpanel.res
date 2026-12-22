@@ -437,6 +437,7 @@
 		"depressedFgColor_override"		"8 9 10 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"disabledfgcolor2_override"		"96 98 98 255"
+		"fgcolor"		"226 226 220 255"
 	}
 	"DragToPrevPageButton"
 	{
@@ -470,6 +471,7 @@
 		"depressedFgColor_override"		"8 9 10 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"disabledfgcolor2_override"		"96 98 98 255"
+		"fgcolor"		"226 226 220 255"
 	}
 	"CancelApplyToolButton"
 	{
@@ -504,6 +506,7 @@
 		"depressedFgColor_override"		"8 9 10 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"disabledfgcolor2_override"		"96 98 98 255"
+		"fgcolor"		"226 226 220 255"
 	}
 	"ShowExplanationsButton"
 	{
@@ -538,6 +541,7 @@
 		"depressedFgColor_override"		"8 9 10 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"disabledfgcolor2_override"		"96 98 98 255"
+		"fgcolor"		"226 226 220 255"
 	}
 	"StartExplanation"
 	{
@@ -639,6 +643,7 @@
 				"image"		"close_button"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"PositionLabel"
 		{
@@ -701,6 +706,7 @@
 				"image"		"blog_forward"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 	}
 	"PagesExplanation"
@@ -803,6 +809,7 @@
 				"image"		"close_button"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"PrevButton"
 		{
@@ -847,6 +854,7 @@
 				"image"		"blog_back"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"PositionLabel"
 		{
@@ -909,6 +917,7 @@
 				"image"		"blog_forward"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 	}
 	"ContextExplanation"
@@ -1011,6 +1020,7 @@
 				"image"		"close_button"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"PrevButton"
 		{
@@ -1055,6 +1065,7 @@
 				"image"		"blog_back"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"NextButton"
 		{
@@ -1099,6 +1110,7 @@
 				"image"		"blog_forward"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"PositionLabel"
 		{
@@ -1219,6 +1231,7 @@
 				"image"		"close_button"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"PrevButton"
 		{
@@ -1263,6 +1276,7 @@
 				"image"		"blog_back"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"NextButton"
 		{
@@ -1307,6 +1321,7 @@
 				"image"		"blog_forward"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"PositionLabel"
 		{
@@ -1426,6 +1441,7 @@
 				"image"		"close_button"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"PrevButton"
 		{
@@ -1470,6 +1486,7 @@
 				"image"		"blog_back"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 		"PositionLabel"
 		{

@@ -400,6 +400,7 @@
 				"image"		"close_button"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 	}
 	"ItemOptionsPanel"
@@ -606,6 +607,7 @@
 				"image"		"close_button"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 	}
 	"HM_TeamBluCard"
@@ -650,6 +652,7 @@
 		"sound_depressed"		"UI/buttonclick.wav"
 		"sound_released"		"UI/buttonclickrelease.wav"
 		"sound_armed"		"UI/buttonrollover.wav"
+		"fgcolor"		"226 226 220 255"
 	}
 	"HM_TeamRedCard"
 	{
@@ -693,6 +696,7 @@
 		"sound_depressed"		"UI/buttonclick.wav"
 		"sound_released"		"UI/buttonclickrelease.wav"
 		"sound_armed"		"UI/buttonrollover.wav"
+		"fgcolor"		"226 226 220 255"
 	}
 	"HM_TeamPreviewNote"
 	{

@@ -683,6 +683,7 @@
 			"defaultFgColor_override"		"200 200 196 255"
 			"armedFgColor_override"		"208 209 209 255"
 			"depressedFgColor_override"		"226 226 220 255"
+			"fgcolor"		"200 200 196 255"
 		}
 		"ShowServersButton"
 		{
@@ -713,6 +714,7 @@
 			"defaultFgColor_override"		"200 200 196 255"
 			"armedFgColor_override"		"208 209 209 255"
 			"depressedFgColor_override"		"226 226 220 255"
+			"fgcolor"		"200 200 196 255"
 		}
 		"OptionsButton"
 		{
@@ -948,6 +950,7 @@
 					"image"		"close_button"
 					"scaleImage"		"1"
 				}
+				"fgcolor"		"200 200 196 255"
 			}
 		}
 	}

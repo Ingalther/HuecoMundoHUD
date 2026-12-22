@@ -158,6 +158,7 @@
 				"image"		"close_button"
 				"scaleImage"		"1"
 			}
+			"fgcolor"		"200 200 196 255"
 		}
 	}
 }

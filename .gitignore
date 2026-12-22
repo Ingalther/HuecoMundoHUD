@@ -10,3 +10,10 @@ hm_report.txt
 hm_meters.txt
 tools/.venv/
 *.sound.cache
+# the build's list of the HUD's files, its work folder and its lock (tools/safe.py), and files of the player's that
+# were where the HUD needs its own
+hud_files.txt
+hud_update_tmp/
+hud_update.lock
+*.yours
+*.yours[0-9]

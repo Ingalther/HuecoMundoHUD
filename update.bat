@@ -27,12 +27,11 @@ git checkout -f -B %BRANCH% origin/%BRANCH% && goto pull || goto nofiles
 if errorlevel 1 goto nofiles
 
 :pull
-rem Local differences in the HUD parts (resource, scripts, materials, info.vdf) are reset first so they
-rem cannot block the pull; nothing is lost, step 2 rebuilds them. Older versions kept them in huecomundo-hud.
-git checkout -- resource scripts materials info.vdf 2>nul
-git clean -fdq -- resource scripts materials cfg huecomundo-hud 2>nul
-git checkout -- huecomundo-hud 2>nul
 git fetch origin %BRANCH% || goto nofetch
+rem Downloaded: now local changes to the HUD's own files are undone so they cannot block the update; step 2
+rem rebuilds them. Files of the player's own in those folders are not git's and stay.
+git checkout -- resource scripts materials info.vdf 2>nul
+rem ---------------------------------------------------------------------------------------------------------------------------
 rem Git now swaps this file.
 git reset -q --hard origin/%BRANCH% && goto build || goto nofiles
 if errorlevel 1 goto nofiles

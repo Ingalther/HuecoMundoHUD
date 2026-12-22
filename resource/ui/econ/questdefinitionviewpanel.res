@@ -46,6 +46,7 @@
 			"image"		"glyph_workshop_edit"
 			"scaleImage"		"1"
 		}
+		"fgcolor"		"200 200 196 255"
 	}
 	"CloseButton"
 	{
@@ -93,6 +94,7 @@
 			"scaleImage"		"1"
 			"proportionaltoparent"		"1"
 		}
+		"fgcolor"		"200 200 196 255"
 	}
 	"TitleLabel"
 	{

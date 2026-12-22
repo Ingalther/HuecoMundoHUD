@@ -75,6 +75,7 @@
 			"image"		"close_button"
 			"scaleImage"		"1"
 		}
+		"fgcolor"		"200 200 196 255"
 	}
 	"TitleLabel"
 	{
@@ -191,5 +192,6 @@
 		"defaultBgColor_override"		"40 41 41 255"
 		"armedFgColor_override"		"208 209 209 255"
 		"depressedFgColor_override"		"208 209 209 255"
+		"fgcolor"		"208 209 209 255"
 	}
 }

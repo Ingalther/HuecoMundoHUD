@@ -121,5 +121,6 @@
 		"depressedFgColor_override"		"8 9 10 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"disabledfgcolor2_override"		"96 98 98 255"
+		"fgcolor"		"226 226 220 255"
 	}
 }

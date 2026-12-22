@@ -287,6 +287,7 @@
 		"depressedFgColor_override"		"8 9 10 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"disabledfgcolor2_override"		"96 98 98 255"
+		"fgcolor"		"226 226 220 255"
 	}
 	"OnlyAllowUniqueQuality"
 	{
@@ -340,6 +341,7 @@
 		"depressedFgColor_override"		"8 9 10 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"disabledfgcolor2_override"		"96 98 98 255"
+		"fgcolor"		"226 226 220 255"
 	}
 	"ShowSelection"
 	{
@@ -374,6 +376,7 @@
 		"depressedFgColor_override"		"8 9 10 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"disabledfgcolor2_override"		"96 98 98 255"
+		"fgcolor"		"226 226 220 255"
 	}
 	"PrevPageButton"
 	{
@@ -407,6 +410,7 @@
 		"depressedFgColor_override"		"8 9 10 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"disabledfgcolor2_override"		"96 98 98 255"
+		"fgcolor"		"226 226 220 255"
 	}
 	"CurPageLabel"
 	{
@@ -458,6 +462,7 @@
 		"depressedFgColor_override"		"8 9 10 255"
 		"selectedFgColor_override"		"255 255 255 255"
 		"disabledfgcolor2_override"		"96 98 98 255"
+		"fgcolor"		"226 226 220 255"
 	}
 	"mouseoveritempanel"
 	{

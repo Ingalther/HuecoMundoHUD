@@ -16,11 +16,11 @@ What it looks at:
 import datetime
 import os
 import re
-import shutil
 import struct
 import subprocess
 import sys
 
+import kv
 import vpk
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -102,13 +102,13 @@ def vpk_files(path):
 def is_hud_folder(path, files):
     if files & HUD_MARKERS:
         return True
-    vdf = os.path.join(path, 'info.vdf')
-    return os.path.isfile(vdf) and 'ui_version' in open(vdf, encoding='utf-8', errors='replace').read().lower()
+    _, block = kv.root(os.path.join(path, 'info.vdf'))
+    return block is not None and kv.get(block, 'ui_version') is not None
 
 
 def is_this_hud(path):
-    vdf = os.path.join(path, 'info.vdf')
-    return os.path.isfile(vdf) and HUD_NAME in open(vdf, encoding='utf-8', errors='replace').read()
+    """A folder of this HUD: its info.vdf's root key is the HUD's name (a word in another mod's comment is not)."""
+    return kv.root(os.path.join(path, 'info.vdf'))[0] == HUD_NAME
 
 
 def entries():
@@ -124,32 +124,50 @@ def entries():
 
 
 def companions(path):
-    """A VPK's other files: its numbered archives (when split) and the sound cache the game writes next to it."""
+    """A folder's or VPK's other files: a VPK's numbered archives (when split), and the sound cache the game writes
+    next to either (<name>.sound.cache). Nothing else that merely starts with the name: abc.othermod.vpk beside a
+    folder abc is a mod of its own."""
     folder, name = os.path.split(path)
+    is_vpk = name.lower().endswith('.vpk')
     stem = re.sub(r'(_dir)?\.vpk$', '', name, flags=re.I)
     out = []
     for other in os.listdir(folder):
         o = other.lower()
-        if other != name and (re.fullmatch(re.escape(stem.lower()) + r'_\d{3}\.vpk', o)
-                              or o.startswith(name.lower() + '.')):
+        if other == name:
+            continue
+        if (is_vpk and re.fullmatch(re.escape(stem.lower()) + r'_\d{3}\.vpk', o)) or o == name.lower() + '.sound.cache':
             out.append(os.path.join(folder, other))
     return out
 
 
 def move_out(path):
-    """Moves a folder or VPK (with its companions) into tf/custom_disabled, under a free name."""
+    """Moves a folder or VPK (with its companions) into tf/custom_disabled, under a free name. Each by one rename on
+    the same drive, so a folder moves whole or not at all (a copy and delete stopped by a file held open would leave
+    it split between the two places); when one cannot be moved, those moved go back and OSError is raised: all as
+    it was."""
     os.makedirs(DISABLED, exist_ok=True)
     moved = []
-    for src in [path] + companions(path):
-        name = os.path.basename(src)
-        dst, n = os.path.join(DISABLED, name), 2
-        while os.path.exists(dst):
-            stem, ext = os.path.splitext(name) if os.path.isfile(src) else (name, '')
-            dst = os.path.join(DISABLED, f'{stem} ({n}){ext}')
-            n += 1
-        shutil.move(src, dst)
-        moved.append(dst)
-    return moved
+    try:
+        for src in [path] + sorted(companions(path)):   # always in the same order
+            name = os.path.basename(src)
+            dst, n = os.path.join(DISABLED, name), 2
+            while os.path.lexists(dst):
+                stem, ext = os.path.splitext(name) if os.path.isfile(src) else (name, '')
+                dst = os.path.join(DISABLED, f'{stem} ({n}){ext}')
+                n += 1
+            os.rename(src, dst)
+            moved.append((src, dst))
+    except OSError as e:
+        left = []
+        for src, dst in reversed(moved):
+            try:
+                os.rename(dst, src)
+            except OSError:
+                left.append((dst, src))
+        if left:   # the caller says where each is and where it goes back to
+            e.left_at = left
+        raise
+    return [dst for _, dst in moved]
 
 
 def tf2_running():
@@ -157,7 +175,7 @@ def tf2_running():
         found = []
         if os.path.isdir('/proc'):
             for pid in os.listdir('/proc'):
-                if not pid.isdigit():
+                if not (pid.isascii() and pid.isdigit()):
                     continue
                 try:
                     comm = open(f'/proc/{pid}/comm', encoding='utf-8', errors='replace').read().strip()
@@ -279,6 +297,8 @@ def main():
                 except OSError as e:
                     failed += 1
                     say(f'     could not move {name}: {e}')
+                    for where, back in getattr(e, 'left_at', []):   # moved, and could not be moved back
+                        say(f'     {os.path.basename(back)} is in {where} now: move it back to {back} to use it')
                     say('     (a program has its files open, often TF2: close it and run update.bat again)')
             if not failed:
                 problems -= 1

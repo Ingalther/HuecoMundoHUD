@@ -19,15 +19,18 @@ import sys
 import tempfile
 
 import kv
+import safe
 import vpk
 import build_art
 import screens
 import minmode as MM  # the minmode layout (cl_hud_minmode 1)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.dirname(HERE)  # the project folder is the HUD
+PROJECT = os.path.dirname(HERE)  # the project folder is the HUD
+OUT = PROJECT  # where the build writes: a folder of its own inside it while it runs (main, safe.stage)
 HUD_NAME = 'huecomundo-hud'
-HUD_PARTS = ('resource', 'scripts', 'materials', 'cfg', 'info.vdf')  # what the build owns inside the project folder
+HUD_PARTS = ('resource', 'scripts', 'materials', 'info.vdf')  # where the build's files are (tools/safe.py tells them from the player's)
+WARNINGS = []
 IN_CUSTOM = os.path.basename(os.path.dirname(OUT)).lower() == 'custom'
 if IN_CUSTOM:  # the game folder is known for sure: <tf>/custom/<this folder>
     vpk.TF = os.path.dirname(os.path.dirname(OUT))
@@ -1001,23 +1004,13 @@ def meters_mode():
     if _meters:
         return _meters[0]
     pick = next((a.split('=', 1)[1].lower() for a in sys.argv if a.startswith('--meters=')), None)
-    store = os.path.join(OUT, METERS_FILE)
-    cfg = os.path.join(vpk.TF, 'cfg') if vpk.TF else None
-    if pick is None and cfg and os.path.isdir(cfg):
-        marks = sorted((os.path.join(cfg, f) for f in os.listdir(cfg)
-                        if f.lower().startswith(METERS_MARK) and f.lower().endswith('.cfg')), key=os.path.getmtime)
-        if marks:
-            pick = os.path.basename(marks[-1])[len(METERS_MARK):-4].lower()
-            if pick in METERS_MODES:
-                with open(store, 'w', encoding='utf-8') as f:
-                    f.write(pick + '\n')
-            for m in marks:
-                try:
-                    os.remove(m)
-                except OSError:
-                    pass
+    store = os.path.join(PROJECT, METERS_FILE)
+    if pick is None:
+        pick, marks = safe.newest_mark(vpk.TF, METERS_MARK, METERS_MODES)
+        if pick:
+            safe.keep_pick(store, pick, marks)
     if pick is None and os.path.isfile(store):
-        pick = open(store, encoding='utf-8').read().strip().lower()
+        pick = open(store, encoding='utf-8', errors='replace').read().strip().lower()
     _meters.append(pick if pick in METERS_MODES else 'center')
     return _meters[0]
 
@@ -2142,16 +2135,85 @@ def patch_cp_progress(root):
     kv.add_block(body, 'HM_CpRim', img_panel('HM_CpRim', 22, -1, 57, 57, 'cp_rim', z=21))
 
 
+def ship_res(full, rel, custom):
+    """One of TF2's .res files laid out in the HUD's look and written into the HUD (True), or left to the game."""
+    kv.CURRENT[0] = rel
+    text = open(full, encoding='utf-8', errors='replace').read()
+    root = kv.parse(text)
+    changed = reskin_res(root)
+    changed |= strip_minmode(root)
+    if METER_FILE.search(rel) and not rel.endswith('killstreak.res'):  # first: the card patches refine it
+        patch_meter_style(root)
+        changed = True
+    if rel in custom:
+        custom[rel](root)
+        changed = True
+    elif rel.startswith('resource/ui/hud_obj_'):
+        patch_building(root, rel)
+        changed = True
+    elif rel.startswith('resource/ui/notifications/'):
+        patch_notification(root, rel)
+        changed = True
+    elif rel in NOTICES:
+        patch_notice(root, rel)
+        changed = True
+    elif rel.split('/')[-1] in METER_CARDS:
+        patch_meter_card(root, rel)
+        changed = True
+    elif rel.startswith('resource/ui/huditemeffectmeter'):
+        patch_meter(root)
+        changed = True
+    elif rel.startswith(MENU_DIRS):
+        patch_menu(root, rel)
+        changed = True
+    if changed:
+        silence_other_health_warnings(root, rel)
+        shadows_behind(root)
+        buttons_rest_colour(root)
+        footer_clicks_through(root)
+        if rel == 'resource/ui/mainmenuoverride.res':
+            fill_wide_menu(root)
+        normalize_base(root)
+        write(os.path.join(OUT, rel), kv.dump(root) + '\n')
+        return True
+    return False
+
+
 def main():
     import doctor
     running = doctor.tf2_running()
-    if running:  # Windows locks the files TF2 has open: deleting them halfway would leave a broken HUD
-        sys.exit(f"TF2 is still running ({', '.join(running)}). Close it, then run the update again. "
-                 'Nothing was changed.')
+    if running:  # TF2 has the HUD's files open, and reads them only when it starts
+        raise safe.Stopped(f"TF2 is still running ({', '.join(running)}). Close it, then run the update again. "
+                           'Nothing was changed.')
     install = '--install' in sys.argv
     if not os.path.isfile(os.path.join(vpk.TF, 'tf2_misc_dir.vpk')):  # update.bat shows this and stops
-        sys.exit(f"TF2's game files are not in {vpk.TF}\n"
-                 'Put this HUD folder into ...\\Team Fortress 2\\tf\\custom and run update.bat from there.')
+        raise safe.Stopped(f"TF2's game files are not in {vpk.TF}\n"
+                           'Put this HUD folder into ...\\Team Fortress 2\\tf\\custom and run update.bat from there.')
+    held = safe.lock(PROJECT)
+    if install:
+        install_target()   # stops here, before anything is made, when the HUD cannot go where it should
+    global OUT
+    OUT = safe.stage(PROJECT)
+    try:
+        build_hud()
+        put_in_place(OUT, install)
+    finally:
+        shutil.rmtree(os.path.join(PROJECT, safe.TMP), ignore_errors=True)
+        if held:
+            held.close()
+    if WARNINGS:
+        print(f'  {len(WARNINGS)} warning(s):')
+        for text in WARNINGS:
+            print('  - ' + text)
+
+
+def made_by_hud(path):
+    """Files the HUD made that no list names: none (every one is in the repository)."""
+    return False
+
+
+def build_hud():
+    """The whole HUD, into OUT."""
     work = tempfile.mkdtemp(prefix='hm_stock_')
     vpk.extract('../hl2/hl2_misc', ['resource/ui/basechat.res'], work)
     n = vpk.extract('tf2_misc', ['resource/*.res', 'resource/ui/*.res', 'resource/ui/*/*.res',
@@ -2167,19 +2229,17 @@ def main():
         have_fonts = True
     except OSError:
         have_fonts = False
-    kept = {}  # drawn files outside materials/ that a build without the fonts keeps too
-    if not have_fonts:
-        for rel in ('resource/game.ico',):
-            if os.path.isfile(os.path.join(OUT, rel)):
-                kept[rel] = open(os.path.join(OUT, rel), 'rb').read()
-    for entry in HUD_PARTS:  # only the HUD parts: tools/, docs/, README... stay
-        if entry == 'materials' and not have_fonts:
-            continue
-        p = os.path.join(OUT, entry)
-        if os.path.isdir(p):
-            shutil.rmtree(p)
-        elif os.path.exists(p):
-            os.remove(p)
+    if not have_fonts:   # the HUD's own pictures as they are in the project folder, not the player's files there
+        have = safe.shipped(PROJECT) or safe.owned(PROJECT)   # (this version's, when git can tell)
+        for rel in safe.files_in(PROJECT, ('materials', 'resource/game.ico')):
+            src = os.path.join(PROJECT, *rel.split('/'))
+            if safe.key(rel) in have and not safe.is_link(src):
+                dst = os.path.join(OUT, *rel.split('/'))
+                if rel.endswith('.vtf'):   # (never written again by such a build)
+                    safe.link_or_copy(src, dst)
+                else:
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    shutil.copy2(src, dst)
 
     custom = {
         'resource/ui/hudplayerhealth.res': patch_health,
@@ -2223,6 +2283,9 @@ def main():
         'resource/ui/spectator.res': patch_spectator,
         'resource/ui/spectatortournament.res': patch_spectator,
         'resource/ui/spectator_sc.res': patch_spectator,  # Steam Controller variant
+        'resource/ui/spectatorcoach.res': patch_coach,
+        # MvM's revive prompt: only its health tag's low-health warning goes (silence_other_health_warnings)
+        'resource/ui/revivedialog.res': lambda root: None,
         'resource/ui/disguisestatuspanel.res': patch_disguise_status,
         'resource/ui/objectivestatusescort.res': patch_escort,
         'resource/ui/controlpointprogressbar.res': patch_cp_progress,
@@ -2236,7 +2299,7 @@ def main():
     killer = os.path.join(work, 'resource', 'ui', 'freezepanelkillerhealth.res')
     if not os.path.exists(killer):  # laid out from scratch anyway (patch_killer_health)
         write(killer, '"Resource/UI/FreezePanelKillerHealth.res"\n{\n}\n')
-    shipped = 0
+    shipped, kept_stock = 0, []
     for dirpath, _, files in os.walk(work):
         for fn in files:
             full = os.path.join(dirpath, fn)
@@ -2244,44 +2307,17 @@ def main():
             if not rel.endswith('.res') or rel in ('resource/clientscheme.res', 'resource/sourcescheme.res',
                                                   'resource/chatscheme.res'):
                 continue
-            text = open(full, encoding='utf-8', errors='replace').read()
-            root = kv.parse(text)
-            changed = reskin_res(root)
-            changed |= strip_minmode(root)
-            if METER_FILE.search(rel) and not rel.endswith('killstreak.res'):  # first: the card patches refine it
-                patch_meter_style(root)
-                changed = True
-            if rel in custom:
-                custom[rel](root)
-                changed = True
-            elif rel.startswith('resource/ui/hud_obj_'):
-                patch_building(root, rel)
-                changed = True
-            elif rel.startswith('resource/ui/notifications/'):
-                patch_notification(root, rel)
-                changed = True
-            elif rel in NOTICES:
-                patch_notice(root, rel)
-                changed = True
-            elif rel.split('/')[-1] in METER_CARDS:
-                patch_meter_card(root, rel)
-                changed = True
-            elif rel.startswith('resource/ui/huditemeffectmeter'):
-                patch_meter(root)
-                changed = True
-            elif rel.startswith(MENU_DIRS):
-                patch_menu(root, rel)
-                changed = True
-            if changed:
-                silence_other_health_warnings(root, rel)
-                shadows_behind(root)
-                footer_clicks_through(root)
-                if rel == 'resource/ui/mainmenuoverride.res':
-                    fill_wide_menu(root)
-                normalize_base(root)
-                write(os.path.join(OUT, rel), kv.dump(root) + '\n')
-                shipped += 1
+            try:
+                shipped += ship_res(full, rel, custom)
+            except Exception as e:  # noqa: BLE001  one file TF2 changed must not stop the whole HUD
+                if kv.STRICT:
+                    raise
+                kept_stock.append((rel, e))
     print(f'  res files shipped: {shipped}')
+    for rel, e in kept_stock:
+        warn(f"{rel} could not be laid out ({type(e).__name__}: {e}); TF2's own is used")
+    for rel, panel, where in kv.take_missing():
+        warn(f'{rel} has no {panel} any more ({where}): TF2 changed it, and the HUD needs an update for it')
 
     client = build_scheme(open(os.path.join(work, 'resource/clientscheme.res'), encoding='utf-8', errors='replace').read())
     write(os.path.join(OUT, 'resource/clientscheme.res'), client)
@@ -2321,32 +2357,8 @@ def main():
         build_art.build(OUT, portraits=pdir)
     else:
         print("  artwork: Windows fonts not found, keeping the HUD's own pictures")
-        for rel, data in kept.items():
-            os.makedirs(os.path.dirname(os.path.join(OUT, rel)), exist_ok=True)
-            with open(os.path.join(OUT, rel), 'wb') as f:
-                f.write(data)
     redirect_objective_materials()
     shutil.rmtree(work, ignore_errors=True)
-    print('built ->', OUT)
-
-    if install:
-        dst = os.path.join(vpk.TF, 'custom', HUD_NAME)
-        remove_other_copies(OUT if IN_CUSTOM else dst)
-        if IN_CUSTOM:  # already in tf/custom: the build above was the install
-            dst = OUT
-        else:
-            if os.path.isdir(dst):
-                shutil.rmtree(dst)
-            os.makedirs(dst)
-            for entry in HUD_PARTS + ('README.txt', 'LICENSE.txt'):
-                src = os.path.join(OUT, entry)
-                if os.path.isdir(src):
-                    shutil.copytree(src, os.path.join(dst, entry))
-                elif os.path.exists(src):
-                    shutil.copy(src, os.path.join(dst, entry))
-        print('installed ->', dst)
-        clear_sound_cache(dst)
-        set_desktop_icon(os.path.join(dst, 'resource', 'game.ico'))
 
 
 def silence_other_health_warnings(root, rel):
@@ -2408,7 +2420,7 @@ def clear_sound_cache(dst):
     (in the installed HUD, wherever update.bat ran from, and any named after the HUD beside it) and TF2 writes fresh
     ones."""
     found = []
-    for base in {os.path.normcase(os.path.abspath(p)) for p in (dst, OUT)}:
+    for base in {os.path.normcase(os.path.abspath(p)) for p in (dst, PROJECT)}:
         for d, _, files in os.walk(base):
             found += [os.path.join(d, f) for f in files if f.lower().endswith('.sound.cache')]
     custom = os.path.dirname(os.path.abspath(dst))
@@ -2422,31 +2434,108 @@ def clear_sound_cache(dst):
             pass
 
 
+def warn(text):
+    """Something the player should know, said at the end too (it scrolls by otherwise)."""
+    print('  WARNING: ' + text)
+    WARNINGS.append(text)
+
+
+def install_target():
+    """Where the HUD goes: the project folder itself when it is in tf/custom, else tf/custom/huecomundo-hud. Stops, before
+    anything is changed, when something other than an installed copy of this HUD is there."""
+    dst = os.path.join(vpk.TF, 'custom', HUD_NAME)
+    if IN_CUSTOM or os.path.realpath(dst) == os.path.realpath(PROJECT):
+        return PROJECT
+    if not os.path.lexists(dst):
+        return dst
+    root = kv.root(os.path.join(dst, 'info.vdf'))[0]
+    if safe.is_link(dst) or not os.path.isdir(dst):
+        what = 'is not a folder of the HUD'
+    elif os.path.lexists(os.path.join(dst, '.git')) or os.path.isdir(os.path.join(dst, 'tools')):
+        what = 'is a project folder of its own: run the update.bat in it, or move it away'
+    elif root not in (None, HUD_NAME):
+        what = 'holds another mod'
+    else:
+        return dst
+    raise safe.Stopped(f'{dst} {what}. Nothing was changed.')
+
+
+def put_in_place(new, install):
+    """The finished build (new) into the project folder and, with --install, into TF2 (safe.sync: only the HUD's own
+    files are replaced, all or none)."""
+    for path in safe.sync(new, PROJECT, HUD_PARTS, made_by_hud):
+        warn(f'a file or folder of yours was where the HUD needs its own; it is kept beside it: {path}')
+    print('built ->', PROJECT)
+    if not install:
+        return None
+    dst = install_target()
+    if dst != PROJECT:
+        # the project's own copy is the source: only the HUD's files in it, not the player's
+        with tempfile.TemporaryDirectory(prefix='hud_copy_') as tmp:
+            have = safe.owned(PROJECT)
+            for rel in safe.files_in(PROJECT, HUD_PARTS) + ['README.txt', 'LICENSE.txt']:
+                src = os.path.join(PROJECT, *rel.split('/'))
+                if os.path.isfile(src) and not safe.is_link(src) and safe.key(rel) in have | {'readme.txt', 'license.txt',
+                                                                                             'README.txt', 'LICENSE.txt'}:
+                    safe.link_or_copy(src, os.path.join(tmp, *rel.split('/')))
+            for path in safe.sync(tmp, dst, HUD_PARTS, made_by_hud, extra=('README.txt', 'LICENSE.txt')):
+                warn(f'a file or folder of yours was where the HUD needs its own; it is kept beside it: {path}')
+    print('installed ->', dst)
+    remove_other_copies(dst)
+    clear_sound_cache(dst)
+    set_desktop_icon(os.path.join(dst, 'resource', 'game.ico'))
+    return dst
+
+
+def buttons_rest_colour(root):
+    """A button paints its plain fgcolor (often the stock file's Black) until its first state change, when its
+    defaultFgColor_override takes over: a button the game does not focus first (MAP INFO's BACK) could stay dark on
+    dark until the pointer went over it. Its fgcolor is its resting colour now."""
+    for blk in [ent[1] for ent in kv.walk(root) if isinstance(ent[1], list)]:
+        rest = kv.get(blk, 'defaultFgColor_override')
+        if rest is not None and 'button' in (kv.get(blk, 'ControlName') or '').lower():
+            kv.set(blk, 'fgcolor', rest)
+
+
+def patch_coach(root):
+    """A coach's view: the student's health is a health panel of the game's, made in code and named in no file, so it
+    had the default low-health warning: the player's own low-health effect ran for the student's. (Its place is
+    HealthPositioning's.)"""
+    body = next(e[1] for e in root if isinstance(e[1], list))
+    kv.add_block(body, 'StudentGUIHealth', {
+        'ControlName': 'EditablePanel', 'fieldName': 'StudentGUIHealth', 'xpos': 23, 'ypos': 23, 'wide': 250, 'tall': 120,
+        'visible': 0, 'enabled': 1, 'HealthDeathWarning': '0.0'})
+
+
 def is_our_install(path):
-    vdf = os.path.join(path, 'info.vdf')
-    return os.path.isfile(vdf) and HUD_NAME in open(vdf, encoding='utf-8', errors='replace').read()
+    """A folder of this HUD: its info.vdf's root key is the HUD's name (the word in another mod's file is not)."""
+    return kv.root(os.path.join(path, 'info.vdf'))[0] == HUD_NAME
 
 
 def remove_other_copies(keep):
     """Two copies of the HUD in tf/custom load together and mix their files (counters drawn from one copy's
     layout with the other's panels go missing or land off screen). Plain installed copies (an older
-    custom/huecomundo-hud, an extra ZIP folder) are removed; a project folder (with .git or tools) is only
-    reported, since it may hold someone's work."""
+    custom/huecomundo-hud, an extra ZIP folder) are moved, whole, to tf/custom_disabled: they may hold files of the
+    player's. A project folder (with .git or tools) is only reported, since it may hold someone's work."""
+    import doctor
     custom = os.path.join(vpk.TF, 'custom')
     if not os.path.isdir(custom):
         return
     for entry in sorted(os.listdir(custom)):
         p = os.path.join(custom, entry)
-        if not os.path.isdir(p) or os.path.normcase(os.path.abspath(p)) == os.path.normcase(os.path.abspath(keep)):
-            continue
-        if not is_our_install(p):
+        if not os.path.isdir(p) or os.path.realpath(p) == os.path.realpath(keep) or not is_our_install(p):
             continue
         if os.path.exists(os.path.join(p, '.git')) or os.path.isdir(os.path.join(p, 'tools')):
-            print('WARNING: another Hueco Mundo HUD folder is in tf/custom and loads together with this one:', p)
-            print('         delete one of them (keep the one you run update.bat in), then restart TF2.')
-        else:
-            shutil.rmtree(p)
-            print('removed another copy of the HUD (two copies mix their files) ->', p)
+            warn(f'another Hueco Mundo HUD folder is in tf/custom and loads together with this one: {p}. Delete one of '
+                 'them (keep the one you run update.bat in), then restart TF2.')
+            continue
+        try:
+            moved = doctor.move_out(p)
+        except OSError as e:
+            warn(f'another copy of the HUD loads together with this one and could not be moved out: {p} ({e}). '
+                 'Close what has its files open and move it out of tf/custom.')
+            continue
+        print('another copy of the HUD moved out (two copies mix their files) ->', moved[0])
 
 
 def normalize_base(node):
@@ -2463,13 +2552,25 @@ def set_desktop_icon(ico):
     url = os.path.join(os.path.expanduser('~'), 'Desktop', 'Team Fortress 2.url')
     if not os.path.exists(url):
         return
-    lines = open(url, encoding='utf-8', errors='replace').read().splitlines()
-    if not any(l.startswith(';orig ') for l in lines):
-        lines += [';orig ' + l for l in lines if l.startswith('IconFile=')]
-    lines = ['IconFile=' + ico if l.startswith('IconFile=') else l for l in lines]
-    open(url, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    # bytes: Windows writes shortcut files in the system's code page (a Turkish ç in a path as E7), which read as
+    # UTF-8 and written back would turn into replacement characters, the original icon's line (;orig) included
+    try:
+        ico_b = ico.encode('ascii')
+    except UnicodeEncodeError:   # a path a shortcut file may not hold as written: the icon stays as it is
+        print('desktop shortcut icon left as it is (the HUD\'s path has letters outside plain ASCII)')
+        return
+    data = open(url, 'rb').read()
+    nl = b'\r\n' if b'\r\n' in data else b'\n'
+    lines = data.splitlines()
+    if not any(l.startswith(b';orig ') for l in lines):
+        lines += [b';orig ' + l for l in lines if l.startswith(b'IconFile=')]
+    lines = [b'IconFile=' + ico_b if l.startswith(b'IconFile=') else l for l in lines]
+    open(url, 'wb').write(nl.join(lines) + nl)
     print('desktop shortcut icon ->', ico)
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except safe.Stopped as e:
+        sys.exit(f'ERROR: {e}')
