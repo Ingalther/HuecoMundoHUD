@@ -252,46 +252,51 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
-				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
+				"name"		"Bahnschrift SemiCondensed" [!$LINUX]
+				"name"		"hm_barlow_semibold" [$LINUX]
 				"tall"		"15"
-				"weight"		"700"
+				"weight"		"700" [!$LINUX]
+				"weight"		"400" [$LINUX]
 				"yres"		"480 599"
 				"dropshadow"		"1"
 			}
 			"2"
 			{
-				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
-				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
+				"name"		"Bahnschrift SemiCondensed" [!$LINUX]
+				"name"		"hm_barlow_semibold" [$LINUX]
 				"tall"		"16"
-				"weight"		"700"
+				"weight"		"700" [!$LINUX]
+				"weight"		"400" [$LINUX]
 				"yres"		"600 767"
 				"dropshadow"		"1"
 			}
 			"3"
 			{
-				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
-				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
+				"name"		"Bahnschrift SemiCondensed" [!$LINUX]
+				"name"		"hm_barlow_semibold" [$LINUX]
 				"tall"		"18"
-				"weight"		"700"
+				"weight"		"700" [!$LINUX]
+				"weight"		"400" [$LINUX]
 				"yres"		"768 1023"
 				"dropshadow"		"1"
 			}
 			"4"
 			{
-				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
-				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
+				"name"		"Bahnschrift SemiCondensed" [!$LINUX]
+				"name"		"hm_barlow_semibold" [$LINUX]
 				"tall"		"25"
-				"weight"		"700"
+				"weight"		"700" [!$LINUX]
+				"weight"		"400" [$LINUX]
 				"yres"		"1024 1199"
 				"dropshadow"		"1"
 			}
 			"5"
 			{
-				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
-				"name"		"Barlow Semi Condensed SemiBold" [$LINUX]
+				"name"		"Bahnschrift SemiCondensed" [!$LINUX]
+				"name"		"hm_barlow_semibold" [$LINUX]
 				"tall"		"30"
-				"weight"		"700"
+				"weight"		"700" [!$LINUX]
+				"weight"		"400" [$LINUX]
 				"yres"		"1200 10000"
 				"dropshadow"		"1"
 			}
@@ -300,8 +305,8 @@
 		{
 			"1"
 			{
-				"name"		"Bahnschrift SemiCondensed" [$WINDOWS]
-				"name"		"Barlow Semi Condensed" [$LINUX]
+				"name"		"Bahnschrift SemiCondensed" [!$LINUX]
+				"name"		"hm_barlow_regular" [$LINUX]
 				"tall"		"8"
 				"weight"		"400"
 				"additive"		"0"
@@ -746,55 +751,35 @@
 		"14"		"resource/linux_fonts/LiberationSans-Regular.ttf"
 		"15"		"resource/linux_fonts/LiberationSans-Bold.ttf"
 		"16"		"resource/linux_fonts/LiberationMono-Regular.ttf"
-		"17"
+		"17" [$LINUX]
 		{
-			"font"		"resource/fonts/barlowsemicondensed-regular.ttf"
-			"name"		"Barlow Semi Condensed"
+			"font"		"resource/fonts/hm_barlow_regular.ttf"
+			"name"		"hm_barlow_regular"
 		}
-		"18"
+		"18" [$LINUX]
 		{
-			"font"		"resource/fonts/barlowsemicondensed-italic.ttf"
-			"name"		"Barlow Semi Condensed"
+			"font"		"resource/fonts/hm_barlow_italic.ttf"
+			"name"		"hm_barlow_italic"
 		}
-		"19"
+		"19" [$LINUX]
 		{
-			"font"		"resource/fonts/barlowsemicondensed-semibold.ttf"
-			"name"		"Barlow Semi Condensed SemiBold"
+			"font"		"resource/fonts/hm_barlow_semibold.ttf"
+			"name"		"hm_barlow_semibold"
 		}
-		"20"
+		"20" [$LINUX]
 		{
-			"font"		"resource/fonts/barlowsemicondensed-semibolditalic.ttf"
-			"name"		"Barlow Semi Condensed SemiBold"
+			"font"		"resource/fonts/hm_barlow_bold.ttf"
+			"name"		"hm_barlow_bold"
 		}
-		"21"
+		"21" [$LINUX]
 		{
-			"font"		"resource/fonts/barlowsemicondensed-bold.ttf"
-			"name"		"Barlow Semi Condensed"
+			"font"		"resource/fonts/hm_barlow_bolditalic.ttf"
+			"name"		"hm_barlow_bolditalic"
 		}
-		"22"
+		"22" [$LINUX]
 		{
-			"font"		"resource/fonts/barlowsemicondensed-bolditalic.ttf"
-			"name"		"Barlow Semi Condensed"
-		}
-		"23"
-		{
-			"font"		"resource/fonts/crimsontext-regular.ttf"
-			"name"		"Crimson Text"
-		}
-		"24"
-		{
-			"font"		"resource/fonts/crimsontext-bold.ttf"
-			"name"		"Crimson Text"
-		}
-		"25"
-		{
-			"font"		"resource/fonts/crimsontext-italic.ttf"
-			"name"		"Crimson Text"
-		}
-		"26"
-		{
-			"font"		"resource/fonts/crimsontext-bolditalic.ttf"
-			"name"		"Crimson Text"
+			"font"		"resource/fonts/hm_crimson_regular.ttf"
+			"name"		"hm_crimson_regular"
 		}
 	}
 }

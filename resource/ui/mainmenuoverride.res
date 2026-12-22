@@ -1805,7 +1805,8 @@
 			"tall"		"12"
 			"visible"		"1"
 			"enabled"		"1"
-			"labelText"		"Shield, stickies, Uber, metal and item meters. Pick one, close TF2 and run update.bat."
+			"labelText"		"Shield, stickies, Uber, metal and item meters. Pick one, close TF2 and run update.bat." [!$LINUX]
+			"labelText"		"Shield, stickies, Uber, metal and item meters. Pick one, close TF2 and run update.sh." [$LINUX]
 			"textAlignment"		"west"
 			"font"		"HM_Small"
 			"fgcolor"		"122 124 124 255"

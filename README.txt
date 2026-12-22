@@ -13,6 +13,12 @@ INSTALLATION
    resource, scripts, materials and info.vdf must sit directly inside it.
 3) Remove any other HUD from custom and restart TF2.
 
+Linux / Steam Deck: the same, with two differences.
+- The folder is ~/.local/share/Steam/steamapps/common/Team Fortress 2/tf/custom/
+  (Steam from Flatpak: ~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/...).
+- Rename the extracted folder to huecomundo-hud: TF2 on Linux can leave out a folder with capital
+  letters in its name. ./update.sh (see UPDATING) does that for you.
+
 WHAT'S IN IT
 ------------
 - Main menu: Hueco Mundo by night with Las Noches and the ULQUIORRA logo. It changes by itself on
@@ -38,7 +44,8 @@ GOOD TO KNOW
 ------------
 - Interface files only (layouts, animations, images): nothing VAC looks at. The images use the
   path sv_pure allows, so the HUD works on Valve's casual servers too.
-- No fonts to install: Bahnschrift, Segoe UI and Constantia come with Windows 10/11.
+- No fonts to install: Bahnschrift, Segoe UI and Constantia come with Windows 10/11; on Linux the
+  HUD uses fonts of its own (Barlow, Crimson Text), which come with it.
 - Ammo or item cards gone in a match? Inspecting a teammate (F) hides them until that card
   closes; fire or tap F again.
 - Damage number colours follow hud_combattext_red / _green / _blue; 46 214 140 matches the HUD.
@@ -51,6 +58,9 @@ artwork are all in tools\.
 update.bat then checks the install: another HUD or a mod in tf\custom that replaces some of the
 HUD's files is found and, if you agree, moved into tf\custom_disabled (nothing is deleted). What
 it found is in hm_report.txt next to update.bat: send that file when you report a problem.
+On Linux and the Steam Deck, open a terminal in the HUD's folder and run ./update.sh instead: it does
+the same. It needs git and Python 3; Pillow and numpy it sets up by itself, in tools/.venv.
+Your own files in the HUD's folder (configs, sounds...) stay through every update.
 
 UNINSTALL
 ---------

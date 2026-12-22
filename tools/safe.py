@@ -24,6 +24,7 @@ LIST = 'hud_files.txt'
 TMP = 'hud_update_tmp'
 LOCK = 'hud_update.lock'
 YOURS = '.yours'
+UPDATER = 'update.bat' if os.name == 'nt' else './update.sh'
 
 
 class Stopped(Exception):
@@ -43,6 +44,19 @@ def is_link(path):
         return bool(getattr(os.lstat(path), 'st_reparse_tag', 0) == 0xA0000003)
     except OSError:
         return False
+
+
+def place_in_custom(project, tf):
+    """Where TF2 loads the project folder from: its own path when it is in tf/custom, the link's when it is kept
+    elsewhere and linked there (a clone, on Linux most of all), or None when it is not in tf/custom at all."""
+    if os.path.basename(os.path.dirname(project)).lower() == 'custom':
+        return project
+    custom, real = os.path.join(tf, 'custom'), os.path.realpath(project)
+    try:
+        names = sorted(os.listdir(custom))
+    except OSError:
+        return None
+    return next((p for p in (os.path.join(custom, n) for n in names) if os.path.realpath(p) == real), None)
 
 
 def write_whole(path, text):

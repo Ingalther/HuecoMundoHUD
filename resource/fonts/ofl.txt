@@ -1,28 +1,15 @@
-The fonts in this folder are used, unmodified unless noted, to draw the HUD's artwork. Each is
-licensed under the SIL Open Font License, Version 1.1, copied below.
+The fonts in this folder are licensed under the SIL Open Font License, Version 1.1, copied below. The
+HUD uses them in the game on Linux, where the Windows fonts it is made with are not there.
 
-Michroma-Regular.ttf
-  Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)
-
-Rajdhani-Medium.ttf, Rajdhani-SemiBold.ttf, Rajdhani-Bold.ttf
-  Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
-
-ShareTechMono-Regular.ttf
-  Copyright (c) 2012, Carrois Type Design, Ralph du Carrois (post@carrois.com www.carrois.com),
-  with Reserved Font Name 'Share'
-
-BarlowSemiCondensed-Regular.ttf, -Medium.ttf, -SemiBold.ttf, -Bold.ttf
+BarlowSemiCondensed-Regular.ttf, -Italic.ttf, -SemiBold.ttf, -SemiBoldItalic.ttf, -Bold.ttf, -BoldItalic.ttf
   Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 
-Tektur-SemiBold.ttf
-  Copyright 2023 The Tektur Project Authors (https://www.github.com/hyvyys/Tektur)
-  A Modified Version: a static SemiBold (weight 600, width 100) instance of the variable font,
-  family renamed "Tektur SemiBold". Used in game for chat, kill feed, scoreboard and target ID.
+CrimsonText-Regular.ttf, -Bold.ttf, -Italic.ttf, -BoldItalic.ttf
+  Copyright 2010 The Crimson Text Project Authors (https://github.com/googlefonts/Crimson)
 
-ReaperJPSubset-Medium.ttf, -Bold.ttf, -Black.ttf
-  A Modified Version of Noto Sans JP (Medium, Bold, Black): cut down to the kana and the few kanji
-  the HUD uses, and renamed "Reaper JP Subset".
-  (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+hm_barlow_*.ttf, hm_crimson_*.ttf
+  Modified Versions of the files above: renamed, one family name per file, and the line metrics set to
+  those of the Windows fonts they stand in for (tools/linux_fonts.py).
 
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

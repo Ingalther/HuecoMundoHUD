@@ -19,6 +19,7 @@ import sys
 import tempfile
 
 import kv
+import linux_fonts
 import safe
 import vpk
 import build_art
@@ -31,6 +32,7 @@ OUT = PROJECT  # where the build writes: a folder of its own inside it while it 
 HUD_NAME = 'huecomundo-hud'
 HUD_PARTS = ('resource', 'scripts', 'materials', 'info.vdf')  # where the build's files are (tools/safe.py tells them from the player's)
 WARNINGS = []
+CUSTOM_HINT = os.path.join('...', 'Team Fortress 2', 'tf', 'custom')
 IN_CUSTOM = os.path.basename(os.path.dirname(OUT)).lower() == 'custom'
 if IN_CUSTOM:  # the game folder is known for sure: <tf>/custom/<this folder>
     vpk.TF = os.path.dirname(os.path.dirname(OUT))
@@ -120,20 +122,8 @@ def retint(val):
 
 
 # ------------------------------------------------------------------ fonts
-# Shipped SIL OFL fonts for Linux (loaded via block-format CustomFontFiles in clientscheme & chatscheme).
-# Windows keeps its existing Bahnschrift / Constantia faces untouched via [$WINDOWS] / [$LINUX] conditionals.
-SHIPPED_FONTS = (
-    ('BarlowSemiCondensed-Regular.ttf', 'Barlow Semi Condensed'),
-    ('BarlowSemiCondensed-Italic.ttf', 'Barlow Semi Condensed'),
-    ('BarlowSemiCondensed-SemiBold.ttf', 'Barlow Semi Condensed SemiBold'),
-    ('BarlowSemiCondensed-SemiBoldItalic.ttf', 'Barlow Semi Condensed SemiBold'),
-    ('BarlowSemiCondensed-Bold.ttf', 'Barlow Semi Condensed'),
-    ('BarlowSemiCondensed-BoldItalic.ttf', 'Barlow Semi Condensed'),
-    ('CrimsonText-Regular.ttf', 'Crimson Text'),
-    ('CrimsonText-Bold.ttf', 'Crimson Text'),         # bold and italic titles drew in the regular face
-    ('CrimsonText-Italic.ttf', 'Crimson Text'),
-    ('CrimsonText-BoldItalic.ttf', 'Crimson Text'),
-)
+# Windows has the HUD's fonts (Bahnschrift, Constantia). Linux has neither: there the HUD's own files stand in for them,
+# under [$LINUX] (linux_fonts.py).
 FONT_REMAP = {
     'tf2 build': 'Bahnschrift SemiBold Condensed',
     'tf2 secondary': 'Bahnschrift SemiCondensed',
@@ -287,57 +277,13 @@ def retint_scheme(src_text):
 
 
 def append_custom_fonts(files):
-    """Append shipped TTFs using the block format {"font" "..." "name" "..."} required by Linux TF2."""
+    """The Linux fonts in a scheme's CustomFontFiles, in the form with a name ({"font" "..." "name" "..."}) TF2 needs
+    there; Windows leaves them out."""
     nums = [int(e[0]) for e in files if e[0].isdigit()]
     next_id = max(nums + [0]) + 1
-    for i, (src_fn, fam) in enumerate(SHIPPED_FONTS):
-        blk = [['font', 'resource/fonts/' + src_fn.lower(), None], ['name', fam, None]]
-        files.append([str(next_id + i), blk, None])
-
-
-def add_linux_font_fallbacks(fonts):
-    """Keep Windows Bahnschrift/Constantia untouched ([$WINDOWS]) while pairing shipped SIL OFL faces ([$LINUX])."""
-    for fnt in fonts:
-        if not isinstance(fnt[1], list):
-            continue
-        for sub in fnt[1]:
-            if not isinstance(sub[1], list):
-                continue
-            entries = sub[1]
-            weight = 400
-            for e in entries:
-                if e[0].lower() == 'weight' and not isinstance(e[1], list):
-                    try:
-                        weight = int(e[1])
-                    except ValueError:
-                        pass
-            has_bold_cond = any(x[0].lower() == 'name' and not isinstance(x[1], list)
-                                and x[1].lower() in ('bahnschrift semibold condensed', 'bahnschrift bold condensed')
-                                for x in entries)
-            new_entries = []
-            for e in entries:
-                if e[0].lower() == 'name' and not isinstance(e[1], list) and e[2] is None:
-                    low = e[1].lower()
-                    if low == 'bahnschrift semicondensed':
-                        linux_fam = 'Barlow Semi Condensed' if weight <= 400 else 'Barlow Semi Condensed SemiBold'
-                        new_entries.append([e[0], e[1], '[$WINDOWS]'])
-                        new_entries.append([e[0], linux_fam, '[$LINUX]'])
-                        continue
-                    if low in ('bahnschrift semibold condensed', 'bahnschrift bold condensed'):
-                        new_entries.append([e[0], e[1], '[$WINDOWS]'])
-                        new_entries.append([e[0], 'Barlow Semi Condensed', '[$LINUX]'])
-                        continue
-                    if low == 'constantia':
-                        new_entries.append([e[0], e[1], '[$WINDOWS]'])
-                        new_entries.append([e[0], 'Crimson Text', '[$LINUX]'])
-                        continue
-                elif e[0].lower() == 'weight' and not isinstance(e[1], list) and e[2] is None and has_bold_cond:
-                    if str(e[1]) in ('600', '800'):
-                        new_entries.append([e[0], str(e[1]), '[$WINDOWS]'])
-                        new_entries.append([e[0], '700', '[$LINUX]'])
-                        continue
-                new_entries.append(e)
-            sub[1] = new_entries
+    for i, (fn, family) in enumerate(linux_fonts.files()):
+        files.append([str(next_id + i), [['font', 'resource/fonts/' + fn, None], ['name', family, None]],
+                      linux_fonts.LINUX])
 
 
 def build_scheme(src_text):
@@ -403,7 +349,7 @@ def build_scheme(src_text):
     for name, blk in HM_FONTS.items():
         kv.remove(fonts, name)
         fonts.append([name, blk, None])
-    add_linux_font_fallbacks(fonts)
+    linux_fonts.apply(fonts)
     files = kv.find(scheme, 'CustomFontFiles')
     if files is not None:
         append_custom_fonts(files)
@@ -2170,6 +2116,7 @@ def ship_res(full, rel, custom):
         silence_other_health_warnings(root, rel)
         shadows_behind(root)
         buttons_rest_colour(root)
+        linux_texts(root)
         footer_clicks_through(root)
         if rel == 'resource/ui/mainmenuoverride.res':
             fill_wide_menu(root)
@@ -2188,7 +2135,7 @@ def main():
     install = '--install' in sys.argv
     if not os.path.isfile(os.path.join(vpk.TF, 'tf2_misc_dir.vpk')):  # update.bat shows this and stops
         raise safe.Stopped(f"TF2's game files are not in {vpk.TF}\n"
-                           'Put this HUD folder into ...\\Team Fortress 2\\tf\\custom and run update.bat from there.')
+                           f'Put this HUD folder into {CUSTOM_HINT} and run {safe.UPDATER} from there.')
     held = safe.lock(PROJECT)
     if install:
         install_target()   # stops here, before anything is made, when the HUD cannot go where it should
@@ -2331,8 +2278,8 @@ def build_hud():
         write(os.path.join(OUT, 'resource/sourcescheme.res'),
               retint_scheme(open(ss, encoding='utf-8', errors='replace').read()))
     os.makedirs(os.path.join(OUT, 'resource', 'fonts'), exist_ok=True)
-    for src_fn, _ in SHIPPED_FONTS:
-        shutil.copy(os.path.join(HERE, 'fonts', src_fn), os.path.join(OUT, 'resource', 'fonts', src_fn.lower()))
+    for fn, _ in linux_fonts.files():
+        shutil.copy(os.path.join(HERE, 'fonts', fn), os.path.join(OUT, 'resource', 'fonts', fn))
     shutil.copy(os.path.join(HERE, 'fonts', 'OFL.txt'), os.path.join(OUT, 'resource', 'fonts', 'ofl.txt'))
     write(os.path.join(OUT, 'scripts/hudanimations_hm.txt'), ANIMS + ANIMS_HITMARKER + ANIMS_MENU)
     write(os.path.join(OUT, 'scripts/hudanimations_manifest.txt'),
@@ -2359,6 +2306,15 @@ def build_hud():
         print("  artwork: Windows fonts not found, keeping the HUD's own pictures")
     redirect_objective_materials()
     shutil.rmtree(work, ignore_errors=True)
+
+
+def linux_texts(root):
+    """The updater is update.sh on Linux: the texts that name update.bat say so there."""
+    for blk in [root] + [ent[1] for ent in kv.walk(root) if isinstance(ent[1], list)]:
+        for i in range(len(blk) - 1, -1, -1):
+            k, v, c = blk[i]
+            if isinstance(v, str) and 'update.bat' in v and c is None:
+                blk[i:i + 1] = [[k, v, linux_fonts.OTHERS], [k, v.replace('update.bat', 'update.sh'), linux_fonts.LINUX]]
 
 
 def silence_other_health_warnings(root, rel):
@@ -2441,10 +2397,10 @@ def warn(text):
 
 
 def install_target():
-    """Where the HUD goes: the project folder itself when it is in tf/custom, else tf/custom/huecomundo-hud. Stops, before
+    """Where the HUD goes: the project folder itself when it is in tf/custom (or linked there), else tf/custom/huecomundo-hud. Stops, before
     anything is changed, when something other than an installed copy of this HUD is there."""
     dst = os.path.join(vpk.TF, 'custom', HUD_NAME)
-    if IN_CUSTOM or os.path.realpath(dst) == os.path.realpath(PROJECT):
+    if safe.place_in_custom(PROJECT, vpk.TF):
         return PROJECT
     if not os.path.lexists(dst):
         return dst
@@ -2452,7 +2408,7 @@ def install_target():
     if safe.is_link(dst) or not os.path.isdir(dst):
         what = 'is not a folder of the HUD'
     elif os.path.lexists(os.path.join(dst, '.git')) or os.path.isdir(os.path.join(dst, 'tools')):
-        what = 'is a project folder of its own: run the update.bat in it, or move it away'
+        what = f'is a project folder of its own: run the {safe.UPDATER} in it, or move it away'
     elif root not in (None, HUD_NAME):
         what = 'holds another mod'
     else:
@@ -2527,7 +2483,7 @@ def remove_other_copies(keep):
             continue
         if os.path.exists(os.path.join(p, '.git')) or os.path.isdir(os.path.join(p, 'tools')):
             warn(f'another Hueco Mundo HUD folder is in tf/custom and loads together with this one: {p}. Delete one of '
-                 'them (keep the one you run update.bat in), then restart TF2.')
+                 f'them (keep the one you run {safe.UPDATER} in), then restart TF2.')
             continue
         try:
             moved = doctor.move_out(p)
