@@ -2145,7 +2145,7 @@ def main():
         build_hud()
         put_in_place(OUT, install)
     finally:
-        shutil.rmtree(os.path.join(PROJECT, safe.TMP), ignore_errors=True)
+        safe.delete_tree(os.path.join(PROJECT, safe.TMP))
         if held:
             held.close()
     if WARNINGS:
@@ -2515,13 +2515,22 @@ def set_desktop_icon(ico):
     except UnicodeEncodeError:   # a path a shortcut file may not hold as written: the icon stays as it is
         print('desktop shortcut icon left as it is (the HUD\'s path has letters outside plain ASCII)')
         return
-    data = open(url, 'rb').read()
-    nl = b'\r\n' if b'\r\n' in data else b'\n'
-    lines = data.splitlines()
-    if not any(l.startswith(b';orig ') for l in lines):
-        lines += [b';orig ' + l for l in lines if l.startswith(b'IconFile=')]
-    lines = [b'IconFile=' + ico_b if l.startswith(b'IconFile=') else l for l in lines]
-    open(url, 'wb').write(nl.join(lines) + nl)
+    try:
+        with open(url, 'rb') as f:
+            data = f.read()
+        nl = b'\r\n' if b'\r\n' in data else b'\n'
+        lines = data.splitlines()
+        if not any(l.startswith(b';orig ') for l in lines):
+            lines += [b';orig ' + l for l in lines if l.startswith(b'IconFile=')]
+        new = nl.join(b'IconFile=' + ico_b if l.startswith(b'IconFile=') else l for l in lines) + nl
+        if new == data:
+            return
+        with open(url, 'r+b') as f:   # (not emptied before it is known that it can be written)
+            f.write(new)
+            f.truncate()
+    except OSError as e:   # read-only, held open, or Windows' controlled folder access keeps programs off the desktop
+        print(f'desktop shortcut icon left as it is ({e})')
+        return
     print('desktop shortcut icon ->', ico)
 
 

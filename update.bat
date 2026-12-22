@@ -46,7 +46,8 @@ if errorlevel 1 exit /b 1
 echo.
 echo  [2/3] Building the HUD and installing it into TF2...
 %PY% tools\build.py --install
-if errorlevel 1 goto nobuild
+rem Not "if errorlevel 1": the code of a crash in Python itself is negative, which that takes for fine
+if not "%errorlevel%"=="0" goto nobuild
 rem TF2 keeps the start of the HUD's sounds in .sound.cache files; stale ones play changed sounds broken,
 rem so they go and TF2 writes fresh ones (the build clears the installed copy's too)
 del /q "%~dp0*.sound.cache" 2>nul
@@ -69,7 +70,7 @@ rem to get them. Returns 1 while one is still missing.
 set "HM_TRIED="
 :tools_check
 call :findtools
-if not defined HM_NOGIT if defined PY if not defined HM_NOPKG exit /b 0
+if not defined HM_NOGIT if defined PY if not defined HM_NOPKG goto tools_running
 echo.
 echo  update.bat needs a few free tools to download and build the HUD, and this PC is missing:
 if defined HM_NOGIT echo   - Git
@@ -93,6 +94,14 @@ for /f "usebackq delims=" %%P in (`%SystemRoot%\System32\WindowsPowerShell\v1.0\
 call :findtools
 if defined PY if defined HM_NOPKG %PY% -m pip install --disable-pip-version-check pillow numpy
 goto tools_check
+
+:tools_running
+rem TF2 has some of the HUD's files open and reads them only when it starts: nothing changes while it runs
+rem (tools\doctor.py says so and ends with 3 then).
+%PY% tools\doctor.py --running 2>nul
+if not errorlevel 3 exit /b 0
+pause
+exit /b 1
 
 :tools_manual
 set "HM_PIP=%PY%"

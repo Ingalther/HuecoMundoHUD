@@ -15,7 +15,9 @@ import errno
 import filecmp
 import os
 import shutil
+import stat
 import subprocess
+import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -73,6 +75,23 @@ def write_whole(path, text):
         except OSError:
             pass
         raise
+
+
+def delete_tree(path, must=False):
+    """Deletes a folder that holds only the HUD's own files. Windows refuses to delete a file marked read-only: the mark
+    goes first. What a program holds open stays; with must, that is an OSError."""
+    def unmark(func, p, _):
+        try:
+            os.chmod(p, stat.S_IWRITE)
+            func(p)
+        except OSError:
+            pass
+    if os.name == 'nt':
+        shutil.rmtree(path, **{'onexc' if sys.version_info >= (3, 12) else 'onerror': unmark})
+    else:
+        shutil.rmtree(path, ignore_errors=True)
+    if must and os.path.lexists(path):
+        raise OSError(f'{path} could not be deleted (a program has a file in it open)')
 
 
 # ------------------------------------------------------------------ whose a file is
@@ -151,7 +170,7 @@ def _clear_tmp(root):
     tmp = os.path.join(root, TMP)
     if is_link(tmp):
         raise Stopped(f'{tmp} is a link; remove it and run the update again. Nothing was changed.')
-    shutil.rmtree(tmp, ignore_errors=True)
+    delete_tree(tmp)
     if os.path.lexists(tmp):
         raise Stopped(f'{tmp} could not be deleted (a program has a file in it open). Close it and run the update '
                       'again. Nothing was changed.')
@@ -257,7 +276,7 @@ def sync(new, dst, parts, made=lambda path: False, extra=()):
         text = (f'the HUD in {dst} could not be replaced ({why}).\nMost often a program has one of its files open '
                 '(TF2, an editor, an antivirus scan), or the disk is full. ')
         if not left:
-            shutil.rmtree(os.path.join(dst, TMP), ignore_errors=True)
+            delete_tree(os.path.join(dst, TMP))
             raise Stopped(text + 'It is as it was before. Close it, then run the update again.') from e
         keep = [(a, b) for a, b in left if YOURS in os.path.basename(a)]
         text += 'Close it, then run the update again: it puts the HUD right.'
@@ -271,7 +290,7 @@ def sync(new, dst, parts, made=lambda path: False, extra=()):
             except OSError:
                 break
             d = os.path.dirname(d)
-    shutil.rmtree(os.path.join(dst, TMP), ignore_errors=True)
+    delete_tree(os.path.join(dst, TMP))
     return kept
 
 
