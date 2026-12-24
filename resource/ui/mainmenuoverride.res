@@ -4004,7 +4004,7 @@
 		"visible"		"1"
 		"enabled"		"1"
 		"mouseinputenabled"		"0"
-		"labelText"		"Hueco Mundo HUD v1.6.3  -  made by Ingalther"
+		"labelText"		"Hueco Mundo HUD v1.6.4  -  made by Ingalther"
 		"textAlignment"		"east"
 		"font"		"HM_Small"
 		"fgcolor"		"150 152 150 110"
