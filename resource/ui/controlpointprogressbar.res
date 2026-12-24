@@ -48,16 +48,16 @@
 	{
 		"ControlName"		"CIconPanel"
 		"fieldName"		"TeardropSide"
-		"xpos"		"24"
+		"xpos"		"35"
 		"ypos"		"0"
-		"zpos"		"21"
+		"zpos"		"20"
 		"wide"		"31"
-		"tall"		"0"
+		"tall"		"31"
 		"visible"		"0"
 		"enabled"		"1"
 		"scaleImage"		"1"
 		"icon"		"cappoint_progressbar_teardrop"
-		"iconColor"		"0 0 0 0"
+		"iconColor"		"HM_Bone"
 	}
 	"ProgressText"
 	{

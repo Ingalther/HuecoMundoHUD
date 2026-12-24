@@ -2348,8 +2348,10 @@ def patch_two_escorts(root):
 def patch_cp_progress(root):
     """The capture ring: a torn ink rim instead of the tan teardrop, no larger than the room between the points' icons and
     the centre cards (CP_ROOM): it lay under the Medic's and the Demoman's. The game stands the panel on the icon; when
-    the points stand in two rows it puts the ring at the icon's outer corner, by the teardrop's width: the ring's own. The
-    reason a point cannot be taken goes over the ring on a card of its own; the stock's sign, shown with the text and
+    the points stand in two rows it puts the ring at the icon's outer corner, by the teardrop's width: the ring's own, so
+    the note stays clear of the point above. There the ring is over the next point's icon, so the game's own pointer
+    (drawn in that case only) stays under it, in the colour of its edge: its tip is on the corner of the icon it is for.
+    The reason a point cannot be taken goes over the ring on a card of its own; the stock's sign, shown with the text and
     only then, carries it as its border (its own picture crossed the text)."""
     body = next(e[1] for e in root if isinstance(e[1], list))
     for n in ('Teardrop', 'TeardropSide'):
@@ -2361,6 +2363,7 @@ def patch_cp_progress(root):
     mid = _num(own, 'wide') / 2 + 0.5                   # as in the stock: half a unit right of the panel's middle
     rim, pie, (w, h) = CP_ROOM, 25, manga.CP_NOTE
     kv.add_block(body, 'HM_CpRim', img_panel('HM_CpRim', round(mid - rim / 2), 0, rim, rim, 'cp_rim', z=21))
+    kv.setmany(kv.find(body, 'TeardropSide'), xpos=round(mid - rim / 2), zpos=20, tall=rim, iconColor='HM_Bone')
     kv.setmany(kv.find(body, 'ProgressBar'), xpos=round(mid - pie / 2), ypos=(rim - pie) // 2, wide=pie, tall=pie)
     kv.setmany(kv.find(body, 'Blocked'), xpos=round(mid - w / 2), ypos=0, zpos=22, wide=w, tall=h, icon='', border='HM_CpNote')
     kv.setmany(kv.find(body, 'ProgressText'), xpos=round(mid - w / 2) + 1, ypos=-2, wide=w - 2, tall=h + 4,
