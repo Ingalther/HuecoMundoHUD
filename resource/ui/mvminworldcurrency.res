@@ -13,7 +13,7 @@
 		"visible"		"1"
 		"enabled"		"1"
 		"PaintBackgroundType"		"0"
-		"bgcolor_override"		"TanLight"
+		"bgcolor_override"		"46 214 140 255"
 	}
 	"BackgroundGood"
 	{
@@ -27,7 +27,7 @@
 		"visible"		"1"
 		"enabled"		"1"
 		"PaintBackgroundType"		"0"
-		"bgcolor_override"		"46 214 140 250"
+		"bgcolor_override"		"9 9 11 245"
 	}
 	"MoneyImagePanel"
 	{
@@ -48,7 +48,7 @@
 		"ControlName"		"CExLabel"
 		"fieldName"		"CurrencyGood"
 		"font"		"HudFontSmallestBold"
-		"fgcolor"		"CreditsGreen"
+		"fgcolor"		"132 204 96 255"
 		"xpos"		"9"
 		"ypos"		"1"
 		"zpos"		"4"
@@ -64,7 +64,7 @@
 		"ControlName"		"CExLabel"
 		"fieldName"		"CurrencyBad"
 		"font"		"HudFontSmallestBold"
-		"fgcolor"		"TanDarker"
+		"fgcolor"		"HM_Ash"
 		"xpos"		"9"
 		"ypos"		"1"
 		"zpos"		"4"

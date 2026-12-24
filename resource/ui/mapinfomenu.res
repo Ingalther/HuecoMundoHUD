@@ -208,7 +208,7 @@
 		"command"		"continue"
 		"default"		"1"
 		"font"		"MenuSmallFont"
-		"fgcolor"		"Black"
+		"fgcolor"		"Button.TextColor"
 	}
 	"MapInfoWatchIntro" [$WIN32]
 	{
@@ -232,7 +232,7 @@
 		"command"		"intro"
 		"default"		"1"
 		"font"		"MenuSmallFont"
-		"fgcolor"		"Black"
+		"fgcolor"		"Button.TextColor"
 	}
 	"MapInfoBack" [$WIN32]
 	{
@@ -256,7 +256,7 @@
 		"brighttext"		"0"
 		"command"		"back"
 		"font"		"MenuSmallFont"
-		"fgcolor"		"Black"
+		"fgcolor"		"Button.TextColor"
 	}
 	"MenuBG"
 	{

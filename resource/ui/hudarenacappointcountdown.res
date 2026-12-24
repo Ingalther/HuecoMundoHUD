@@ -5,7 +5,7 @@
 	{
 		"ControlName"		"CExLabel"
 		"fieldName"		"CapCountdownLabel"
-		"font"		"HudFontMedium"
+		"font"		"HM_DamageBig"
 		"xpos"		"0"
 		"ypos"		"0"
 		"zpos"		"-1"
@@ -18,7 +18,7 @@
 		"wrap"		"0"
 		"labelText"		"%capturetime%"
 		"textAlignment"		"center"
-		"fgcolor"		"208 209 209 255"
+		"fgcolor"		"HM_Bone"
 		"bgcolor"		"208 209 209 255"
 	}
 }

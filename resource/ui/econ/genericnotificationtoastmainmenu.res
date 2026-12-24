@@ -12,8 +12,8 @@
 		"tall"		"50"
 		"visible"		"1"
 		"enabled"		"1"
-		"fgcolor"		"44 45 45 255"
-		"fgcolor_override"		"44 45 45 255"
+		"fgcolor"		"HM_Bone"
+		"fgcolor_override"		"HM_Bone"
 	}
 	"AvatarBGPanel"
 	{
@@ -47,8 +47,8 @@
 	{
 		"ControlName"		"CExLabel"
 		"fieldName"		"AvatarTextLabel"
-		"fgcolor"		"44 45 45 255"
-		"fgcolor_override"		"44 45 45 255"
+		"fgcolor"		"HM_Bone"
+		"fgcolor_override"		"HM_Bone"
 		"xpos"		"45"
 		"ypos"		"7"
 		"zpos"		"2"
@@ -67,8 +67,8 @@
 	{
 		"ControlName"		"CExLabel"
 		"fieldName"		"TextLabel"
-		"fgcolor"		"44 45 45 255"
-		"fgcolor_override"		"44 45 45 255"
+		"fgcolor"		"HM_Bone"
+		"fgcolor_override"		"HM_Bone"
 		"if_high_priority"
 		{
 			"fgcolor"		"BrightYellow"

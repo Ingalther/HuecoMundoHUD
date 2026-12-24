@@ -69,7 +69,7 @@
 			"enabled"		"1"
 			"wrap"		"1"
 			"proportionaltoparent"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -88,7 +88,7 @@
 			"enabled"		"1"
 			"wrap"		"1"
 			"proportionaltoparent"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{
@@ -242,7 +242,7 @@
 			"enabled"		"1"
 			"wrap"		"1"
 			"proportionaltoparent"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -261,7 +261,7 @@
 			"enabled"		"1"
 			"wrap"		"1"
 			"proportionaltoparent"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{
@@ -457,7 +457,7 @@
 			"enabled"		"1"
 			"wrap"		"1"
 			"proportionaltoparent"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -476,7 +476,7 @@
 			"enabled"		"1"
 			"wrap"		"1"
 			"proportionaltoparent"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{
@@ -671,7 +671,7 @@
 			"enabled"		"1"
 			"wrap"		"1"
 			"proportionaltoparent"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -690,7 +690,7 @@
 			"enabled"		"1"
 			"wrap"		"1"
 			"proportionaltoparent"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{
@@ -902,7 +902,7 @@
 			"enabled"		"1"
 			"wrap"		"1"
 			"proportionaltoparent"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -921,7 +921,7 @@
 			"enabled"		"1"
 			"wrap"		"1"
 			"proportionaltoparent"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{

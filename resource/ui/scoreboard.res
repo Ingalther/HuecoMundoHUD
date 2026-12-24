@@ -18,7 +18,7 @@
 		"medal_column_width"		"18"
 		"avatar_width"		"28"
 		"spacer"		"5"
-		"name_width"		"107"
+		"name_width"		"102"
 		"nemesis_width"		"15"
 		"class_width"		"15"
 		"score_width"		"25"
@@ -197,7 +197,7 @@
 		{
 			"visible"		"0"
 		}
-		"fgcolor"		"122 124 124 255"
+		"fgcolor"		"226 226 220 255"
 	}
 	"BlueTeamScore"
 	{
@@ -285,7 +285,7 @@
 		{
 			"visible"		"0"
 		}
-		"fgcolor"		"122 124 124 255"
+		"fgcolor"		"226 226 220 255"
 	}
 	"RedTeamScore"
 	{
@@ -372,8 +372,10 @@
 		"enabled"		"1"
 		"if_mvm"
 		{
-			"ypos"		"0"
+			"ypos"		"12"
 			"visible"		"1"
+			"xpos"		"24"
+			"wide"		"160"
 		}
 	}
 	"TimerBG"
@@ -476,8 +478,10 @@
 		"enabled"		"1"
 		"if_mvm"
 		{
-			"ypos"		"0"
+			"ypos"		"12"
 			"visible"		"1"
+			"xpos"		"428"
+			"wide"		"188"
 		}
 	}
 	"BluePlayerList"
@@ -564,7 +568,9 @@
 		"enabled"		"1"
 		"if_mvm"
 		{
-			"ypos"		"428"
+			"ypos"		"24"
+			"xpos"		"24"
+			"wide"		"160"
 		}
 	}
 	"SpectatorsInQueue"
@@ -800,6 +806,7 @@
 		{
 			"visible"		"1"
 			"wide"		"175"
+			"ypos"		"365"
 		}
 	}
 	"ServerLabelNew"
@@ -864,6 +871,7 @@
 		"if_mvm"
 		{
 			"visible"		"1"
+			"ypos"		"385"
 		}
 	}
 	"PlayerScoreLabel"
@@ -1106,6 +1114,7 @@
 		"if_mvm"
 		{
 			"visible"		"1"
+			"ypos"		"382"
 		}
 		"KillsLabel"
 		{
@@ -1844,6 +1853,10 @@
 		"scaleImage"		"1"
 		"image"		"replay/thumbnails/hm/score_blue"
 		"mouseinputenabled"		"0"
+		"if_mvm"
+		{
+			"visible"		"0"
+		}
 	}
 	"HM_RedHead"
 	{
@@ -1859,6 +1872,10 @@
 		"scaleImage"		"1"
 		"image"		"replay/thumbnails/hm/score_red"
 		"mouseinputenabled"		"0"
+		"if_mvm"
+		{
+			"visible"		"0"
+		}
 	}
 	"HM_BlueSeal"
 	{
@@ -1874,6 +1891,10 @@
 		"scaleImage"		"1"
 		"image"		"replay/thumbnails/hm/score_seal_blue"
 		"mouseinputenabled"		"0"
+		"if_mvm"
+		{
+			"visible"		"0"
+		}
 	}
 	"HM_RedSeal"
 	{
@@ -1889,6 +1910,10 @@
 		"scaleImage"		"1"
 		"image"		"replay/thumbnails/hm/score_seal_red"
 		"mouseinputenabled"		"0"
+		"if_mvm"
+		{
+			"visible"		"0"
+		}
 	}
 	"HM_ScoreKanji"
 	{

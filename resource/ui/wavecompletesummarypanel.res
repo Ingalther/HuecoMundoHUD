@@ -13,7 +13,7 @@
 		"pinCorner"		"0"
 		"visible"		"1"
 		"enabled"		"1"
-		"image"		"replay/thumbnails/hm/panel_thin"
+		"image"		"replay/thumbnails/hm/panel"
 		"src_corner_height"		"22"
 		"src_corner_width"		"22"
 		"draw_corner_width"		"5"
@@ -45,7 +45,7 @@
 			"fgcolor"		"black"
 			"PaintBackgroundType"		"2"
 			"fgcolor_override"		"black"
-			"bgcolor_override"		"190 60 60 225"
+			"bgcolor_override"		"18 60 44 235"
 		}
 		"WaveCompleteLabel"
 		{
@@ -97,7 +97,7 @@
 			"ypos"		"9"
 			"wide"		"30"
 			"tall"		"20"
-			"fgcolor"		"CreditsGreen"
+			"fgcolor"		"132 204 96 255"
 		}
 		"CreditMissedTextLabel"
 		{
@@ -149,7 +149,7 @@
 			"ypos"		"33"
 			"wide"		"30"
 			"tall"		"20"
-			"fgcolor"		"CreditsGreen"
+			"fgcolor"		"132 204 96 255"
 		}
 	}
 	"RatingContainer"
@@ -214,7 +214,7 @@
 		"pinCorner"		"0"
 		"visible"		"0"
 		"enabled"		"1"
-		"image"		"replay/thumbnails/hm/panel_thin"
+		"image"		"replay/thumbnails/hm/panel"
 		"src_corner_height"		"22"
 		"src_corner_width"		"22"
 		"draw_corner_width"		"5"
@@ -254,7 +254,7 @@
 			"ypos"		"3"
 			"wide"		"30"
 			"tall"		"20"
-			"fgcolor"		"CreditsGreen"
+			"fgcolor"		"132 204 96 255"
 		}
 	}
 }

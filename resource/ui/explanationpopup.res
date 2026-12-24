@@ -18,7 +18,7 @@
 		"enabled"		"1"
 		"wrap"		"1"
 		"proportionaltoparent"		"1"
-		"fgcolor_override"		"40 41 41 255"
+		"fgcolor_override"		"HM_Bone"
 		"auto_tall_tocontents"		"1"
 	}
 	"TextLabel"
@@ -38,7 +38,7 @@
 		"enabled"		"1"
 		"wrap"		"1"
 		"proportionaltoparent"		"1"
-		"fgcolor_override"		"40 41 41 255"
+		"fgcolor_override"		"HM_BoneMid"
 		"auto_tall_tocontents"		"1"
 	}
 	"CloseButton"

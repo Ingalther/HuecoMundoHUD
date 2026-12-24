@@ -85,7 +85,7 @@
 		"enabled"		"1"
 		"textAlignment"		"center"
 		"font"		"ScoreboardVerySmall"
-		"fgcolor"		"TFOrange"
+		"fgcolor"		"HM_Bone"
 	}
 	"HM_HealthLost"
 	{

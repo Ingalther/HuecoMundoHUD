@@ -67,7 +67,7 @@
 		"ypos"		"19"
 		"wide"		"100"
 		"tall"		"6"
-		"fillcolor"		"216 217 217 51"
+		"fillcolor"		"30 31 32 220"
 		"zpos"		"4"
 		"visible"		"1"
 		"enabled"		"1"

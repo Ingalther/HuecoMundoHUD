@@ -114,6 +114,7 @@
 		"defaultBgColor_override"		"SaleGreen"
 		"sound_depressed"		"UI/buttonclick.wav"
 		"sound_released"		"UI/buttonclickrelease.wav"
+		"disabledfgcolor2_override"		"0 0 0 255"
 	}
 	"DeclineButton"
 	{

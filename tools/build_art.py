@@ -213,6 +213,9 @@ def panels(out):
     out.thumb('item_plain', P((12, 13, 14, 235), (60, 62, 62, 255)), mips=False)
     out.thumb('item_sel', P((16, 40, 30, 240), EM, border_px=3), mips=False)
     out.thumb('blank', rgba((8, 8)), mips=False)
+    # Mann vs. Machine: the wave's and the tank's progress and their track (panels.mvm)
+    out.thumb('wave_fill', P((30, 112, 78, 250), EM), mips=False)
+    out.thumb('wave_track', P((9, 10, 11, 240), LINE), mips=False)
 
 
 def gradient(w, h, stops, axis='x', color=(6, 7, 8)):
@@ -449,6 +452,10 @@ def extras_art(out):
     out.thumb('inspect_bg', manga.countdown_card(seed=461, size=(512, 512)))
     out.thumb('escort_strip', manga.escort_strip())
     out.thumb('cp_rim', manga.cp_rim())
+    out.thumb('cp_note', manga.cp_note())
+    out.thumb('cp_capper', manga.cp_capper())
+    out.thumb('cp_count', manga.cp_count())
+    out.thumb('cp_timer', manga.cp_timer())
     # backpack / item selection / crafting (screens.backpack, item_selection, crafting)
     out.thumb('search_bar', manga.search_bar())
     out.thumb('search_field', manga.search_bar(glass=False))
@@ -504,6 +511,10 @@ def manga_assets(out, pdir):
     out.thumb('score_seal_red', manga.seal('赤', 410))
     out.thumb('rule_v', manga.rule_v(), mips=False)
     out.thumb('top_band', manga.top_band())
+    out.thumb('state_plate', manga.state_plate())
+    for name, tint in (('off', None), ('blue', (84, 138, 214)), ('red', (214, 74, 74))):
+        out.thumb('round_' + name, manga.round_mark(tint))
+    out.thumb('arena_page', manga.arena_page())
     out.thumb('portrait_frame', manga.portrait_frame(), mips=False)
     out.thumb('eyes', manga.ulq_eyes())
     out.thumb('lanza', manga.lanza(1024, 256))

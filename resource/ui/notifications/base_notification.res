@@ -9,7 +9,7 @@
 		"ypos"		"0"
 		"zpos"		"-1"
 		"wide"		"140"
-		"tall"		"44"
+		"tall"		"38"
 		"autoResize"		"0"
 		"pinCorner"		"0"
 		"visible"		"1"
@@ -29,6 +29,9 @@
 		"enabled"		"1"
 		"scaleImage"		"1"
 		"icon"		"ico_notify_sixty_seconds"
+		"paintbackground"		"1"
+		"PaintBackgroundType"		"0"
+		"bgcolor_override"		"226 226 220 235"
 	}
 	"Notification_Label"
 	{

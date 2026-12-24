@@ -195,7 +195,7 @@
 		"ypos"		"-5"
 		"zpos"		"0"
 		"wide"		"365"
-		"tall"		"28"
+		"tall"		"33"
 		"visible"		"0"
 		"proportionaltoaparent"		"1"
 		"border"		"HM_TopBand"
@@ -276,13 +276,13 @@
 		{
 			"xpos"		"cs-0.5"
 			"wide"		"130"
-			"delta_item_x"		"35"
-			"delta_item_start_y"		"12"
-			"delta_item_end_y"		"50"
-			"PositiveColor"		"0 255 0 255"
-			"NegativeColor"		"255 0 0 255"
+			"delta_item_x"		"54"
+			"delta_item_start_y"		"25"
+			"delta_item_end_y"		"41"
+			"PositiveColor"		"46 214 140 255"
+			"NegativeColor"		"222 58 72 255"
 			"delta_lifetime"		"1.5"
-			"delta_item_font"		"HudFontMediumSmall"
+			"delta_item_font"		"HM_TimeAdd"
 		}
 		"TimePanelValue"
 		{
@@ -467,7 +467,7 @@
 				"pinCorner"		"0"
 				"visible"		"0"
 				"enabled"		"1"
-				"image"		"replay/thumbnails/hm/panel_thin"
+				"image"		"replay/thumbnails/hm/panel"
 				"src_corner_height"		"22"
 				"src_corner_width"		"22"
 				"draw_corner_width"		"3"
@@ -696,6 +696,8 @@
 			"if_large"
 			{
 				"tall"		"315"
+				"linespacing"		"24"
+				"linegap"		"1"
 			}
 		}
 		"BluePlayerListBG"
@@ -828,6 +830,8 @@
 			"if_large"
 			{
 				"tall"		"315"
+				"linespacing"		"24"
+				"linegap"		"1"
 			}
 		}
 		"RedPlayerListBG"

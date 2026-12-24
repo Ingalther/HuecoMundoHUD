@@ -77,10 +77,10 @@
 		"pinCorner"		"0"
 		"visible"		"1"
 		"enabled"		"1"
-		"font"		"HudFontMedium"
+		"font"		"HM_DamageBig"
 		"labelText"		"VS"
 		"textAlignment"		"center"
-		"fgcolor"		"HudOffWhite"
+		"fgcolor"		"HM_Bone"
 	}
 	"redpanel"
 	{

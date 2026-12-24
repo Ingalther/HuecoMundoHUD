@@ -58,7 +58,7 @@
 		"font"		"DefaultSmall"
 		"fgcolor"		"TanDarker"
 		"xpos"		"33"
-		"ypos"		"17"
+		"ypos"		"22"
 		"zpos"		"1"
 		"wide"		"44"
 		"tall"		"13"

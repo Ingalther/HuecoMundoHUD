@@ -66,7 +66,7 @@
 	{
 		"ControlName"		"Label"
 		"fieldName"		"TargetNameLabel"
-		"font"		"HM_NoticeTitle"
+		"font"		"HM_TargetName"
 		"xpos"		"8"
 		"ypos"		"5"
 		"zpos"		"1"
@@ -85,7 +85,7 @@
 	{
 		"ControlName"		"Label"
 		"fieldName"		"TargetDataLabel"
-		"font"		"HM_NoticeBody"
+		"font"		"HM_TargetData"
 		"xpos"		"8"
 		"ypos"		"17" [$WIN32]
 		"ypos"		"22" [$X360]

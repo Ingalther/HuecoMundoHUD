@@ -70,7 +70,7 @@
 		"ypos_minmode"		"36"
 		"wide_minmode"		"40"
 		"tall_minmode"		"16"
-		"font_minmode"		"HM_Metal"
+		"font_minmode"		"HM_MMCount"
 	}
 	"HM_MMMetal"
 	{
@@ -85,7 +85,7 @@
 		"enabled"		"1"
 		"labelText"		"METAL"
 		"textAlignment"		"east"
-		"font"		"HM_Small"
+		"font"		"HM_MMWord"
 		"fgcolor"		"HM_BoneMid"
 		"wide_minmode"		"60"
 		"tall_minmode"		"16"

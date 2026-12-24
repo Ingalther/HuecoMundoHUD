@@ -14,7 +14,7 @@
 		"pinCorner"		"0"
 		"visible"		"1"
 		"enabled"		"1"
-		"image"		"replay/thumbnails/hm/panel_thin"
+		"image"		"replay/thumbnails/hm/panel"
 		"src_corner_height"		"23"
 		"src_corner_width"		"23"
 		"draw_corner_width"		"8"
@@ -62,7 +62,7 @@
 		"fieldName"		"TournamentNameEdit"
 		"xpos"		"8"
 		"ypos"		"27"
-		"wide"		"120"
+		"wide"		"50"
 		"tall"		"16"
 		"autoResize"		"0"
 		"pinCorner"		"0"
@@ -116,7 +116,7 @@
 		"command"		"teamnotready"
 		"default"		"1"
 		"font"		"HudFontSmallestBold"
-		"fgcolor"		"Red"
+		"fgcolor"		"HM_Crimson"
 	}
 	"TournamentReadyButton"
 	{
@@ -138,6 +138,6 @@
 		"command"		"teamready"
 		"default"		"1"
 		"font"		"HudFontSmallestBold"
-		"fgcolor"		"FooterBGBlack"
+		"fgcolor"		"Button.TextColor"
 	}
 }

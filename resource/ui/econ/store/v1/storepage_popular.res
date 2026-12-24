@@ -266,6 +266,7 @@
 			"armedFgColor_override"		"255 255 255 255"
 			"defaultFgColor_override"		"208 209 209 255"
 			"fgcolor"		"208 209 209 255"
+			"depressedFgColor_override"		"255 255 255 255"
 		}
 	}
 	"ItemDetailsButton"
@@ -309,6 +310,7 @@
 			"armedFgColor_override"		"255 255 255 255"
 			"defaultFgColor_override"		"208 209 209 255"
 			"fgcolor"		"208 209 209 255"
+			"depressedFgColor_override"		"255 255 255 255"
 		}
 	}
 	"PreviewBG"
@@ -396,6 +398,7 @@
 			"armedFgColor_override"		"255 255 255 255"
 			"defaultFgColor_override"		"100 101 101 255"
 			"fgcolor"		"100 101 101 255"
+			"depressedFgColor_override"		"255 255 255 255"
 		}
 	}
 	"PopularityLabel"
@@ -659,7 +662,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -677,7 +680,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{
@@ -825,7 +828,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -843,7 +846,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{
@@ -1036,7 +1039,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -1054,7 +1057,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{
@@ -1247,7 +1250,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -1265,7 +1268,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{
@@ -1458,7 +1461,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -1476,7 +1479,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{
@@ -1669,7 +1672,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -1687,7 +1690,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{
@@ -1880,7 +1883,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -1898,7 +1901,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{
@@ -2091,7 +2094,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -2109,7 +2112,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{
@@ -2302,7 +2305,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -2320,7 +2323,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{
@@ -2512,7 +2515,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_Bone"
 		}
 		"TextLabel"
 		{
@@ -2530,7 +2533,7 @@
 			"visible"		"1"
 			"enabled"		"1"
 			"wrap"		"1"
-			"fgcolor_override"		"40 41 41 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"CloseButton"
 		{

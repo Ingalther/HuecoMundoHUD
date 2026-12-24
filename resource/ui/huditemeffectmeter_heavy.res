@@ -12,6 +12,8 @@
 		"tall"		"34"
 		"MeterFG"		"46 214 140 255"
 		"MeterBG"		"122 124 124 110"
+		"zpos"		"-1"
+		"zpos_minmode"		"0"
 		"xpos_minmode"		"c133"
 		"ypos_minmode"		"380"
 		"wide_minmode"		"138"
@@ -59,7 +61,7 @@
 		"ypos_minmode"		"0"
 		"wide_minmode"		"60"
 		"tall_minmode"		"16"
-		"font_minmode"		"HM_Small"
+		"font_minmode"		"HM_MMWord"
 		"textAlignment_minmode"		"east"
 		"visible_minmode"		"1"
 	}
@@ -82,10 +84,10 @@
 		"brighttext"		"0"
 		"fgcolor_override"		"46 214 140 255"
 		"bgcolor_override"		"10 10 12 255"
-		"xpos_minmode"		"64"
 		"ypos_minmode"		"6"
-		"wide_minmode"		"70"
 		"tall_minmode"		"4"
+		"xpos_minmode"		"64"
+		"wide_minmode"		"70"
 	}
 	"ItemEffectMeterLabel2"
 	{
@@ -177,9 +179,9 @@
 		"paintbackground"		"1"
 		"bgcolor_override"		"3 141 89 153"
 		"mouseinputenabled"		"0"
-		"xpos_minmode"		"64"
 		"ypos_minmode"		"6"
-		"wide_minmode"		"70"
 		"tall_minmode"		"4"
+		"xpos_minmode"		"64"
+		"wide_minmode"		"70"
 	}
 }

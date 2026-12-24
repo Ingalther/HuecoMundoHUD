@@ -49,6 +49,18 @@ def children(body, skip=()):
     return [(k, v) for k, v, *_ in body if isinstance(v, list) and k not in skip]
 
 
+BARS = ('ItemEffectMeter', 'HM_BarTint', 'ItemEffectMeter2', 'HM_BarTint2')
+
+
+def bar_place(body, name, x, w, gap=2):
+    """xpos / wide of an item meter's bar and of the emerald sheet over it: all of the place, or half of it each for the
+    Thermal Thruster's two launches, side by side."""
+    if kv.find(body, 'ItemEffectMeter2') is None:
+        return dict(xpos=x, wide=w)
+    half = (w - gap) // 2
+    return dict(xpos=x + w - half if name.endswith('2') else x, wide=half)
+
+
 # ------------------------------------------------------------------ files
 def health(body):
     """hudplayerhealth.res: the current health alone, right-aligned to the plate's inner end (no max), the status icons
@@ -102,7 +114,9 @@ def ammo(body):
         blk = kv.find(body, n)
         if blk is not None:
             mm(blk, xpos=56 + d, ypos=14 + d, wide=44, tall=18, font='HM_MMRes')
-    only_mm(body, 'HM_MMAmmoLabel', B.label('HM_MMAmmoLabel', 0, 0, 0, 0, 'AMMO', 'HM_Small', 'HM_Bone', 'east'),
+            if not d:
+                mm(blk, fgcolor='HM_BoneMid')
+    only_mm(body, 'HM_MMAmmoLabel', B.label('HM_MMAmmoLabel', 0, 0, 0, 0, 'AMMO', 'HM_MMWord', 'HM_Bone', 'east'),
             (PLATE[0] - 50, 22, 40, 12))
     only_mm(body, 'HM_MMPlateA', B.img_panel('HM_MMPlateA', 0, 0, 0, 0, 'mm_plate_a', z=0), (0, 0, PLATE[0], PLATE[1]))
 
@@ -124,10 +138,10 @@ def killstreak(body):
         hide(blk)
     blk = kv.find(body, 'ItemEffectMeterLabel')
     if blk is not None:
-        mm(blk, xpos=0, ypos=0, wide=56, tall=STRIP_H, textAlignment='east')
+        mm(blk, xpos=0, ypos=0, wide=56, tall=STRIP_H, font='HM_MMWord', textAlignment='east')
     blk = kv.find(body, 'ItemEffectMeterCount')
     if blk is not None:
-        mm(blk, xpos=60, ypos=0, wide=20, tall=STRIP_H, font='HM_Metal')
+        mm(blk, xpos=60, ypos=0, wide=20, tall=STRIP_H, font='HM_MMCount')
 
 
 def meter(body, slot, row):
@@ -139,11 +153,11 @@ def meter(body, slot, row):
     mm(top, xpos=c(A_X), ypos=UNDER + idx * STRIP_H, wide=PLATE[0], tall=STRIP_H)
     for name, blk in children(body, skip=('HudItemEffectMeter',)):
         if name == 'ItemEffectMeterLabel':
-            mm(blk, xpos=0, ypos=0, wide=BAR_X - 4, tall=STRIP_H, font='HM_Small', textAlignment='east', visible=1)
-        elif name in ('ItemEffectMeter', 'HM_BarTint'):
-            mm(blk, xpos=BAR_X, ypos=(STRIP_H - 4) // 2, wide=BAR_W, tall=4)
+            mm(blk, xpos=0, ypos=0, wide=BAR_X - 4, tall=STRIP_H, font='HM_MMWord', textAlignment='east', visible=1)
+        elif name in BARS:
+            mm(blk, ypos=(STRIP_H - 4) // 2, tall=4, **bar_place(body, name, BAR_X, BAR_W))
         elif name == 'ItemEffectMeterCount':
-            mm(blk, xpos=BAR_X, ypos=0, wide=40, tall=STRIP_H, font='HM_Metal')
+            mm(blk, xpos=BAR_X, ypos=0, wide=40, tall=STRIP_H, font='HM_MMCount')
         elif name.startswith('KillComboClassIcon'):
             i = int(name[-1])
             mm(blk, xpos=BAR_X + 30 + (i - 1) * 12, ypos=2, wide=11, tall=11)
@@ -181,8 +195,8 @@ def pipes(body):
         for n, d in (('NumPipesLabel', 0), ('NumPipesLabelDropshadow', 1)):
             blk = kv.find(pnl, n)
             if blk is not None:
-                mm(blk, xpos=48 + d, ypos=d, wide=22, tall=STICKY_T, font='HM_Metal')
-        only_mm(pnl, 'HM_MMStickies', B.label('HM_MMStickies', 0, 0, 0, 0, 'STICKIES', 'HM_Small', 'HM_BoneMid', 'east'),
+                mm(blk, xpos=48 + d, ypos=d, wide=22, tall=STICKY_T, font='HM_MMCount')
+        only_mm(pnl, 'HM_MMStickies', B.label('HM_MMStickies', 0, 0, 0, 0, 'STICKIES', 'HM_MMWord', 'HM_BoneMid', 'east'),
                 (0, 0, 44, STICKY_T))
 
 
@@ -196,8 +210,8 @@ def account(body):
             hide(blk)
     blk = kv.find(body, 'AccountValue')
     if blk is not None:
-        mm(blk, xpos=BAR_X, ypos=B.ACCOUNT_RISE, wide=40, tall=STRIP_H, font='HM_Metal')
-    only_mm(body, 'HM_MMMetal', B.label('HM_MMMetal', 0, 0, 0, 0, 'METAL', 'HM_Small', 'HM_BoneMid', 'east'),
+        mm(blk, xpos=BAR_X, ypos=B.ACCOUNT_RISE, wide=40, tall=STRIP_H, font='HM_MMCount')
+    only_mm(body, 'HM_MMMetal', B.label('HM_MMMetal', 0, 0, 0, 0, 'METAL', 'HM_MMWord', 'HM_BoneMid', 'east'),
             (0, B.ACCOUNT_RISE, BAR_X - 4, STRIP_H))
 
 

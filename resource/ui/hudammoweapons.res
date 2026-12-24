@@ -110,6 +110,7 @@
 		"wide_minmode"		"44"
 		"tall_minmode"		"18"
 		"font_minmode"		"HM_MMRes"
+		"fgcolor_minmode"		"HM_BoneMid"
 	}
 	"AmmoInReserveShadow"
 	{
@@ -212,7 +213,7 @@
 		"enabled"		"1"
 		"labelText"		"AMMO"
 		"textAlignment"		"east"
-		"font"		"HM_Small"
+		"font"		"HM_MMWord"
 		"fgcolor"		"HM_Bone"
 		"wide_minmode"		"40"
 		"tall_minmode"		"12"

@@ -120,7 +120,7 @@
 				"pinCorner"		"0"
 				"visible"		"0"
 				"enabled"		"1"
-				"image"		"replay/thumbnails/hm/panel_thin"
+				"image"		"replay/thumbnails/hm/panel"
 				"src_corner_height"		"22"
 				"src_corner_width"		"22"
 				"draw_corner_width"		"3"
@@ -224,6 +224,11 @@
 		"fieldName"		"TopBar"
 		"visible"		"0"
 		"tall"		"0"
+		"wide"		"0"
+		"if_mvm"
+		{
+			"tall"		"48"
+		}
 	}
 	"BottomBar"
 	{
@@ -259,9 +264,7 @@
 		"font"		"HM_NoticeTitle"
 		"if_mvm"
 		{
-			"xpos"		"c-190"
-			"ypos"		"1"
-			"wide"		"380"
+			"ypos"		"2"
 			"textAlignment"		"center"
 		}
 		"zpos"		"2"
@@ -275,7 +278,7 @@
 		"ControlName"		"CExLabel"
 		"fieldName"		"BuyBackLabel"
 		"xpos"		"c-190"
-		"ypos"		"16"
+		"ypos"		"32"
 		"wide"		"380"
 		"tall"		"14"
 		"autoResize"		"0"
@@ -284,7 +287,7 @@
 		"enabled"		"1"
 		"labelText"		"#TF_PVE_Buyback"
 		"textAlignment"		"center"
-		"font"		"HudFontSmall"
+		"font"		"HM_SpecMap"
 		"wrap"		"1"
 		"centerwrap"		"1"
 		"if_mvm"

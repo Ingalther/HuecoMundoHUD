@@ -148,6 +148,7 @@
 			"command"		"close"
 			"paintbackground"		"0"
 			"paintborder"		"0"
+			"depressedFgColor_override"		"Button.ArmedTextColor"
 		}
 		"MainContainer"
 		{
@@ -255,6 +256,7 @@
 					"scaleImage"		"1"
 					"proportionaltoparent"		"1"
 				}
+				"depressedFgColor_override"		"Button.ArmedTextColor"
 			}
 			"PowerLabel"
 			{
@@ -332,6 +334,7 @@
 					"scaleImage"		"1"
 					"proportionaltoparent"		"1"
 				}
+				"depressedFgColor_override"		"Button.ArmedTextColor"
 			}
 			"RewardsStoreLabel"
 			{
@@ -393,6 +396,7 @@
 					"scaleImage"		"1"
 					"proportionaltoparent"		"1"
 				}
+				"depressedFgColor_override"		"Button.ArmedTextColor"
 			}
 			"DebugButton"
 			{
@@ -703,6 +707,7 @@
 							"armedBgColor_override"		"CreditsGreen"
 							"depressedBgColor_override"		"CreditsGreen"
 							"fgcolor"		"TanLight"
+							"disabledfgcolor2_override"		"0 0 0 255"
 						}
 					}
 					"IntroStage1"

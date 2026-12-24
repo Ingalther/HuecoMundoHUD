@@ -299,7 +299,7 @@ def see_through(img, alpha):
     return Image.fromarray((a * 255).clip(0, 255).astype(np.uint8), 'RGBA')
 
 
-def win_page(seed=411, size=(1024, 672), alpha=0.6):
+def win_page(seed=411, size=(1024, 672), alpha=0.8):
     """End-of-round win panel: a torn manga page, speed lines bursting down from the title, screentone rising from
     the bottom corners, a faint 勝 (victory) brushed on the right."""
     w, h = size
@@ -317,12 +317,43 @@ def win_page(seed=411, size=(1024, 672), alpha=0.6):
     return see_through(panel(size, pts, seed, content=content), alpha)
 
 
+def arena_page(seed=419, size=(1024, 362), alpha=0.8):
+    """Arena's end of a round (panels.arena_winpanel): the win page's torn sheet, lower and wider."""
+    w, h = size
+    pts = [(12, 14), (w - 10, 8), (w - 16, h - 12), (8, h - 18)]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    g = np.clip(1 - np.hypot(xx / w, 1 - yy / h) * 2.4, 0, 1) + np.clip(1 - np.hypot(1 - xx / w, 1 - yy / h) * 2.4, 0, 1)
+    tone = screentone(np.clip(1 - g * 0.5, 0, 1), period=9, dot_color=(34, 60, 50), paper=(8, 9, 10))
+    content = Image.fromarray(np.concatenate([tone, np.full((h, w, 1), 245.)], -1).astype(np.uint8), 'RGBA')
+    return see_through(panel(size, pts, seed, content=content), alpha)
+
+
+def state_plate(seed=421, size=(784, 104)):
+    """What the round timer says under the time (SETUP, OVERTIME...): a small torn ink plate."""
+    w, h = size
+    pts = [(16, 10), (w - 12, 6), (w - 20, h - 14), (8, h - 10)]
+    return panel(size, pts, seed, fill=(10, 11, 12), grow=4, shrink=2)
+
+
+def round_mark(tint=None, size=64):
+    """One round of a match over the time (panels.patch_roundcounter): a slanted ink stroke, filled in the team's colour
+    once it is won."""
+    ss = 4
+    S = size * ss
+    m = Image.new('L', (S, S), 0)
+    ImageDraw.Draw(m).polygon([(S * 0.30, S * 0.08), (S * 0.97, S * 0.08), (S * 0.70, S * 0.92), (S * 0.03, S * 0.92)], fill=255)
+    inner = m.resize((size, size), Image.LANCZOS).filter(ImageFilter.MinFilter(9))
+    im = art.solid_with_alpha(BONE if tint else (150, 152, 150), arr(m.resize((size, size), Image.LANCZOS)))
+    im.alpha_composite(art.solid_with_alpha(tint or (14, 15, 16), arr(inner)))
+    return im
+
+
 def rule_v(h=512, w=24):
     """Vertical emerald brush stroke (the scoreboard's team divider)."""
     return rule(h, w, thick=5).rotate(90, expand=True)
 
 
-def top_band(seed=407, size=(1024, 80)):
+def top_band(seed=407, size=(1024, 94)):
     """Casual / competitive team strip at the top of the screen: the CTF score strip's torn band, stretched wider."""
     return ctf_bar(seed, size)
 
@@ -562,7 +593,9 @@ def streak_card(seed=433, size=(512, 128)):
     """Killstreak splash ("... is GODLIKE!"): the torn ink sticker as a nine-slice card (the game sizes it to the
     text, so everything but the rim sits in the corner cells): an emerald brush slash on its left end."""
     w, h = size
-    card = tag(seed, size=size)
+    # the right end ends 1.5 units after the last letter: only a thin rim there, or the letter (the count of a
+    # tie's or a streak's end) stood on the torn paper
+    card = panel(size, [(18, 16), (w - 5, 10), (w - 6, h - 12), (6, h - 16)], seed, grow=4, shrink=2)
     m = Image.new('L', size, 0)
     d = ImageDraw.Draw(m)
     # one bold slash inside the left corner cell (drawn ~9 px wide at 1080p, where two thin ones merged into one),
@@ -1180,6 +1213,16 @@ def logo_metal():       # Engineer metal: a pile of three steel ingots (the TF2 
     return item_logo(parts, highlights=[(0.14, 0.72, 0.05, 0.012), (0.6, 0.72, 0.05, 0.012)], outline=0.022)
 
 
+def logo_nova():        # Mannpower's Supernova: a burst of light
+    def star(n, r0, r1, turn=0.0):
+        return [(0.5 + (r1 if i % 2 else r0) * math.sin(math.pi * i / n + turn),
+                 0.5 - (r1 if i % 2 else r0) * math.cos(math.pi * i / n + turn)) for i in range(2 * n)]
+    return item_logo([
+        (_poly(star(8, 0.36, 0.17, math.pi / 8)), 'color', EM_MID),
+        (_poly(star(4, 0.47, 0.12)), 'tone', None),
+        (_ell(0.38, 0.38, 0.62, 0.62), 'bone', None)], highlights=[(0.46, 0.45, 0.035, 0.03)])
+
+
 def logo_icicle():      # Spy-cicle
     return item_logo([
         (_poly(_rot([(0.44, 0.02), (0.58, 0.02), (0.56, 0.62), (0.5, 0.66), (0.46, 0.62)], 30)), 'color', ICE),
@@ -1639,6 +1682,63 @@ def cp_rim(seed=451, size=256):
     base[..., 3] = outer
     base[..., :3] = base[..., :3] * (1 - inner[..., None]) + np.array(INK, np.float32) / 255 * inner[..., None]
     return Image.fromarray((base * 255).clip(0, 255).astype(np.uint8), 'RGBA')
+
+
+CP_NOTE = (68, 31)           # units: the card with the reason a point cannot be taken (build.patch_cp_progress)
+CP_CAPPER = (16, 24)         # the figure of a player on the point (build.patch_cp_icon)
+CP_COUNT = (16, 17)          # and how many they are, at the icon's right edge
+
+
+def cp_note(seed=463, k=8):
+    """'Defend this point.', 'Capture blocked by enemy'...: a small torn ink card. The game writes them straight over
+    the scene, across a crimson sign."""
+    w, h = CP_NOTE[0] * k, CP_NOTE[1] * k
+    return panel((w, h), [(14, 12), (w - 10, 7), (w - 15, h - 11), (8, h - 8)], seed, fill=(10, 11, 12), grow=5,
+                 shrink=3, shadow=False)
+
+
+def _soft_ink(mask, r, a=0.8):
+    """The shape of a mask as a soft ink shade, r pixels of blur, at a of its strength."""
+    return art.solid_with_alpha(INK, arr(mask.filter(ImageFilter.GaussianBlur(r))) * a)
+
+
+def cp_capper(k=16):
+    """A player taking the point: bone with an ink edge and a soft shade round it, straight on the icon, so it reads on
+    our dark icons, on the game's own blue and red ones (sv_pure servers) and on the white flash over both. The game's
+    is black: lost on ours until the arrow passes behind it."""
+    ss = 3
+    W, H = CP_CAPPER
+    u, cx, y = k * ss, W / 2, (H - 17) / 2          # the figure is 17 units tall with its edge
+
+    def figure(g):
+        m = Image.new('L', (W * u, H * u), 0)
+        d = ImageDraw.Draw(m)
+        d.ellipse([v * u for v in (cx - 2 - g, y + 1.4 - g, cx + 2 + g, y + 5.4 + g)], fill=255)
+        c, x0, x1, y0, y1 = 1.2 + g * 0.6, cx - 3.1 - g, cx + 3.1 + g, y + 6 - g, y + 11 + g
+        d.polygon([(px * u, py * u) for px, py in ((x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1), (x0, y1), (x0, y0 + c))],
+                  fill=255)
+        for a, b in ((cx - 2.2, cx - 0.45), (cx + 0.45, cx + 2.2)):
+            d.rectangle([v * u for v in (a - g, y + 10 - g, b + g, y + 15.8 + g)], fill=255)
+        return m.resize((W * k, H * k), Image.LANCZOS)
+    im = _soft_ink(figure(1.4), k)
+    im.alpha_composite(art.solid_with_alpha(INK, arr(figure(1.0))))
+    im.alpha_composite(art.solid_with_alpha(BONE, arr(figure(0))))
+    return im
+
+
+def cp_count(k=16):
+    """The same soft shade under how many they are: the number's border. As wide as "x2", which stands at the box's left
+    end: under all of the box it would stick out past the number like a stain."""
+    m = Image.new('L', (CP_COUNT[0] * k, CP_COUNT[1] * k), 0)
+    ImageDraw.Draw(m).rounded_rectangle([1.8 * k, 5 * k, 10 * k, 11 * k], radius=k, fill=255)
+    return _soft_ink(m, k)
+
+
+def cp_timer(seed=467, k=8):
+    """The seconds a point's own timer gives (some community maps): a torn ink plate that comes out from under the icon
+    (the picture is two icons wide, the number stands at its middle). The game's is a tan one."""
+    return panel((66 * k, 33 * k), [(17 * k, 7 * k), (47 * k, 8 * k), (45.5 * k, 25 * k), (17 * k, 26 * k)], seed,
+                 fill=(10, 11, 12), grow=4, shrink=3, shadow=False)
 
 
 def magnifier(size, color=BONE, ring=0.11):

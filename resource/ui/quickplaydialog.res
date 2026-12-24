@@ -162,7 +162,7 @@
 					"visible"		"1"
 					"enabled"		"1"
 					"mouseinputenabled"		"0"
-					"fgcolor_override"		"75 76 76 255"
+					"fgcolor_override"		"HM_BoneMid"
 				}
 				"DescLabel"
 				{
@@ -180,7 +180,7 @@
 					"pinCorner"		"0"
 					"visible"		"1"
 					"enabled"		"1"
-					"fgcolor_override"		"75 76 76 255"
+					"fgcolor_override"		"HM_BoneMid"
 					"auto_wide_tocontents"		"0"
 					"wrap"		"1"
 					"centerwrap"		"1"
@@ -885,7 +885,7 @@
 				"visible"		"1"
 				"enabled"		"1"
 				"wrap"		"1"
-				"fgcolor_override"		"40 41 41 255"
+				"fgcolor_override"		"HM_Bone"
 			}
 			"TextLabel"
 			{
@@ -903,7 +903,7 @@
 				"visible"		"1"
 				"enabled"		"1"
 				"wrap"		"1"
-				"fgcolor_override"		"40 41 41 255"
+				"fgcolor_override"		"HM_BoneMid"
 				"proportionaltoparent"		"1"
 			}
 			"CloseButton"

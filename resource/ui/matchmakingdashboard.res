@@ -297,6 +297,7 @@
 				"button_activation_type"		"1"
 				"paintbackground"		"0"
 				"paintborder"		"0"
+				"depressedFgColor_override"		"Button.ArmedTextColor"
 			}
 			"CTFLogoPanel"
 			{
@@ -529,6 +530,7 @@
 				"defaultBgColor_override"		"SaleGreen"
 				"sound_depressed"		"UI/buttonclick.wav"
 				"sound_released"		"UI/buttonclickrelease.wav"
+				"disabledfgcolor2_override"		"0 0 0 255"
 			}
 		}
 		"QuitButton"

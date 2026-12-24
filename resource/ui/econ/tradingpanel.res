@@ -278,6 +278,7 @@
 		"PaintBackgroundType"		"0"
 		"armedBgColor_override"		"200 80 60 255"
 		"defaultBgColor_override"		"208 209 209 255"
+		"disabledfgcolor2_override"		"0 0 0 255"
 	}
 	"MyReadyImageBGCenter"
 	{
@@ -732,7 +733,7 @@
 		"pinCorner"		"0"
 		"visible"		"0"
 		"enabled"		"1"
-		"fgcolor_override"		"40 41 41 255"
+		"fgcolor_override"		"HM_Bone"
 	}
 	"ConfirmDisabledLabel"
 	{

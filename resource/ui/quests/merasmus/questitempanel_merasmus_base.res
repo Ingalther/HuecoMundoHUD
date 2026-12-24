@@ -133,6 +133,7 @@
 					"actionsignallevel"		"3"
 					"defaultFgColor_override"		"200 200 196 255"
 					"armedFgColor_override"		"HalloweenThemeColor2015"
+					"depressedFgColor_override"		"HalloweenThemeColor2015"
 				}
 				"PaperClips"
 				{

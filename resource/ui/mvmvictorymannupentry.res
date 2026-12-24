@@ -334,7 +334,7 @@
 				"wide"		"f0"
 				"tall"		"f0"
 				"visible"		"0"
-				"bgcolor_override"		"45 208 136 255"
+				"bgcolor_override"		"24 104 72 255"
 				"proportionalToParent"		"1"
 				"visible"		"1"
 			}

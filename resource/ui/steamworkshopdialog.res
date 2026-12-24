@@ -108,7 +108,7 @@
 				"pinCorner"		"0"
 				"visible"		"1"
 				"enabled"		"1"
-				"fgcolor_override"		"73 74 74 255"
+				"fgcolor_override"		"HM_Bone"
 			}
 			"DescLabel"
 			{
@@ -127,7 +127,7 @@
 				"visible"		"1"
 				"enabled"		"1"
 				"wrap"		"1"
-				"fgcolor_override"		"40 41 41 255"
+				"fgcolor_override"		"HM_BoneMid"
 			}
 			"LearnMoreButton"
 			{
@@ -184,7 +184,7 @@
 				"pinCorner"		"0"
 				"visible"		"1"
 				"enabled"		"1"
-				"fgcolor_override"		"73 74 74 255"
+				"fgcolor_override"		"HM_Bone"
 			}
 			"SteamWorkshopItem0"
 			{

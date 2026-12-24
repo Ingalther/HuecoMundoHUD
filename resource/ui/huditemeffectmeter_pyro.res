@@ -9,6 +9,8 @@
 		"ypos"		"356"
 		"wide"		"70"
 		"tall"		"34"
+		"zpos"		"-1"
+		"zpos_minmode"		"0"
 		"xpos_minmode"		"c133"
 		"ypos_minmode"		"380"
 		"wide_minmode"		"138"

@@ -14,7 +14,7 @@
 		"pinCorner"		"0"
 		"visible"		"1"
 		"enabled"		"1"
-		"image"		"replay/thumbnails/hm/panel_thin"
+		"image"		"replay/thumbnails/hm/panel"
 		"if_comp"
 		{
 			"ypos"		"20"
@@ -148,22 +148,22 @@
 		"ControlName"		"ScalableImagePanel"
 		"fieldName"		"HudStopWatchDescriptionBG"
 		"xpos"		"0"
-		"ypos"		"27"
+		"ypos"		"37"
 		"zpos"		"-1"
 		"wide"		"125"
-		"tall"		"19"
+		"tall"		"13"
 		"autoResize"		"0"
 		"pinCorner"		"0"
 		"visible"		"0"
 		"enabled"		"1"
-		"image"		"../hud/objectives_timepanel_suddendeath"
-		"src_corner_height"		"2"
-		"src_corner_width"		"2"
-		"draw_corner_width"		"2"
-		"draw_corner_height"		"2"
+		"image"		"replay/thumbnails/hm/panel"
+		"src_corner_height"		"8"
+		"src_corner_width"		"8"
+		"draw_corner_width"		"4"
+		"draw_corner_height"		"4"
 		"if_comp"
 		{
-			"ypos"		"42"
+			"ypos"		"52"
 		}
 	}
 	"StopWatchDescriptionLabel"
@@ -174,10 +174,10 @@
 		"labelText"		"%descriptionlabel%"
 		"textAlignment"		"center"
 		"xpos"		"0"
-		"ypos"		"23"
+		"ypos"		"37"
 		"zpos"		"4"
 		"wide"		"125"
-		"tall"		"30"
+		"tall"		"13"
 		"autoResize"		"0"
 		"pinCorner"		"0"
 		"visible"		"0"
@@ -185,7 +185,7 @@
 		"wrap"		"0"
 		"if_comp"
 		{
-			"ypos"		"38"
+			"ypos"		"52"
 		}
 	}
 }

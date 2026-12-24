@@ -503,6 +503,7 @@
 				"proportionaltoparent"		"1"
 			}
 			"paintborder"		"0"
+			"depressedFgColor_override"		"Button.ArmedTextColor"
 		}
 	}
 	"WatchStreamButton"
@@ -570,6 +571,7 @@
 				"mouseinputenabled"		"0"
 				"keyboardinputenabled"		"0"
 			}
+			"depressedFgColor_override"		"Button.ArmedTextColor"
 		}
 	}
 	"QuestLogButton"
@@ -637,6 +639,7 @@
 				"mouseinputenabled"		"0"
 				"keyboardinputenabled"		"0"
 			}
+			"depressedFgColor_override"		"Button.ArmedTextColor"
 		}
 	}
 	"MOTD_ShowButtonPanel"
@@ -699,6 +702,7 @@
 				"image"		"button_MOTD"
 				"scaleImage"		"1"
 			}
+			"depressedFgColor_override"		"Button.ArmedTextColor"
 		}
 	}
 	"MOTD_Panel"
@@ -1003,6 +1007,7 @@
 				"image"		"blog_back"
 				"scaleImage"		"1"
 			}
+			"depressedFgColor_override"		"Button.ArmedTextColor"
 		}
 		"MOTD_NextButton"
 		{
@@ -1047,6 +1052,7 @@
 				"image"		"blog_forward"
 				"scaleImage"		"1"
 			}
+			"depressedFgColor_override"		"Button.ArmedTextColor"
 		}
 		"paintborder"		"0"
 		"bgcolor_override"		"0 0 0 0"
@@ -2791,17 +2797,17 @@
 	{
 		"ControlName"		"CExImageButton"
 		"fieldName"		"ShowPromoCodesButton"
-		"xpos"		"c30"
-		"ypos"		"385"
+		"xpos"		"r284"
+		"ypos"		"418"
 		"zpos"		"5"
-		"wide"		"250"
-		"tall"		"26"
+		"wide"		"260"
+		"tall"		"24"
 		"autoResize"		"0"
 		"pinCorner"		"3"
 		"visible"		"1"
 		"enabled"		"1"
 		"tabPosition"		"0"
-		"font"		"HudFontSmallestBold"
+		"font"		"HM_Menu"
 		"labelText"		"#MMenu_ShowPromoCodes"
 		"textAlignment"		"center"
 		"dulltext"		"0"
@@ -3942,6 +3948,7 @@
 			"mouseinputenabled"		"0"
 			"keyboardinputenabled"		"0"
 		}
+		"depressedFgColor_override"		"Button.ArmedTextColor"
 	}
 	"HM_CreateServerButton"
 	{
@@ -3983,6 +3990,7 @@
 			"mouseinputenabled"		"0"
 			"keyboardinputenabled"		"0"
 		}
+		"depressedFgColor_override"		"Button.ArmedTextColor"
 	}
 	"HM_Credit"
 	{

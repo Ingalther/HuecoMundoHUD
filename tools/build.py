@@ -20,9 +20,11 @@ import tempfile
 
 import kv
 import linux_fonts
+import manga
 import safe
 import vpk
 import build_art
+import panels
 import screens
 import minmode as MM  # the minmode layout (cl_hud_minmode 1)
 
@@ -78,6 +80,9 @@ SCHEME_COLORS = {
     'HudTimerProgressActive': '226 226 220 255', 'HudTimerProgressInActive': '28 28 30 255',
     'HudTimerProgressWarning': '222 58 72 255', 'HudTrainingHint': '46 214 140 255',
     'TanDark': '112 114 114 255', 'TanLight': '226 226 220 255', 'TanDarker': '14 14 16 255',
+    # the red of losses and warnings (MvM's missed money, an error line, the overtime flash): the stock's deep one is
+    # made for tan cards, on ink it was hard to read
+    'RedSolid': '222 58 72 255',
     'StoreDarkTan': '60 62 62 255', 'StoreGreen': '30 110 76 255', 'SaleGreen': '30 110 76 255',
     'LowHealthRed': '222 58 72 255', 'ProgressOffWhite': '226 226 220 255', 'ProgressBackground': '255 255 255 36',
     'HealthBgGrey': '36 36 38 255', 'ProgressOffWhiteTransparent': '226 226 220 128',
@@ -161,7 +166,6 @@ def banded_font(low, high, split=1080, **flags):
 HM_FONTS = {
     'HM_Health': font_block('Bahnschrift SemiBold Condensed', 40, 600, italic=1),
     'HM_Ammo': font_block('Bahnschrift SemiBold Condensed', 40, 600, italic=1),
-    'HM_AmmoSmall': font_block('Bahnschrift SemiBold Condensed', 18, 600, italic=1),
     # damage numbers: bold italic manga lettering with an ink outline, big hits bigger
     'HM_Damage': font_block('Bahnschrift Bold Condensed', 21, 800, italic=1, outline=1),
     'HM_DamageBig': font_block('Bahnschrift Bold Condensed', 32, 800, italic=1, outline=1),
@@ -182,15 +186,24 @@ HM_FONTS = {
     'HM_StreakSmall': font_block('Bahnschrift SemiBold Condensed', round(16 * CARD_K), 600, italic=1),
     'HM_Sticky': font_block('Bahnschrift SemiBold Condensed', 20, 600, italic=1),
     'HM_MMNum': font_block('Bahnschrift SemiBold Condensed', 32, 600, italic=1),   # minmode's bare numbers
-    'HM_MMRes': font_block('Bahnschrift SemiBold Condensed', 16, 600, italic=1),   # minmode's ammo reserve
+    # minmode's ammo reserve, counts and words: they stand over the scene (or the thin end of a plate), so outlined
+    'HM_MMRes': font_block('Bahnschrift SemiBold Condensed', 16, 600, italic=1, outline=1),
+    'HM_MMCount': font_block('Bahnschrift SemiBold Condensed', round(13 * CARD_K), 600, italic=1, outline=1),
+    'HM_MMWord': font_block('Bahnschrift SemiCondensed', 9, 500, outline=1),
     'HM_Metal': font_block('Bahnschrift SemiBold Condensed', round(13 * CARD_K), 600, italic=1),
     'HM_NoticeTitle': font_block('Bahnschrift SemiBold Condensed', 17, 600),
     'HM_NoticeBody': font_block('Bahnschrift SemiCondensed', 11, 400),
+    # the target ID's card is see-through: outlined, a name was lost over a bright floor
+    'HM_TargetName': font_block('Bahnschrift SemiBold Condensed', 17, 600, outline=1),
+    'HM_TargetData': font_block('Bahnschrift SemiCondensed', 11, 500, outline=1),
     'HM_SpecHealth': font_block('Bahnschrift SemiBold Condensed', 10, 600, outline=1),
     'HM_KillerHealth': font_block('Bahnschrift SemiBold Condensed', 12, 600, outline=1),  # killcam health tile
     # spectator key hints / tip / map name: outlined, they float over the map now that the black bars are gone
     'HM_SpecHint': font_block('Bahnschrift SemiCondensed', 10, 500, outline=1),
     'HM_SpecMap': font_block('Bahnschrift SemiBold Condensed', 14, 600, outline=1),
+    'HM_TimeAdd': font_block('Bahnschrift SemiBold Condensed', 17, 600, outline=1),  # "+3:00" under the timer
+    'HM_CpCount': font_block('Bahnschrift SemiBold Condensed', 13, 600, outline=1),  # how many are taking a point
+    'HM_ClassCount': font_block('Bahnschrift SemiBold Condensed', 18, 600, italic=1, outline=1),  # over a class's face
 }
 
 
@@ -215,6 +228,8 @@ HM_BORDERS = {
     'HM_RespawnCard': scalable_border('respawn_card', 0, 0),  # the respawn label's own border (patch_spectator)
     'HM_KeyChip': scalable_border('menu_key', 0, 0),  # build / disguise menu number labels (patch_menu)
     'HM_IntelCard': scalable_border('intel_card', 0, 0),  # the intel you carry (patch_flagpanel)
+    'HM_CpNote': scalable_border('cp_note', 0, 0),  # why a point cannot be taken, why the cart stands (patch_cp_progress)
+    'HM_CpCount': scalable_border('cp_count', 0, 0),  # under how many are taking a point (patch_cp_icon)
 }
 HM_BORDERS['HM_Card_none'] = scalable_border('blank', 0, 0)
 for _c in screens.CARD_BORDERS:  # whole-image borders: zero corners stretch the art over the button
@@ -325,6 +340,11 @@ def build_scheme(src_text):
         'ScrollBarSlider.FgColor': 'HM_Ash', 'ScrollBarButton.FgColor': 'HM_Ash',
         'ItemColor': '46 214 140 200', 'MenuColor': 'HM_Bone', 'VguiScreenCursor': 'HM_Emerald',
         'SelectionNumberFg': 'HM_Bone', 'SelectionTextFg': 'HM_Bone',
+        # a switched-off button's text: the stock's black is for its tan plates, on the ink ones it could not be read
+        # (one with a light or a green ground of its own keeps the black, buttons_rest_colour)
+        'Label.DisabledFgColor2': 'TanDark',
+        # your own row on the scoreboard: a grey wash took the contrast from the red names on it
+        'SectionedListPanel.OutOfFocusSelectedBgColor': '255 255 255 16',
     })
 
     fonts = kv.find(scheme, 'Fonts')
@@ -388,12 +408,15 @@ def build_scheme(src_text):
 # ------------------------------------------------------------------ generic res re-skin
 IMAGE_MAP = {
     '../hud/color_panel_brown': T + 'panel', '../hud/color_panel_brown_opaque': T + 'panel_opaque',
-    '../hud/tournament_panel_brown': T + 'panel_thin',
+    '../hud/tournament_panel_brown': T + 'panel', '../hud/tournament_panel_black': T + 'panel',
+    '../hud/tournament_panel_blu': T + 'panel_blue', '../hud/tournament_panel_red': T + 'panel_red',
     '../hud/color_panel_red': T + 'panel_red', '../hud/color_panel_red_opaque': T + 'panel_red_opaque',
     '../hud/color_panel_red_more_opaque': T + 'panel_red_opaque',
     '../hud/color_panel_blu': T + 'panel_blue', '../hud/color_panel_blu_opaque': T + 'panel_blue_opaque',
     '../hud/color_panel_blu_more_opaque': T + 'panel_blue_opaque',
     '../hud/color_panel_clear': T + 'panel_clear', '../hud/notification_black': T + 'panel_clear',
+    '../hud/color_panel_browner': T + 'panel', '../hud/notification_purple': T + 'panel_clear',
+    '../hud/death_panel_black_bg': T + 'panel',
     '../hud/death_panel_red_bg': T + 'panel_red', '../hud/death_panel_blue_bg': T + 'panel_blue',
     '../hud/score_panel_red_bg': T + 'panel_red', '../hud/score_panel_blue_bg': T + 'panel_blue',
     '../hud/score_panel_red_bg_solid': T + 'panel_red_opaque', '../hud/score_panel_blue_bg_solid': T + 'panel_blue_opaque',
@@ -522,6 +545,13 @@ def minmode(node, x, y, w=None, h=None):
     return node
 
 
+def under_map_texts(node):
+    """VS Saxton Hale writes the damage you did in the middle of the screen, over the first row of the cards. It is the map's
+    own text, so it stays there: the cards go under it (it lay cut in half behind them). Not in minmode: nothing of its
+    is there, and the sniper's scope, on the same layer, would cover its plates."""
+    kv.setmany(node, zpos=-1, zpos_minmode=0)
+
+
 def place(node, design, **extra):
     """Put a player-cluster element at its default position, with its corner position as the minmode variant."""
     kv.setmany(node, **extra, **box(*pc(*design)))
@@ -574,6 +604,9 @@ def patch_health(root):
     MM.health(body)
 
 
+MASK = (4, 92, 28, 28)          # the Spy's disguise mask, on the player cluster (patch_class, ANIMS_HITMARKER)
+
+
 def patch_class(root):
     """The live model standing on a torn team-toned triangle; the model's legs end at the triangle's base."""
     body = kv.find(root, 'Resource/UI/HudPlayerClass.res')
@@ -588,7 +621,7 @@ def patch_class(root):
     for n in ('classmodelpanelBG', 'PlayerStatusClassImageBG'):
         kv.setmany(kv.find(body, n), xpos=0, ypos=0, wide=0, tall=0)
     for n in ('PlayerStatusSpyImage', 'PlayerStatusSpyOutlineImage'):
-        place(kv.find(body, n), (4, 92, 28, 28), zpos=8)
+        place(kv.find(body, n), MASK, zpos=8)
     add_placed(body, 'HM_PlayerShard', team_img('HM_PlayerShard', *pc(*SHARD), 'shard', z=1), SHARD)
     add_placed(body, 'HM_PlayerShardBase', img_panel('HM_PlayerShardBase', *pc(*SHARD), 'shard_base', z=4), SHARD)
     MM.player_class(body)
@@ -687,11 +720,31 @@ def lift(node):
 
 
 def patch_meter(root):
-    """Meters without a card of their own (MvM canteen...) keep their stock layout, lifted above the ammo blade."""
+    """Meters without a card of their own (Halloween's karts...) keep their stock layout, lifted over the ammo blade."""
     body = next(e[1] for e in root if isinstance(e[1], list))
     blk = kv.find(body, 'HudItemEffectMeter')
     if blk is not None:
         lift(blk)
+
+
+# MvM's canteen: right of the ammo blade's end, over it and left of your own voice's mark, in every layout: a teammates'
+# voice and minmode's plate on a 4:3 screen stay clear of it. METERS > SIDE puts the MvM sapper's card right there, so
+# with that pick the canteen stands one card higher
+CANTEEN = ('r114', 290)
+CANTEEN_SIDE = ('r114', 262)
+
+
+def patch_canteen(root):
+    """MvM's canteen, on a small card like the item meters': the game's picture of what is in it and the uses left. The
+    stock box is three times as large, and the count lay on the picture."""
+    body = next(e[1] for e in root if isinstance(e[1], list))
+    place = CANTEEN_SIDE if meters_mode() == 'side' else CANTEEN
+    kv.setmany(kv.find(body, 'HudItemEffectMeter'), **box(*place, PIPES_W, PIPES_H))
+    kv.setmany(kv.find(body, 'ItemEffectMeterBG'), xpos=10, ypos=4, zpos=0, wide=58, tall=26)
+    kv.setmany(kv.find(body, 'ItemEffectIcon'), xpos=14, ypos=6, zpos=1, wide=22, tall=22)
+    kv.setmany(kv.find(body, 'ItemEffectMeterLabel'), xpos=0, ypos=0, wide=0, tall=0)
+    kv.setmany(kv.find(body, 'ItemEffectMeterCount'), xpos=41, ypos=8, zpos=2, wide=26, tall=18, font='HM_Sticky',
+               fgcolor='HM_Bone', textAlignment='west')
 
 
 def patch_tracker(root):
@@ -716,13 +769,31 @@ def patch_inspect(root):
 
 
 
+ROCKET_TINT = '3 141 89 89'
+
+
 def patch_rocketpack(root):
-    """Thermal Thruster: stock layout beside the ammo blade. Its file #bases the generic meter, so it would inherit
-    the generic card's corner position (the sticky slot) and bar tint: lift it above the blade there, no tint."""
+    """Thermal Thruster: a card in the sticky slot like every other meter's (it stood bare over the ammo blade), with the
+    game's picture of the pack (another one while it cannot launch) and its two launches as two bars side by side. The
+    game paints them white while a launch is ready and red while none is, so their emerald sheets are thinner than the
+    other meters': under those the red came out brown.
+    Its file #bases the generic meter's: what this one does not say itself comes from there, minmode's keys too."""
     body = next(e[1] for e in root if isinstance(e[1], list))
-    top = kv.find(body, 'HudItemEffectMeter')
-    minmode(top, kv.get(top, 'xpos'), 'r%d' % (int(kv.get(top, 'ypos')[1:]) + METER_LIFT[True]))
-    kv.add_block(body, 'HM_BarTint', {'visible': 0, 'wide': 0, 'tall': 0})
+    kv.setmany(kv.find(body, 'HudItemEffectMeter'), **box(*meter_card_pos(0), PIPES_W, PIPES_H))
+    bg = kv.find(body, 'ItemEffectMeterBG')
+    kv.setmany(bg, xpos=10, ypos=4, zpos=0, wide=58, tall=26, image=T + 'meter_bg', teambg_1=T + 'meter_bg',
+               teambg_2=T + 'meter_bg', teambg_3=T + 'meter_bg')
+    for key in ('teambg_2_lodef', 'teambg_3_lodef'):
+        kv.remove(bg, key)
+    kv.setmany(kv.find(body, 'ItemEffectIcon'), xpos=12, ypos=5, zpos=1, wide=24, tall=24)
+    kv.setmany(kv.find(body, 'ItemEffectMeterLabel'), xpos=0, ypos=0, wide=0, tall=0)
+    for n in ('ItemEffectMeter', 'ItemEffectMeter2'):
+        place_ = MM.bar_place(body, n, 38, 26)
+        kv.setmany(kv.find(body, n), ypos=13, zpos=2, tall=8, bgcolor_override=BAR_TRACK, **place_)
+        tint_bar(body, place_['xpos'], 13, place_['wide'], 8, 'HM_BarTint' + n[len('ItemEffectMeter'):], ROCKET_TINT)
+    if meters_mode() in ROW_MODES:
+        under_row(body, 0, 0)
+    MM.meter(body, 0, 0)
 
 
 # Item meters as manga cards in the sticky slot: the same torn tag as the sticky counter, a manga logo of the item on
@@ -739,7 +810,8 @@ def patch_rocketpack(root):
 #          Vita-Saw, the Bazaar Bargain or Heatmaker, the Diamondback;
 #   row 2: a third one: Scout's Soda Popper / Baby Face's Blaster (with a drink and the Sandman), the Spy-cicle (with
 #          the cloak and the Diamondback).
-# Only the MvM sapper recharge stays beside the column (slot 1): a Spy can show it with all three of those.
+# Only two stay beside the column (slot 1): the MvM sapper recharge, which a Spy can show with all three of those, and
+# Mannpower's Supernova, which comes on top of whatever the class has (it stood on the health digits' cluster).
 METER_CARDS = {  # file: (manga logo, slot)
     'huditemeffectmeter.res': ('tf2', 0),               # generic: sandvich, banner rage, gas passer... (TF2 emblem)
     'huditemeffectmeter_cleaver.res': ('cleaver', 0),   # Flying Guillotine
@@ -758,6 +830,7 @@ METER_CARDS = {  # file: (manga logo, slot)
     'huditemeffectmeter_sodapopper.res': ('soda', 0),   # Soda Popper hype / Baby Face's Blaster boost
     'huditemeffectmeter_spy.res': ('revolver', 0),      # Diamondback crits (wide)
     'huditemeffectmeter_spyknife.res': ('icicle', 0),   # Spy-cicle
+    'hudpowerupeffectmeter.res': ('nova', 1),           # Mannpower's Supernova: any class can have it, beside the column
 }
 CARD_STEP = 76
 METER_ROW = {f: 1 for f in ('huditemeffectmeter_cleaver.res', 'huditemeffectmeter_scout.res',
@@ -778,7 +851,7 @@ CARD_ROW = 24
 
 def meter_card_name(filename):
     """huditemeffectmeter_spy.res -> meter_item_spy (texture name, shared with build_art)."""
-    return 'meter_' + filename[:-4].replace('huditemeffectmeter', 'item')
+    return 'meter_' + filename[:-4].replace('huditemeffectmeter', 'item').replace('hudpowerupeffectmeter', 'nova')
 
 
 def meter_card_pos(slot, alt=False):
@@ -819,10 +892,10 @@ BAR_TINT = '3 141 89 153'
 BAR_TRACK = '10 10 12 255'
 
 
-def tint_bar(body, x, y, w, h):
-    kv.add_block(body, 'HM_BarTint', {'ControlName': 'EditablePanel', 'fieldName': 'HM_BarTint', 'xpos': x, 'ypos': y,
-                                      'zpos': 3, 'wide': w, 'tall': h, 'visible': 1, 'enabled': 1,
-                                      'paintbackground': 1, 'bgcolor_override': BAR_TINT, 'mouseinputenabled': 0})
+def tint_bar(body, x, y, w, h, name='HM_BarTint', tint=BAR_TINT):
+    kv.add_block(body, name, {'ControlName': 'EditablePanel', 'fieldName': name, 'xpos': x, 'ypos': y, 'zpos': 3,
+                              'wide': w, 'tall': h, 'visible': 1, 'enabled': 1, 'paintbackground': 1,
+                              'bgcolor_override': tint, 'mouseinputenabled': 0})
 
 
 def patch_meter_card(root, rel):
@@ -843,6 +916,7 @@ def patch_meter_card(root, rel):
             minmode(top, x, y - rise)
         else:
             kv.setmany(top, **box(x, y - rise, PIPES_W + grow, PIPES_H))
+            under_map_texts(top)
     for key in list(e[0] for e in top if e[0].lower().startswith('x_offset')):
         kv.remove(top, key)
     bg = kv.find(body, 'ItemEffectMeterBG')
@@ -858,14 +932,14 @@ def patch_meter_card(root, rel):
         if blk is None:
             continue
         if fname in METER_WIDE and n == 'ItemEffectMeterLabel':
-            kv.setmany(blk, xpos=10 + 52, ypos=12, zpos=2, wide=cw - 54, tall=10, visible=1, font='HM_Small',
+            kv.setmany(blk, xpos=10 + 54, ypos=12, zpos=2, wide=cw - 55, tall=10, visible=1, font='HM_Small',
                        textAlignment='west', autoResize=0)
         else:
             kv.setmany(blk, xpos=0, ypos=0, wide=0, tall=0)
     kv.remove(body, 'HM_BarTint')
     for n, extra in (('ItemEffectMeter', dict(xpos=38, ypos=13, wide=26, tall=8)),
-                     ('ItemEffectMeterCount', dict(xpos=39 if cw == 58 else 10 + 30, ypos=8, wide=28 if cw == 58 else 22,
-                                                   tall=18, font='HM_Sticky', fgcolor='HM_Bone'))):
+                     ('ItemEffectMeterCount', dict(xpos=39, ypos=8, wide=28 if cw == 58 else 25, tall=18,
+                                                   font='HM_Sticky', fgcolor='HM_Bone'))):
         blk = kv.find(body, n)
         if blk is not None:
             kv.setmany(blk, zpos=2, **extra)
@@ -1013,8 +1087,8 @@ def under_row(body, slot, row):
         if name == 'ItemEffectMeterLabel':
             kv.setmany(blk, xpos=0, ypos=0, wide=UROW_SPLIT - 6, tall=UROW_H, font='HM_Small', textAlignment='east',
                        fgcolor='HM_BoneMid', visible=1, autoResize=0)
-        elif name in ('ItemEffectMeter', 'HM_BarTint'):
-            kv.setmany(blk, xpos=UROW_SPLIT, ypos=(UROW_H - 4) // 2, wide=60, tall=4)
+        elif name in MM.BARS:
+            kv.setmany(blk, ypos=(UROW_H - 4) // 2, tall=4, **MM.bar_place(body, name, UROW_SPLIT, 60))
         elif name == 'ItemEffectMeterCount':
             kv.setmany(blk, xpos=UROW_SPLIT, ypos=0, wide=40, tall=UROW_H, font='HM_Metal', fgcolor='HM_Bone',
                        textAlignment='west')
@@ -1025,6 +1099,9 @@ def under_row(body, slot, row):
             kv.setmany(blk, wide=0, tall=0)
 CTF_STRIP = 48  # CTF's score strip (patch_flagpanel) starts this far above the screen's bottom
 CHARGE_H = 8    # the stock sticky / bow / flame-rocket charge bars, right under the card (patch_hudlayout)
+CARD_FOOT = 30  # where the card itself ends in its panel (a torn tag 26 tall, 4 down)
+CP_GAP = 4      # under the control points' icons, 33 tall, and between two rows of them
+CP_ROOM = 31    # from the foot of the centre cards to those icons: the capture ring, or the note in its place
 
 
 def pipes_pos(alt=False, mode=None):
@@ -1049,7 +1126,7 @@ def charge_pos():
     if meters_mode() in ROW_MODES:
         return rows_x(-30), rows_y() - CHARGE_H
     x, y = pipes_pos()
-    return xshift(x, 5), y + PIPES_H + 2
+    return xshift(x, 5), y + CARD_FOOT + 1      # as close as it goes: the capture ring stands under it (CP_ROOM)
 
 
 def patch_pipes(root):
@@ -1196,7 +1273,10 @@ def patch_matchstatus(root):
     body = next(e[1] for e in root if isinstance(e[1], list))
     frame = kv.find(body, 'BGFrame')
     if frame is not None:
-        kv.set(frame, 'border', 'HM_TopBand')
+        # as tall as the time and the portraits need: the stock's height ended in the time's digits, on the torn edge
+        kv.setmany(frame, border='HM_TopBand', tall=panels.BAND)
+    panels.deltas(kv.find(body, 'ObjectiveStatusTimePanel'), 65)
+    panels.match_start(body)
     status = kv.find(body, 'TeamStatus')
     pp = kv.find(status, 'playerpanels_kv') if status is not None else None
     if pp is None:
@@ -1232,6 +1312,13 @@ def patch_notification(root, rel):
     if rel.endswith('base_notification.res'):
         body = next(e[1] for e in root if isinstance(e[1], list))
         kv.setmany(kv.find(body, 'Notification_Label'), font='HM_NoticeTitle', fgcolor='HM_Bone')
+        # the game's icons are dark ones, for a tan card: on a bone chip
+        kv.setmany(kv.find(body, 'Notification_Icon'), paintbackground=1, PaintBackgroundType=0, bgcolor_override='226 226 220 235')
+    for body in (e[1] for e in root if isinstance(e[1], list)):
+        # one line of text: the card ends as far under it as it starts above (the text stood too high on it)
+        bg, text = kv.find(body, 'Notification_Background'), kv.find(body, 'Notification_Label')
+        if bg and text and kv.get(bg, 'tall') == '44' and kv.get(text, 'tall') == '20':
+            kv.set(bg, 'tall', 2 * int(kv.get(text, 'ypos')) + 20)
 
 
 def patch_freezepanel(root):
@@ -1245,13 +1332,16 @@ def patch_freezepanel(root):
         if bg is not None:
             kv.setmany(bg, wide=0, tall=0)
     base = bases[-1]  # the file defines the panel twice; the last block is the one the game lays out
-    card = img_panel('HM_FreezeCard', 2, 154, 268, 44, 'freeze_blue', z=0)
+    wide = _num(base, 'wide') or 267        # the card ends where its panel does: its torn right edge was cut off
+    card = img_panel('HM_FreezeCard', 2, 154, wide - 2, 44, 'freeze_blue', z=0)
     card.update(ControlName='CTFImagePanel', teambg_2=T + 'freeze_blue', teambg_3=T + 'freeze_red')
     kv.add_block(base, 'HM_FreezeCard', card)
     # plain vgui Labels: fgcolor_override (fgcolor is CExLabel only)
     kv.setmany(kv.find(base, 'FreezeLabel'), xpos=44, ypos=160, font='HM_NoticeBody', fgcolor_override='HM_BoneMid')
-    kv.setmany(kv.find(base, 'FreezeLabelKiller'), ypos=172, tall=20, font='HM_NoticeTitle')
+    killer = kv.find(base, 'FreezeLabelKiller')         # a long name ends in dots before the card's end
+    kv.setmany(killer, ypos=172, tall=20, wide=wide - (_num(killer, 'xpos') or 61) - 8, font='HM_NoticeTitle')
     kv.set(kv.find(base, 'AvatarImage'), 'zpos', 2)
+    kv.set(kv.find(base, 'NemesisSubPanel'), 'ypos', 154 - 34)      # NEMESIS / REVENGE: on the card's edge, not over it
     # the killer's health tile (patch_killer_health), centred on the card's toned end
     kv.setmany(kv.find(base, 'FreezePanelHealth'), xpos=6, ypos=159, wide=34, tall=34)
 
@@ -1284,6 +1374,7 @@ def patch_statpanel(root):
 def patch_tournament(root):
     """Match start countdown (casual / competitive): the digits on a square torn manga card, in the health font."""
     body = next(e[1] for e in root if isinstance(e[1], list))
+    panels.tournament_box(body)
     bg = kv.find(body, 'CountdownBG')
     if bg is not None:
         kv.setmany(bg, image=T + 'countdown_card', src_corner_width=60, src_corner_height=60, draw_corner_width=9,
@@ -1317,8 +1408,8 @@ def patch_targetid(root):
         if blk is not None:
             kv.setmany(blk, image=T + img, src_corner_width=40, src_corner_height=40, draw_corner_width=5,
                        draw_corner_height=5)
-    kv.set(kv.find(body, 'TargetNameLabel'), 'font', 'HM_NoticeTitle')
-    kv.set(kv.find(body, 'TargetDataLabel'), 'font', 'HM_NoticeBody')
+    kv.set(kv.find(body, 'TargetNameLabel'), 'font', 'HM_TargetName')
+    kv.set(kv.find(body, 'TargetDataLabel'), 'font', 'HM_TargetData')
 
 
 # ------------------------------------------------------------------ center-screen notices
@@ -1383,6 +1474,14 @@ def patch_building(root, rel):
     if kind:
         kv.add_block(body, 'HM_BldKanji', img_panel('HM_BldKanji', w - s - 4, 3, s, s, 'bld_k_' + kind, z=-1,
                                                     drawcolor='226 226 220 34'))
+    # the disposable sentry's item is half as tall as the others, and its rows were laid out for the stock's: the bar and
+    # the word shown while it is built stood under the card, NOT BUILT and the icon off its middle
+    if rel.endswith('_disp.res'):
+        low = {'Icon_Sentry_1': dict(ypos=(h - 15) // 2), 'NotBuiltPanel': dict(tall=h), 'NotBuiltLabel': dict(tall=h),
+               'BuiltPanel': dict(tall=h), 'BuildingLabel': dict(ypos=1, tall=11), 'BuildingProgress': dict(ypos=13, tall=6)}
+        for ent in kv.walk(body):
+            if isinstance(ent[1], list) and ent[0] in low:
+                kv.setmany(ent[1], **low[ent[0]])
     # alerts (low ammo / health, sapper): the stock tray slid a bright white tab over the card's kanji end. It stays
     # hidden (the game still runs its slide, which is what shows the icons), and the icons sit on the kanji instead:
     # the wrench in bone, the sapper in crimson
@@ -1433,6 +1532,9 @@ def patch_spec_health(root, font='HM_SpecHealth'):
     if val is not None and bg is not None:
         kv.setmany(val, xpos=0, zpos=5, wide=2 * int(kv.get(bg, 'xpos')) + int(kv.get(bg, 'wide')), font=font,
                    fgcolor='HM_Bone')
+    level = kv.find(body, 'PlayerStatusPlayerLevel')    # a sentry's level: the scheme's orange is a dark green here
+    if level is not None:
+        kv.set(level, 'fgcolor', 'HM_Bone')
 
 
 def patch_killer_health(root):
@@ -1740,13 +1842,14 @@ def patch_hudlayout(root):
     for n in ('HudDemomanCharge', 'HudBowCharge', 'HudFlameRocketCharge'):
         blk = kv.find(body, n)
         if blk is not None:
-            kv.setmany(blk, zpos=5, **dict(zip(('xpos', 'ypos'), charge_pos())))
+            kv.setmany(blk, zpos=5, tall=5, **dict(zip(('xpos', 'ypos'), charge_pos())))
             minmode(blk, 'c-30', pipes_pos(True)[1] + PIPES_H + 2)
     for n in ('HudItemEffectMeter', 'HudDemomanCharge', 'HudBowCharge', 'HudFlameRocketCharge'):
         blk = kv.find(body, n)
         if blk is not None:
             recolor_meters(blk)
     lift(kv.find(body, 'HudItemEffectMeter'))
+    kv.set(kv.find(body, 'HudControlPointIcons'), 'separator_height', CP_GAP)
     # ÜberCharge (incl. Vaccinator): a card in the sticky slot, below the healing target ID
     uber = kv.find(body, 'HudMedicCharge')
     if uber is not None:
@@ -1755,11 +1858,19 @@ def patch_hudlayout(root):
     pipes = kv.find(body, 'HudDemomanPipes')
     kv.setmany(pipes, **box(*pipes_pos(), UNDER_W if meters_mode() in ROW_MODES else PIPES_W, PIPES_H))
     minmode(pipes, *pipes_pos(True))
+    for blk in (pipes, kv.find(body, 'CHudAccountPanel')):
+        under_map_texts(blk)
+    classes = kv.find(body, 'HudArenaClassLayout')      # panels.arena_classes; minmode: over its plates
+    if classes is not None:
+        kv.setmany(classes, ypos=155, ypos_minmode=105)
     for n, y, y_alt in zip(('CMainTargetID', 'CSecondaryTargetID'), target_id_ys(), target_id_ys(True)):
         blk = kv.find(body, n)
         kv.set(blk, 'ypos', y)
         minmode(blk, None, y_alt)
     kv.setmany(kv.find(body, 'HudVoiceSelfStatus'), ypos=min(weapon_pos(alt)[1] for alt in LAYOUTS) - 38)
+    # HUD notices ("Your team has the enemy INTELLIGENCE!"): under the second target ID, not on it (your patient's or your
+    # healer's strip is there all the time); minmode: between the crosshair and its plates
+    kv.setmany(kv.find(body, 'NotificationPanel'), ypos=331, ypos_minmode=268)
     for n, y in (('HudTeamGoal', 65), ('HudTeamSwitch', 75), ('HudAlert', 130)):
         kv.setmany(kv.find(body, n), xpos='c-%d' % (NOTICE_W // 2), ypos=y, wide=NOTICE_W, tall=NOTICE_H + 8)
     # kill feed: the game draws each row as a plain box (no art possible), so it is styled as stacked manga strips:
@@ -1818,6 +1929,18 @@ event MenuOpen
 	Animate HudMenu ItemColor		"ItemColor"	Linear 0.0 0.1
 	Animate HudMenu TextScan		"1"			Linear 0.0 0.1
 	Animate HudMenu Blur			"1"			Linear 0.0 0.01
+}
+
+// the F4 box before a tournament match: under the "waiting for teams" box, which starts lower here (tools/panels.py)
+event HudTournamentSetupPanelOpen
+{
+	Animate HudTournamentSetup	Position	"c-90 -70"	Linear 0.0 0.001
+	Animate HudTournamentSetup	Position	"c-90 104"	Spline 0.001 0.2
+}
+event HudTournamentSetupPanelClose
+{
+	Animate HudTournamentSetup	Position	"c-90 104"	Linear 0.0 0.001
+	Animate HudTournamentSetup	Position	"c-90 -70"	Spline 0.001 0.2
 }
 '''
 
@@ -1942,7 +2065,8 @@ event HM_HitmarkerFlash
 }
 // A respawn or round restart (the end of warmup) cancels every running animation (CHud::ResetHUD), and a hitmarker
 // caught mid-flash stayed on screen. The same reset runs HudSpyDisguiseHide (CTFHudPlayerClass::Reset) on the whole
-// HUD: it puts the hitmarker out. An event's first definition wins, so the stock event's own lines come first.
+// HUD: it puts the hitmarker out. An event's first definition wins, so the stock event's own lines come first: the mask's
+// outline lands on the mask (the stock's place is at the left edge of the screen, twice the size).
 event HudSpyDisguiseHide
 {
 	Animate PlayerStatusSpyOutlineImage		Position	"3 413"			Linear 0.0 0.2
@@ -1950,7 +2074,7 @@ event HudSpyDisguiseHide
 	Animate PlayerStatusSpyOutlineImage		Alpha		"0"				Linear 0.2 0.1
 	Animate HM_Hitmarker	Alpha	"0"		Linear 0.0 0.0
 }
-'''
+'''.replace('"3 413"', '"%d %d"' % pc(*MASK)[:2]).replace('"55 55"', '"%d %d"' % pc(*MASK)[2:])
 
 # ------------------------------------------------------------------ respawn card, menus, objectives
 SPEC_HINTS = ('ClassOrTeamLabel', 'SwitchCamModeKeyLabel', 'SwitchCamModeLabel', 'CycleTargetFwdKeyLabel',
@@ -1999,16 +2123,30 @@ def patch_spectator(root):
     kv.remove(lbl, 'fgcolor')
     kv.setmany(lbl, xpos='c-160', ypos=37, wide=320, tall=29, zpos=2, font='HM_NoticeTitle', fgcolor_override='HM_Bone',
                textAlignment='center', paintbackground=0, paintborder=1, border='HM_RespawnCard')
+    # MvM (the tournament's file): the game stacks the team's boxes and the wave panel under the top bar's height. That
+    # was gone with the bar, and the boxes stood behind this card: the bar keeps a height there and no width, so
+    # nothing of it is painted. The card at the top, "RESPAWN INSTANTLY" under it, then the boxes
+    mvm, buy, bar = kv.find(lbl, 'if_mvm'), kv.find(body, 'BuyBackLabel'), kv.find(body, 'topbar')
+    if mvm is not None and buy is not None and bar is not None:
+        for key in ('xpos', 'wide'):
+            kv.remove(mvm, key)
+        kv.set(mvm, 'ypos', 2)
+        kv.setmany(buy, ypos=32, tall=14, font='HM_SpecMap')
+        kv.set(bar, 'wide', 0)
+        kv.add_block(bar, 'if_mvm', dict(tall=48))
 
 
-MENU_DIRS = ('resource/ui/build_menu/', 'resource/ui/destroy_menu/', 'resource/ui/disguise_menu/')
+MENU_DIRS = ('resource/ui/build_menu/', 'resource/ui/destroy_menu/', 'resource/ui/disguise_menu/',
+             'resource/ui/hudmenutauntselection')  # the taunt menu (G) is built like them
 MENU_ICONS = {'hud_menu_bg': 'menu_bg'}
 MENU_STATES = (('cant_afford', 'red'), ('already_built', 'dim'), ('unavailable', 'dim'), ('inactive', 'dim'))
+MENU_TEXT = {'red': ('redsolid', '255 120 112 255'), 'dim': ('tandark', 'HM_BoneMid')}  # a slot's cost line, by state
+MENU_COST = 5  # lower than stock's: clear of the card's torn top
 BOX = ('xpos', 'ypos', 'wide', 'tall')
 
 
 def patch_menu(root, rel):
-    """Engineer build / destroy and spy disguise menus. Their tan backgrounds and slot cards are icons from the
+    """Engineer build / destroy, spy disguise and taunt menus. Their tan backgrounds and slot cards are icons from the
     game's texture list (CIconPanel), so they are hidden and torn manga art is laid in their place: ink sheet, slot
     cards toned by state (emerald ready, grey built / unavailable, crimson not enough metal). The key chips are such
     icons too: hidden, and each number label carries an emerald chip as its own border (HM_KeyChip). The game shows
@@ -2018,6 +2156,7 @@ def patch_menu(root, rel):
     if body is None or '/pipboy/' in rel:  # the PDA skin's menus keep their own art
         return
     state = next((st for key, st in MENU_STATES if key in rel.split('/')[-1]), 'on')
+    menu_head(body)
     chips = {}  # chip box by name suffix: NumberBg -> NumberLabel / NewNumberLabel, NumberBg1 -> NumberLabel1
     for ent in list(body):
         blk = ent[1]
@@ -2047,6 +2186,36 @@ def patch_menu(root, rel):
             # draw dull (grey over their colour): a real font, dark on the chip, centred
             kv.setmany(ent[1], zpos=5, border='HM_KeyChip', paintborder=1, font='HM_Menu', dulltext=0, brighttext=0,
                        fgcolor='10 10 12 255', textAlignment='center')
+    # the metal cost (and the teleporter's mode) lay on the card's torn top, and "Not Enough Metal" in deep red on our
+    # deep red card: inside the card, in colours that read on it
+    for n in ('MetalIcon', 'CostLabel', 'ModeLabel'):
+        blk = kv.find(body, n)
+        if blk is not None and (kv.get(blk, 'ypos') or '').isdigit() and int(kv.get(blk, 'ypos')) < 20:
+            kv.set(blk, 'ypos', int(kv.get(blk, 'ypos')) + MENU_COST)
+    old, new = MENU_TEXT.get(state, (None, None))
+    for ent in kv.walk(body):
+        if not isinstance(ent[1], list) and ent[0].lower() in ('fgcolor', 'iconcolor') and ent[1].lower() == old:
+            ent[1] = new
+
+
+def menu_head(body):
+    """The head of those menus: the icon and the title inside the sheet's head. In stock's size and place they stuck
+    out over its torn top edge."""
+    bg, title = kv.find(body, 'MainBackground'), kv.find(body, 'TitleLabel')
+    if bg is None or title is None:   # a slot's file
+        return
+    top = int(kv.get(bg, 'ypos') or 0)
+    for n in ('TitleLabelDropshadow', 'BuildIconShadow'):
+        blk = kv.find(body, n)
+        if blk is not None:
+            kv.setmany(blk, visible=0, wide=0, tall=0)
+    x = 17
+    for n in ('BuildIcon', 'DestroyIcon', 'SpyIcon', 'IcoReelIcon'):
+        blk = kv.find(body, n)
+        if blk is not None:
+            kv.setmany(blk, xpos=16, ypos=top + 5, wide=28, tall=28)
+            x = 50
+    kv.setmany(title, xpos=x, ypos=top + 5, tall=28, font='HudFontMediumBold')
 
 
 def patch_disguise_status(root):
@@ -2060,25 +2229,149 @@ def patch_disguise_status(root):
                draw_corner_height=5)
     for key in ('teambg_2_lodef', 'teambg_3_lodef'):
         kv.remove(bg, key)
+    # the name and the weapon as far as the card goes: the stock stops them at half of it
+    end = (_num(bg, 'xpos') or 0) + (_num(bg, 'wide') or 0) - 10
+    for n in ('DisguiseNameLabel', 'WeaponNameLabel'):
+        blk = kv.find(body, n)
+        if blk is not None:
+            kv.set(blk, 'wide', max(110, end - (_num(blk, 'xpos') or 0)))
 
 
 def patch_escort(root):
-    """Payload track on a torn manga strip (single cart; the multi-cart layout keeps the stock look)."""
+    """Payload track on a torn manga strip (one cart on a flat track: two carts and a track with hills bring a rail of
+    their own)."""
     body = next(e[1] for e in root if isinstance(e[1], list))
     if kv.find(body, 'LevelBar') is None:
+        kv.missing('LevelBar')
         return
     strip = kv.add_block(body, 'HM_EscortStrip', img_panel('HM_EscortStrip', 50, 106, 300, 40, 'escort_strip', z=-1))
-    strip.append(['if_multiple_trains', [['visible', '0', None], ['wide', '0', None]], None])
+    for cond in ('if_multiple_trains', 'if_single_with_hills'):
+        strip.append([cond, [['visible', '0', None], ['wide', '0', None]], None])
+    item = kv.find(body, 'EscortItemPanel')
+    if item is not None:
+        kv.set(kv.find(body, 'ObjectiveStatusEscort'), 'wide', ESCORT_W)
+        two_carts(body)
+        cart_note(item)
+
+
+# The cart's badge and what goes with it (EscortItemPanel). The game moves that panel along the track by its middle, so
+# it grows by the same on both sides to hold the note beside the badge.
+ESCORT_W = 430                  # the track's panel reaches further right, for the note of a cart at the end (400)
+CART_W = 172                    # stock: 80, two carts 52
+CART_UP = 5                     # the lone cart's badge: its point stopped on the rings of the home and the checkpoints
+CART_NOTE = 18                  # from the badge's middle to the note
+TWO_DOWN, TWO_K = 12, 0.8       # payload race: the tracks lower, the badges smaller, off the centre cards
+
+
+def _num(blk, key):
+    v = None if blk is None else kv.get(blk, key)
+    return None if v is None else int(float(v))
+
+
+def cart_note(item):
+    """While you are at the cart: an arrow beside it as it moves, or the reason it does not, on a card of its own beside
+    the badge. In the stock's tan teardrop, over the badge, the longest of the texts were cut off at both ends, and it lay
+    under the meter cards; the crimson sign crossed the text."""
+    w, h = manga.CP_NOTE
+    h -= 1
+    mid, two = CART_W // 2, 'if_multiple_trains'
+    drop = kv.find(item, 'EscortTeardrop')
+    kv.setmany(drop, xpos=mid + CART_NOTE, ypos=78, wide=w, tall=h)
+    kv.remove(drop, two)
+    # screen 411 on the upper track, under the centre cards; the lower cart's badge hangs under its track
+    for part, y in (('_top', 47), ('_bottom', 69)):
+        drop.append([two + part, [['ypos', str(y), None]], None])
+    for name, place in (('Teardrop', dict(visible=0, tall=0, iconColor='0 0 0 0')),
+                        ('Blocked', dict(xpos=0, ypos=0, wide=w, tall=h, icon='', border='HM_CpNote')),
+                        ('ProgressText', dict(xpos=1, ypos=-2, wide=w - 2, tall=h + 4, fgcolor_override='HM_Bone')),
+                        ('Capping', dict(xpos=1, ypos=4, wide=14, tall=14))):
+        blk = kv.find(drop, name)
+        kv.setmany(blk, **place)
+        kv.remove(blk, two)
+    # two carts: the count on the badge says it, the arrow has no room
+    kv.find(drop, 'Capping').append([two, [['wide', '0', None], ['tall', '0', None]], None])
+
+
+def two_carts(body):
+    """The badges' panel wider (cart_note). Payload race: the two tracks lower and the badges a fifth smaller, about the
+    tips that touch their tracks: the upper badge, with the count of the players on it, stood under the centre cards."""
+    two = 'if_multiple_trains'
+    blocks = lambda blk: [(c.lower(), b) for c, b, *_ in blk if isinstance(b, list) and c.lower().startswith(two)]
+    for name, blk, *_ in body:
+        if isinstance(blk, list) and name != 'ObjectiveStatusEscort':
+            for _, b in blocks(blk):
+                if _num(b, 'ypos') is not None:
+                    kv.set(b, 'ypos', _num(b, 'ypos') + TWO_DOWN)
+    item = kv.find(body, 'EscortItemPanel')
+    kv.setmany(item, wide=CART_W, ypos=_num(item, 'ypos') - CART_UP)
+    kv.set(kv.find(item, two), 'wide', CART_W)
+    alert = kv.find(item, 'EscortItemImageAlert')       # the stock's upper cart takes the lone cart's place for it
+    if alert is not None and kv.find(alert, two) is None:
+        at = next((i for i, e in enumerate(alert) if isinstance(e[1], list)), len(alert))
+        alert.insert(at, [two, [[key, kv.get(alert, key), None] for key in ('xpos', 'ypos', 'wide', 'tall')], None])
+    one, cx, tips = (CART_W - 80) // 2, 26, {'top': 73, 'bottom': 71}    # the two carts' middle and tips, in the stock's panel
+    for name, blk, *_ in item:
+        if not isinstance(blk, list) or name.lower().startswith('if_') or name == 'EscortTeardrop':
+            continue
+        text = str(kv.get(blk, 'ControlName', '')).endswith('Label')    # its box as tall as it was, on the same middle
+        if _num(blk, 'xpos') is not None:
+            kv.set(blk, 'xpos', _num(blk, 'xpos') + one)
+        for cond, b in blocks(blk):
+            part = 'bottom' if cond.endswith('bottom') or name == 'EscortItemImageBottom' else 'top'
+            tall = _num(b, 'tall') or _num(kv.find(blk, two), 'tall') or 0
+            if _num(b, 'ypos') is not None:
+                y = tips[part] + (_num(b, 'ypos') - tips[part]) * TWO_K - (tall * (1 - TWO_K) / 2 if text else 0)
+                kv.set(b, 'ypos', round(y))
+            if _num(b, 'xpos') is not None:
+                x = _num(b, 'xpos') if text else round(cx + (_num(b, 'xpos') - cx) * TWO_K)
+                kv.set(b, 'xpos', x + CART_W // 2 - cx)
+            if not text:
+                for key in ('wide', 'tall'):
+                    if _num(b, key) is not None:
+                        kv.set(b, key, round(_num(b, key) * TWO_K))
+
+
+def patch_two_escorts(root):
+    """Payload race: the two tracks' panels as wide as the lone one's (ESCORT_W)."""
+    body = next(e[1] for e in root if isinstance(e[1], list))
+    for n in ('BlueEscortPanel', 'RedEscortPanel'):
+        kv.set(kv.find(body, n), 'wide', ESCORT_W)
 
 
 def patch_cp_progress(root):
-    """Capture progress ring gets a torn ink rim instead of the tan teardrop."""
+    """The capture ring: a torn ink rim instead of the tan teardrop, no larger than the room between the points' icons and
+    the centre cards (CP_ROOM): it lay under the Medic's and the Demoman's. The game stands the panel on the icon; when
+    the points stand in two rows it puts the ring at the icon's outer corner, by the teardrop's width: the ring's own. The
+    reason a point cannot be taken goes over the ring on a card of its own; the stock's sign, shown with the text and
+    only then, carries it as its border (its own picture crossed the text)."""
     body = next(e[1] for e in root if isinstance(e[1], list))
     for n in ('Teardrop', 'TeardropSide'):
         blk = kv.find(body, n)
         if blk is not None:
-            kv.setmany(blk, visible=0, wide=0, tall=0)
-    kv.add_block(body, 'HM_CpRim', img_panel('HM_CpRim', 22, -1, 57, 57, 'cp_rim', z=21))
+            kv.setmany(blk, visible=0, wide=CP_ROOM, tall=0, iconColor='0 0 0 0')
+    own = kv.find(body, 'ControlPointProgressBar')
+    kv.set(own, 'tall', CP_ROOM)
+    mid = _num(own, 'wide') / 2 + 0.5                   # as in the stock: half a unit right of the panel's middle
+    rim, pie, (w, h) = CP_ROOM, 25, manga.CP_NOTE
+    kv.add_block(body, 'HM_CpRim', img_panel('HM_CpRim', round(mid - rim / 2), 0, rim, rim, 'cp_rim', z=21))
+    kv.setmany(kv.find(body, 'ProgressBar'), xpos=round(mid - pie / 2), ypos=(rim - pie) // 2, wide=pie, tall=pie)
+    kv.setmany(kv.find(body, 'Blocked'), xpos=round(mid - w / 2), ypos=0, zpos=22, wide=w, tall=h, icon='', border='HM_CpNote')
+    kv.setmany(kv.find(body, 'ProgressText'), xpos=round(mid - w / 2) + 1, ypos=-2, wide=w - 2, tall=h + 4,
+               fgcolor_override='HM_Bone')
+
+
+def patch_cp_icon(root):
+    """A point being taken: the figure and how many they are, bone with an ink edge on the icon. The game's code writes
+    the number in black; a label that is not enabled is drawn in its disabled colour instead, which it leaves alone."""
+    body = next(e[1] for e in root if isinstance(e[1], list))
+    w, h = manga.CP_CAPPER
+    kv.setmany(kv.find(body, 'CapPlayerImage'), wide=w, tall=h, image=T + 'cp_capper')
+    w, h = manga.CP_COUNT
+    kv.setmany(kv.find(body, 'CapNumPlayers'), xpos=33 - w, ypos=(33 - h) // 2, wide=w, tall=h, textAlignment='west',
+               textinsetx=1, font='HM_CpCount', border='HM_CpCount', enabled=0, disabledfgcolor2_override='HM_Bone')
+    # a point's own timer (some community maps): the game puts the seconds a unit left of the icon's right edge
+    kv.set(kv.find(body, 'CPTimerLabel'), 'wide', 12)
+    kv.set(kv.find(body, 'CPTimerBG'), 'image', T + 'cp_timer')
 
 
 def ship_res(full, rel, custom):
@@ -2116,6 +2409,7 @@ def ship_res(full, rel, custom):
         silence_other_health_warnings(root, rel)
         shadows_behind(root)
         buttons_rest_colour(root)
+        texts_on_dark(root, rel)
         linux_texts(root)
         footer_clicks_through(root)
         if rel == 'resource/ui/mainmenuoverride.res':
@@ -2235,10 +2529,14 @@ def build_hud():
         'resource/ui/revivedialog.res': lambda root: None,
         'resource/ui/disguisestatuspanel.res': patch_disguise_status,
         'resource/ui/objectivestatusescort.res': patch_escort,
+        'resource/ui/objectivestatusmultipleescort.res': patch_two_escorts,
         'resource/ui/controlpointprogressbar.res': patch_cp_progress,
+        'resource/ui/controlpointicon.res': patch_cp_icon,
         'resource/ui/hudrocketpack.res': patch_rocketpack,
+        'resource/ui/huditemeffectmeter_powerupbottle.res': patch_canteen,
         'resource/ui/hudinspectpanel.res': patch_inspect,
         'resource/ui/huditemattributetracker.res': patch_tracker,
+        **panels.RES,
     }
     medic = os.path.join(work, 'resource', 'ui', 'hudmediccharge.res')
     if not os.path.exists(medic):
@@ -2446,11 +2744,78 @@ def put_in_place(new, install):
 def buttons_rest_colour(root):
     """A button paints its plain fgcolor (often the stock file's Black) until its first state change, when its
     defaultFgColor_override takes over: a button the game does not focus first (MAP INFO's BACK) could stay dark on
-    dark until the pointer went over it. Its fgcolor is its resting colour now."""
+    dark until the pointer went over it. Its fgcolor is its resting colour now; without one of its own (the tournament
+    box's Ready, the training's Replay, the store's Add to cart) the scheme's bone. Switched off, one with a light or a
+    coloured ground of its own is written in black as in the stock: the scheme's grey is for the ink ones. Held down,
+    the scheme's text is ink for its emerald ground: one that paints no ground keeps the colour it has under the
+    pointer."""
     for blk in [ent[1] for ent in kv.walk(root) if isinstance(ent[1], list)]:
+        if 'button' not in (kv.get(blk, 'ControlName') or '').lower():
+            continue
         rest = kv.get(blk, 'defaultFgColor_override')
-        if rest is not None and 'button' in (kv.get(blk, 'ControlName') or '').lower():
+        if rest is not None:
             kv.set(blk, 'fgcolor', rest)
+        elif dark_text(kv.get(blk, 'fgcolor')):
+            kv.set(blk, 'fgcolor', 'Button.TextColor')
+        if lit_ground(kv.get(blk, 'defaultBgColor_override')) and kv.get(blk, 'disabledfgcolor2_override') is None:
+            kv.set(blk, 'disabledfgcolor2_override', '0 0 0 255')
+        if kv.get(blk, 'paintbackground') == '0' and kv.get(blk, 'depressedFgColor_override') is None:
+            kv.set(blk, 'depressedFgColor_override', kv.get(blk, 'armedFgColor_override') or 'Button.ArmedTextColor')
+
+
+SCHEME_BY_NAME = {k.lower(): v for k, v in list(SCHEME_COLORS.items()) + list(C.items())}
+
+
+def rgb(val):
+    """A colour's numbers (r, g, b, alpha), by its own or its name's in the scheme; None when it is neither."""
+    m = re.fullmatch(r'\s*(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})(?:\s+(\d{1,3}))?\s*',
+                     SCHEME_BY_NAME.get((val or '').lower(), val or ''))
+    return None if m is None else tuple(int(x) for x in m.groups('255'))
+
+
+def lit_ground(val):
+    """A button's own ground, light or coloured (the store's green Buy)."""
+    n = rgb(val)
+    if n is None:
+        return 'green' in (val or '').lower()
+    return 0.299 * n[0] + 0.587 * n[1] + 0.114 * n[2] >= 75 and n[3] >= 128
+
+
+def dark_text(val):
+    """A text colour too dark for this HUD's ink cards: a neutral grey or black."""
+    n = rgb(val)
+    return n is not None and 0.299 * n[0] + 0.587 * n[1] + 0.114 * n[2] < 90 and max(n[:3]) - min(n[:3]) <= 12
+
+
+ON_DARK = ('resource/ui/explanationpopup.res', 'resource/ui/steamworkshopitem.res')   # laid on such a card by the game
+
+
+def texts_on_dark(root, rel):
+    """The stock's light tan cards (the help bubbles behind the "?" buttons, the workshop's page) are ink here, and
+    their texts were still the stock's dark brown: next to invisible. Bone now, like the store's filter names, dark
+    grey on dark grey. Only training's modes keep a light card: their pictures are brown drawings for one."""
+    if rel == 'resource/ui/training/modeselection/modepanel.res':
+        frame = next((e[1] for e in kv.walk(root) if e[0] == 'ImageFrame'), None)
+        if frame is not None:
+            kv.remove(frame, 'border')
+            kv.setmany(frame, bgcolor_override='200 202 196 255', PaintBackgroundType=0)
+        return
+
+    def walk(node, card):
+        for ent in node:
+            if not isinstance(ent[1], list):
+                continue
+            blk, ctl = ent[1], (kv.get(ent[1], 'ControlName') or '').lower()
+            on = card or ctl == 'cexplanationpopup' or \
+                (kv.get(blk, 'border') or '').lower() == 'mainmenuhighlightborder'
+            if 'label' in ctl and (kv.get(blk, 'fgcolor') or '').lower() == 'storedarktan':
+                kv.set(blk, 'fgcolor', 'HM_BoneMid')
+            if on and 'label' in ctl:
+                for key in ('fgcolor', 'fgcolor_override'):
+                    if dark_text(kv.get(blk, key)):
+                        kv.set(blk, key, 'HM_Bone' if 'title' in ent[0].lower() else 'HM_BoneMid')
+            walk(blk, on)
+    walk(root, rel in ON_DARK)
 
 
 def patch_coach(root):

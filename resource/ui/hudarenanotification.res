@@ -9,7 +9,7 @@
 		"ypos"		"0"
 		"zpos"		"-1"
 		"wide"		"320"
-		"tall"		"200"
+		"tall"		"112"
 		"autoResize"		"0"
 		"pinCorner"		"0"
 		"visible"		"1"
@@ -18,6 +18,10 @@
 		"scaleImage"		"1"
 		"teambg_2"		"replay/thumbnails/hm/panel_red"
 		"teambg_3"		"replay/thumbnails/hm/panel_blue"
+		"src_corner_width"		"8"
+		"src_corner_height"		"8"
+		"draw_corner_width"		"4"
+		"draw_corner_height"		"4"
 	}
 	"WarningLabel"
 	{

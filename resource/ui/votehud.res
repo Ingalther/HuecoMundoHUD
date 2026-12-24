@@ -90,7 +90,7 @@
 			"brighttext"		"0"
 			"font"		"ScoreboardVerySmall"
 			"wrap"		"1"
-			"fgcolor_override"		"128 128 128 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"Issue"
 		{
@@ -133,7 +133,7 @@
 			"ypos"		"50"
 			"wide"		"130"
 			"tall"		"1"
-			"fillcolor"		"128 128 128 255"
+			"fillcolor"		"46 214 140 130"
 			"zpos"		"0"
 		}
 		"LabelOption1"
@@ -158,12 +158,12 @@
 		{
 			"ControlName"		"ImagePanel"
 			"fieldName"		"Option1Background_Selected"
-			"xpos"		"10"
+			"xpos"		"6"
 			"ypos"		"57"
-			"wide"		"130"
+			"wide"		"138"
 			"tall"		"16"
 			"zpos"		"1"
-			"fillcolor"		"88 119 140 180"
+			"fillcolor"		"30 112 78 235"
 			"visible"		"1"
 		}
 		"Option1CountLabel"
@@ -206,12 +206,12 @@
 		{
 			"ControlName"		"ImagePanel"
 			"fieldName"		"Option2Background_Selected"
-			"xpos"		"10"
+			"xpos"		"6"
 			"ypos"		"73"
-			"wide"		"130"
+			"wide"		"138"
 			"tall"		"16"
 			"zpos"		"1"
-			"fillcolor"		"88 119 140 180"
+			"fillcolor"		"30 112 78 235"
 			"visible"		"1"
 		}
 		"Option2CountLabel"
@@ -254,12 +254,12 @@
 		{
 			"ControlName"		"ImagePanel"
 			"fieldName"		"Option3Background_Selected"
-			"xpos"		"10"
+			"xpos"		"6"
 			"ypos"		"89"
-			"wide"		"130"
+			"wide"		"138"
 			"tall"		"16"
 			"zpos"		"1"
-			"fillcolor"		"88 119 140 180"
+			"fillcolor"		"30 112 78 235"
 			"visible"		"0"
 		}
 		"LabelOption4"
@@ -284,12 +284,12 @@
 		{
 			"ControlName"		"ImagePanel"
 			"fieldName"		"Option4Background_Selected"
-			"xpos"		"10"
+			"xpos"		"6"
 			"ypos"		"105"
-			"wide"		"130"
+			"wide"		"138"
 			"tall"		"16"
 			"zpos"		"1"
-			"fillcolor"		"88 119 140 180"
+			"fillcolor"		"30 112 78 235"
 			"visible"		"0"
 		}
 		"LabelOption5"
@@ -314,12 +314,12 @@
 		{
 			"ControlName"		"ImagePanel"
 			"fieldName"		"Option5Background_Selected"
-			"xpos"		"10"
+			"xpos"		"6"
 			"ypos"		"121"
-			"wide"		"130"
+			"wide"		"138"
 			"tall"		"16"
 			"zpos"		"1"
-			"fillcolor"		"88 119 140 180"
+			"fillcolor"		"30 112 78 235"
 			"visible"		"0"
 		}
 		"Divider2"
@@ -330,7 +330,7 @@
 			"ypos"		"100"
 			"wide"		"130"
 			"tall"		"1"
-			"fillcolor"		"128 128 128 255"
+			"fillcolor"		"46 214 140 130"
 			"zpos"		"0"
 		}
 		"VoteCountLabel"
@@ -338,7 +338,7 @@
 			"ControlName"		"Label"
 			"fieldName"		"VoteCountLabel"
 			"xpos"		"10"
-			"ypos"		"100"
+			"ypos"		"102"
 			"wide"		"140"
 			"tall"		"20"
 			"visible"		"1"
@@ -348,7 +348,7 @@
 			"dulltext"		"0"
 			"brighttext"		"0"
 			"font"		"ScoreboardVerySmall"
-			"fgcolor_override"		"128 128 128 255"
+			"fgcolor_override"		"HM_BoneMid"
 		}
 		"VoteBar"
 		{
@@ -408,7 +408,7 @@
 			"brighttext"		"0"
 			"font"		"ScoreboardSmall"
 			"wrap"		"1"
-			"fgcolor_override"		"200 30 30 255"
+			"fgcolor_override"		"HM_Crimson"
 		}
 		"FailedReason"
 		{
@@ -469,7 +469,7 @@
 			"brighttext"		"0"
 			"font"		"ScoreboardSmall"
 			"wrap"		"1"
-			"fgcolor_override"		"200 30 30 255"
+			"fgcolor_override"		"HM_Crimson"
 		}
 		"FailedReason"
 		{

@@ -59,6 +59,7 @@
 		"ypos_minmode"		"0"
 		"wide_minmode"		"56"
 		"tall_minmode"		"16"
+		"font_minmode"		"HM_MMWord"
 		"textAlignment_minmode"		"east"
 	}
 	"ItemEffectMeter"
@@ -103,6 +104,6 @@
 		"ypos_minmode"		"0"
 		"wide_minmode"		"20"
 		"tall_minmode"		"16"
-		"font_minmode"		"HM_Metal"
+		"font_minmode"		"HM_MMCount"
 	}
 }

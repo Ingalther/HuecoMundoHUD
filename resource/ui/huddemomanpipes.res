@@ -121,7 +121,7 @@
 			"ypos_minmode"		"0"
 			"wide_minmode"		"22"
 			"tall_minmode"		"16"
-			"font_minmode"		"HM_Metal"
+			"font_minmode"		"HM_MMCount"
 		}
 		"NumPipesLabelDropshadow"
 		{
@@ -147,7 +147,7 @@
 			"ypos_minmode"		"1"
 			"wide_minmode"		"22"
 			"tall_minmode"		"16"
-			"font_minmode"		"HM_Metal"
+			"font_minmode"		"HM_MMCount"
 		}
 		"HM_PipesCover"
 		{
@@ -202,7 +202,7 @@
 			"enabled"		"1"
 			"labelText"		"STICKIES"
 			"textAlignment"		"east"
-			"font"		"HM_Small"
+			"font"		"HM_MMWord"
 			"fgcolor"		"HM_BoneMid"
 			"wide_minmode"		"44"
 			"tall_minmode"		"16"
@@ -257,7 +257,7 @@
 			"ypos_minmode"		"0"
 			"wide_minmode"		"22"
 			"tall_minmode"		"16"
-			"font_minmode"		"HM_Metal"
+			"font_minmode"		"HM_MMCount"
 		}
 		"NumPipesLabelDropshadow"
 		{
@@ -283,7 +283,7 @@
 			"ypos_minmode"		"1"
 			"wide_minmode"		"22"
 			"tall_minmode"		"16"
-			"font_minmode"		"HM_Metal"
+			"font_minmode"		"HM_MMCount"
 		}
 		"HM_PipesCover"
 		{
@@ -339,7 +339,7 @@
 			"enabled"		"1"
 			"labelText"		"STICKIES"
 			"textAlignment"		"east"
-			"font"		"HM_Small"
+			"font"		"HM_MMWord"
 			"fgcolor"		"HM_BoneMid"
 			"wide_minmode"		"44"
 			"tall_minmode"		"16"

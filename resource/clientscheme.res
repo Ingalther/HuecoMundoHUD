@@ -26,7 +26,7 @@
 		"PartyMember6"		"255 133 255 255"
 		"White"		"232 232 228 255"
 		"Red"		"192 28 0 140"
-		"RedSolid"		"192 28 0 255"
+		"RedSolid"		"222 58 72 255"
 		"Blue"		"0 28 162 140"
 		"Yellow"		"226 226 220 255"
 		"TransparentYellow"		"226 226 220 140"
@@ -251,7 +251,7 @@
 		"Label.SelectedTextColor"		"White"
 		"Label.BgColor"		"Blank"
 		"Label.DisabledFgColor1"		"Blank"
-		"Label.DisabledFgColor2"		"Black"
+		"Label.DisabledFgColor2"		"TanDark"
 		"ListPanel.TextColor"		"Orange"
 		"ListPanel.BgColor"		"TransparentBlack"
 		"ListPanel.SelectedTextColor"		"HM_Bone"
@@ -300,7 +300,7 @@
 		"SectionedListPanel.SelectedTextColor"		"HM_Bone"
 		"SectionedListPanel.SelectedBgColor"		"HM_EmeraldDeep"
 		"SectionedListPanel.OutOfFocusSelectedTextColor"		"HM_Bone"
-		"SectionedListPanel.OutOfFocusSelectedBgColor"		"255 255 255 32"
+		"SectionedListPanel.OutOfFocusSelectedBgColor"		"255 255 255 16"
 		"Slider.NobColor"		"HM_Emerald"
 		"Slider.TextColor"		"127 140 127 255"
 		"Slider.TrackColor"		"30 31 32 255"
@@ -3124,22 +3124,6 @@
 				"dropshadow"		"0"
 			}
 		}
-		"HM_AmmoSmall"
-		{
-			"1"
-			{
-				"name"		"Bahnschrift SemiBold Condensed" [!$LINUX]
-				"name"		"hm_barlow_bolditalic" [$LINUX]
-				"tall"		"18"
-				"weight"		"600" [!$LINUX]
-				"weight"		"400" [$LINUX]
-				"additive"		"0"
-				"antialias"		"1"
-				"italic"		"1" [!$LINUX]
-				"outline"		"0"
-				"dropshadow"		"0"
-			}
-		}
 		"HM_Damage"
 		{
 			"1"
@@ -3586,7 +3570,39 @@
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"1" [!$LINUX]
-				"outline"		"0"
+				"outline"		"1"
+				"dropshadow"		"0"
+			}
+		}
+		"HM_MMCount"
+		{
+			"1"
+			{
+				"name"		"Bahnschrift SemiBold Condensed" [!$LINUX]
+				"name"		"hm_barlow_bolditalic" [$LINUX]
+				"tall"		"13"
+				"weight"		"600" [!$LINUX]
+				"weight"		"400" [$LINUX]
+				"additive"		"0"
+				"antialias"		"1"
+				"italic"		"1" [!$LINUX]
+				"outline"		"1"
+				"dropshadow"		"0"
+			}
+		}
+		"HM_MMWord"
+		{
+			"1"
+			{
+				"name"		"Bahnschrift SemiCondensed" [!$LINUX]
+				"name"		"hm_barlow_semibold" [$LINUX]
+				"tall"		"9"
+				"weight"		"500" [!$LINUX]
+				"weight"		"400" [$LINUX]
+				"additive"		"0"
+				"antialias"		"1"
+				"italic"		"0"
+				"outline"		"1"
 				"dropshadow"		"0"
 			}
 		}
@@ -3634,6 +3650,38 @@
 				"antialias"		"1"
 				"italic"		"0"
 				"outline"		"0"
+				"dropshadow"		"0"
+			}
+		}
+		"HM_TargetName"
+		{
+			"1"
+			{
+				"name"		"Bahnschrift SemiBold Condensed" [!$LINUX]
+				"name"		"hm_barlow_bold" [$LINUX]
+				"tall"		"17"
+				"weight"		"600" [!$LINUX]
+				"weight"		"400" [$LINUX]
+				"additive"		"0"
+				"antialias"		"1"
+				"italic"		"0"
+				"outline"		"1"
+				"dropshadow"		"0"
+			}
+		}
+		"HM_TargetData"
+		{
+			"1"
+			{
+				"name"		"Bahnschrift SemiCondensed" [!$LINUX]
+				"name"		"hm_barlow_semibold" [$LINUX]
+				"tall"		"11"
+				"weight"		"500" [!$LINUX]
+				"weight"		"400" [$LINUX]
+				"additive"		"0"
+				"antialias"		"1"
+				"italic"		"0"
+				"outline"		"1"
 				"dropshadow"		"0"
 			}
 		}
@@ -3697,6 +3745,54 @@
 				"additive"		"0"
 				"antialias"		"1"
 				"italic"		"0"
+				"outline"		"1"
+				"dropshadow"		"0"
+			}
+		}
+		"HM_TimeAdd"
+		{
+			"1"
+			{
+				"name"		"Bahnschrift SemiBold Condensed" [!$LINUX]
+				"name"		"hm_barlow_bold" [$LINUX]
+				"tall"		"17"
+				"weight"		"600" [!$LINUX]
+				"weight"		"400" [$LINUX]
+				"additive"		"0"
+				"antialias"		"1"
+				"italic"		"0"
+				"outline"		"1"
+				"dropshadow"		"0"
+			}
+		}
+		"HM_CpCount"
+		{
+			"1"
+			{
+				"name"		"Bahnschrift SemiBold Condensed" [!$LINUX]
+				"name"		"hm_barlow_bold" [$LINUX]
+				"tall"		"13"
+				"weight"		"600" [!$LINUX]
+				"weight"		"400" [$LINUX]
+				"additive"		"0"
+				"antialias"		"1"
+				"italic"		"0"
+				"outline"		"1"
+				"dropshadow"		"0"
+			}
+		}
+		"HM_ClassCount"
+		{
+			"1"
+			{
+				"name"		"Bahnschrift SemiBold Condensed" [!$LINUX]
+				"name"		"hm_barlow_bolditalic" [$LINUX]
+				"tall"		"18"
+				"weight"		"600" [!$LINUX]
+				"weight"		"400" [$LINUX]
+				"additive"		"0"
+				"antialias"		"1"
+				"italic"		"1" [!$LINUX]
 				"outline"		"1"
 				"dropshadow"		"0"
 			}
@@ -6156,6 +6252,26 @@
 			"bordertype"		"scalable_image"
 			"backgroundtype"		"2"
 			"image"		"replay/thumbnails/hm/intel_card"
+			"src_corner_height"		"0"
+			"src_corner_width"		"0"
+			"draw_corner_width"		"0"
+			"draw_corner_height"		"0"
+		}
+		"HM_CpNote"
+		{
+			"bordertype"		"scalable_image"
+			"backgroundtype"		"2"
+			"image"		"replay/thumbnails/hm/cp_note"
+			"src_corner_height"		"0"
+			"src_corner_width"		"0"
+			"draw_corner_width"		"0"
+			"draw_corner_height"		"0"
+		}
+		"HM_CpCount"
+		{
+			"bordertype"		"scalable_image"
+			"backgroundtype"		"2"
+			"image"		"replay/thumbnails/hm/cp_count"
 			"src_corner_height"		"0"
 			"src_corner_width"		"0"
 			"draw_corner_width"		"0"

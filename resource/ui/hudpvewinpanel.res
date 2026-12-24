@@ -10,7 +10,7 @@
 		"zpos"		"0"
 		"wide"		"300"
 		"tall"		"90"
-		"image"		"replay/thumbnails/hm/panel_thin"
+		"image"		"replay/thumbnails/hm/panel"
 		"autoResize"		"0"
 		"pinCorner"		"0"
 		"visible"		"1"
@@ -50,7 +50,7 @@
 			"brighttext"		"0"
 			"PaintBackgroundType"		"2"
 			"fgcolor_override"		"black"
-			"bgcolor_override"		"91 122 142 200"
+			"bgcolor_override"		"24 40 74 235"
 			"zpos"		"-1"
 		}
 		"WinningTeamLabel"
@@ -122,7 +122,7 @@
 		"pinCorner"		"0"
 		"visible"		"0"
 		"enabled"		"1"
-		"image"		"replay/thumbnails/hm/panel_thin"
+		"image"		"replay/thumbnails/hm/panel"
 		"src_corner_height"		"22"
 		"src_corner_width"		"22"
 		"draw_corner_width"		"5"
@@ -162,7 +162,7 @@
 			"ypos"		"3"
 			"wide"		"30"
 			"tall"		"20"
-			"fgcolor"		"CreditsGreen"
+			"fgcolor"		"132 204 96 255"
 		}
 	}
 }

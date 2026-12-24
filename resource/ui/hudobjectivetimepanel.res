@@ -81,12 +81,14 @@
 		"if_match"
 		{
 			"proportionaltoparent"		"1"
-			"xpos"		"0"
-			"ypos"		"21"
-			"wide"		"p1"
+			"xpos"		"cs-0.5"
+			"ypos"		"24"
+			"wide"		"98"
 			"font"		"HudFontSmallestBold"
 			"font_hidef"		"HudFontSmallestBold"
 			"font_lodef"		"HudFontSmallestBold"
+			"tall"		"13"
+			"zpos"		"8"
 		}
 	}
 	"WaitingForPlayersBG"
@@ -107,7 +109,17 @@
 		"scaleImage"		"1"
 		"if_match"
 		{
-			"wide"		"0"
+			"wide"		"98"
+			"xpos"		"cs-0.5"
+			"ypos"		"24"
+			"tall"		"13"
+			"zpos"		"7"
+			"proportionaltoparent"		"1"
+			"image"		"replay/thumbnails/hm/state_plate"
+			"src_corner_width"		"0"
+			"src_corner_height"		"0"
+			"draw_corner_width"		"0"
+			"draw_corner_height"		"0"
 		}
 	}
 	"OvertimeLabel"
@@ -140,12 +152,14 @@
 		"if_match"
 		{
 			"proportionaltoparent"		"1"
-			"xpos"		"0"
-			"ypos"		"21"
-			"wide"		"p1"
+			"xpos"		"cs-0.5"
+			"ypos"		"24"
+			"wide"		"98"
 			"font"		"HudFontSmallestBold"
 			"font_hidef"		"HudFontSmallestBold"
 			"font_lodef"		"HudFontSmallestBold"
+			"tall"		"13"
+			"zpos"		"8"
 		}
 	}
 	"OvertimeBG"
@@ -166,7 +180,17 @@
 		"scaleImage"		"1"
 		"if_match"
 		{
-			"wide"		"0"
+			"wide"		"98"
+			"xpos"		"cs-0.5"
+			"ypos"		"24"
+			"tall"		"13"
+			"zpos"		"7"
+			"proportionaltoparent"		"1"
+			"image"		"replay/thumbnails/hm/state_plate"
+			"src_corner_width"		"0"
+			"src_corner_height"		"0"
+			"draw_corner_width"		"0"
+			"draw_corner_height"		"0"
 		}
 	}
 	"SuddenDeathLabel"
@@ -199,12 +223,14 @@
 		"if_match"
 		{
 			"proportionaltoparent"		"1"
-			"xpos"		"0"
-			"ypos"		"21"
-			"wide"		"p1"
+			"xpos"		"cs-0.5"
+			"ypos"		"24"
+			"wide"		"98"
 			"font"		"HudFontSmallestBold"
 			"font_hidef"		"HudFontSmallestBold"
 			"font_lodef"		"HudFontSmallestBold"
+			"tall"		"13"
+			"zpos"		"8"
 		}
 	}
 	"SuddenDeathBG"
@@ -225,7 +251,17 @@
 		"scaleImage"		"1"
 		"if_match"
 		{
-			"wide"		"0"
+			"wide"		"98"
+			"xpos"		"cs-0.5"
+			"ypos"		"24"
+			"tall"		"13"
+			"zpos"		"7"
+			"proportionaltoparent"		"1"
+			"image"		"replay/thumbnails/hm/state_plate"
+			"src_corner_width"		"0"
+			"src_corner_height"		"0"
+			"draw_corner_width"		"0"
+			"draw_corner_height"		"0"
 		}
 	}
 	"SetupLabel"
@@ -258,12 +294,14 @@
 		"if_match"
 		{
 			"proportionaltoparent"		"1"
-			"xpos"		"0"
-			"ypos"		"21"
-			"wide"		"p1"
+			"xpos"		"cs-0.5"
+			"ypos"		"24"
+			"wide"		"98"
 			"font"		"HudFontSmallestBold"
 			"font_hidef"		"HudFontSmallestBold"
 			"font_lodef"		"HudFontSmallestBold"
+			"tall"		"13"
+			"zpos"		"8"
 		}
 	}
 	"SetupBG"
@@ -284,7 +322,17 @@
 		"scaleImage"		"1"
 		"if_match"
 		{
-			"wide"		"0"
+			"wide"		"98"
+			"xpos"		"cs-0.5"
+			"ypos"		"24"
+			"tall"		"13"
+			"zpos"		"7"
+			"proportionaltoparent"		"1"
+			"image"		"replay/thumbnails/hm/state_plate"
+			"src_corner_width"		"0"
+			"src_corner_height"		"0"
+			"draw_corner_width"		"0"
+			"draw_corner_height"		"0"
 		}
 	}
 	"ServerTimeLimitLabel"
@@ -317,12 +365,14 @@
 		"if_match"
 		{
 			"proportionaltoparent"		"1"
-			"xpos"		"0"
-			"ypos"		"21"
-			"wide"		"p1"
+			"xpos"		"cs-0.5"
+			"ypos"		"24"
+			"wide"		"98"
 			"font"		"HudFontSmallestBold"
 			"font_hidef"		"HudFontSmallestBold"
 			"font_lodef"		"HudFontSmallestBold"
+			"tall"		"13"
+			"zpos"		"6"
 		}
 	}
 	"ServerTimeLimitLabelBG"
@@ -343,7 +393,17 @@
 		"scaleImage"		"1"
 		"if_match"
 		{
-			"wide"		"0"
+			"wide"		"98"
+			"xpos"		"cs-0.5"
+			"ypos"		"24"
+			"tall"		"13"
+			"zpos"		"5"
+			"proportionaltoparent"		"1"
+			"image"		"replay/thumbnails/hm/state_plate"
+			"src_corner_width"		"0"
+			"src_corner_height"		"0"
+			"draw_corner_width"		"0"
+			"draw_corner_height"		"0"
 		}
 	}
 }

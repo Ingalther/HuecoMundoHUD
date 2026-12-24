@@ -156,6 +156,8 @@ def mainmenu(root):
         kv.setmany(kv.find(body, name), xpos=24 + i * 30, ypos=400)
     kv.setmany(kv.find(body, 'BackToReplaysButton'), xpos=24, ypos=372)
     kv.setmany(kv.find(body, 'FriendsContainer'), xpos='r284', ypos=262)
+    # "View Promotional Codes", for those who have some: under the friends, who covered half of it
+    kv.setmany(kv.find(body, 'ShowPromoCodesButton'), xpos='r284', ypos=418, wide=260, tall=24, font='HM_Menu')
     hud_settings_popup(kv.find(body, 'MOTD_Panel'))
     title = kv.find(kv.find(body, 'Notifications_Panel') or [], 'Notifications_TitleLabel')
     if title is not None:  # stock draws it dark for the tan bubble; the panel is ink now
@@ -436,7 +438,7 @@ def classselection(root):
             # right inset keeps them whole, and the box keeps its width (the stock autoResize shrank it to the digit,
             # which cut its slanted right side off)
             kv.setmany(kv.find(body, num), xpos=(16 + W - 30) if col == 0 else f'r{16 + 30}', ypos=y + 4, wide=24,
-                       tall=14, zpos=9, textAlignment='east', fgcolor='46 214 140 255', font='HM_AmmoSmall',
+                       tall=14, zpos=9, textAlignment='east', fgcolor='46 214 140 255', font='HM_ClassCount',
                        autoResize=0, pinCorner=0, textinsetx=4, use_proportional_insets=1)
     for n in ('Offense', 'Defense', 'Support', 'ClassTipsPanel', 'localPlayerImage', 'localPlayerBG', 'CountLabel'):
         blk = kv.find(body, n)
@@ -725,10 +727,18 @@ def crafting_dialog(root):
 
 
 # ------------------------------------------------------------------ scoreboard
+def in_mvm(body, name, **keys):
+    """A scoreboard panel in Mann vs. Machine: the game lays its if_mvm keys over the panel's own there."""
+    blk = kv.find(body, name)
+    if blk is not None:
+        kv.setmany(kv.find(blk, 'if_mvm') or kv.add_block(blk, 'if_mvm', {}), **keys)
+
+
 def scoreboard(root):
     body = _root(root)
-    # our header font is wider than TF2 Secondary: give "Ping" room so it is not cut to "Pi..."
-    kv.setmany(kv.find(body, 'scores'), ping_width=26, name_width=107)
+    # our header font is wider than TF2 Secondary: give "Ping" room so it is not cut to "Pi..."; the names give it, or
+    # RED's column stood on the page's torn edge
+    kv.setmany(kv.find(body, 'scores'), ping_width=26, name_width=102)
     # one torn manga page for the body (screentone corners, faint 虚圏 between the teams)
     kv.setmany(kv.find(body, 'MainBG'), border='HM_ScoreMain')
     for n in ('BlueScoreBG', 'RedScoreBG', 'BlueTeamImage', 'RedTeamImage'):
@@ -742,7 +752,7 @@ def scoreboard(root):
     # the game only shows the team names in tournament mode (small, under the count then); the player count takes
     # the name's place, big, beside the 青 / 赤 stamp. zpos above the banner art (same zpos drew them under it)
     kv.setmany(kv.find(body, 'BlueTeamLabel'), visible=1, xpos=42, ypos=38, wide=142, tall=14, zpos=5,
-               font='ScoreboardTeamCountNew', textAlignment='west', fgcolor='122 124 124 255')
+               font='ScoreboardTeamCountNew', textAlignment='west', fgcolor='226 226 220 255')
     kv.setmany(kv.find(body, 'BlueTeamPlayerCount'), xpos=42, ypos=12, wide=142, tall=24, zpos=5, font='HM_Title',
                textAlignment='west', fgcolor='226 226 220 255')
     kv.setmany(kv.find(body, 'BlueTeamScore'), xpos=170, ypos=6, wide=96, tall=56, font='HM_ScoreBig',
@@ -750,7 +760,7 @@ def scoreboard(root):
     kv.setmany(kv.find(body, 'BlueTeamScoreDropshadow'), xpos=171, ypos=7, wide=96, tall=56, font='HM_ScoreBig',
                textAlignment='east', fgcolor='0 0 0 200')
     kv.setmany(kv.find(body, 'RedTeamLabel'), visible=1, xpos=456, ypos=38, wide=142, tall=14, zpos=5,
-               font='ScoreboardTeamCountNew', textAlignment='east', fgcolor='122 124 124 255')
+               font='ScoreboardTeamCountNew', textAlignment='east', fgcolor='226 226 220 255')
     kv.setmany(kv.find(body, 'RedTeamPlayerCount'), xpos=456, ypos=12, wide=142, tall=24, zpos=5, font='HM_Title',
                textAlignment='east', fgcolor='226 226 220 255')
     kv.setmany(kv.find(body, 'RedTeamScore'), xpos=374, ypos=6, wide=96, tall=56, font='HM_ScoreBig',
@@ -787,6 +797,18 @@ def scoreboard(root):
     kv.set(kv.find(body, 'PlayerNameLabel'), 'xpos', 130)
     add(body, 'HM_ScoreKanji', image('HM_ScoreKanji', 606, 380, 14, 28, T + 'kanji_huecomundo', z=6,
                                      drawcolor='226 226 220 70'))
+    # Mann vs. Machine has one team and its own list on the page (mvmscoreboard.res): our team banners stood behind it,
+    # the server's line lay over the wave's panel, and the local player's rows and the spectators ran out of its foot
+    for n in ('HM_BlueHead', 'HM_RedHead', 'HM_BlueSeal', 'HM_RedSeal'):
+        in_mvm(body, n, visible=0)
+    in_mvm(body, 'ServerLabel', xpos=24, ypos=12, wide=160)
+    in_mvm(body, 'Spectators', xpos=24, ypos=24, wide=160)
+    in_mvm(body, 'ServerTimeLeft', xpos=428, ypos=12, wide=188)
+    for n, y in (('PlayerNameLabel', MVM_NAME_Y), ('HorizontalLine', 385), ('LocalPlayerStatsPanel', 382)):
+        in_mvm(body, n, ypos=y)
+
+
+MVM_NAME_Y = 365    # the local player's name and, across from it, the mission's (panels.mvm_scoreboard)
 
 
 def winpanel(root):
@@ -798,6 +820,10 @@ def winpanel(root):
     add(body, 'HM_WinPage', image('HM_WinPage', 7, 66, 286, 190, T + 'win_page', z=0))
     add(body, 'HM_WinSeal', image('HM_WinSeal', 22, 73, 22, 25, T + 'win_seal', z=1))
     scores = kv.find(body, 'TeamScoresPanel')
+    # the digits stand on the banners: the stock's rose over their top
+    for n in ('BlueTeamScore', 'RedTeamScore'):
+        kv.setmany(kv.find(scores, n), font='HM_ScoreBig', ypos=8, tall=50)
+        kv.setmany(kv.find(scores, n + 'Dropshadow'), font='HM_ScoreBig', ypos=9, tall=50)
     for n, img, x in (('BlueScoreBG', 'score_blue', 46), ('RedScoreBG', 'score_red', 193)):
         kv.setmany(kv.find(scores, n), zpos=-1, wide=0, tall=0)
         add(scores, 'HM_' + n, image('HM_' + n, x, 11, 143, 48, T + img, z=0))

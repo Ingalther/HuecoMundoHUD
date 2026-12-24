@@ -59,7 +59,7 @@
 		"brighttext"		"0"
 		"wrap"		"0"
 		"font"		"HudFontSmallest"
-		"fgcolor_override"		"73 74 74 255"
+		"fgcolor_override"		"HM_Bone"
 		"mouseinputenabled"		"0"
 	}
 }
