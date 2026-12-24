@@ -309,6 +309,22 @@ def player_destruction(root):
             kv.set(blk, 'xpos', int(kv.get(blk, 'xpos')) + d)
 
 
+TRAINING_Y = 42          # the tutorial's box: under the match strip and its state plate
+
+
+def training(root):
+    """The tutorial's box with what to do stood at the foot of the screen, on this HUD's cards in the middle (stickies,
+    metal): it stands under the timer now (build.ANIMS_MENU drops it in there with each new text). Its card was one
+    stretched picture, larger than the box: only a blurred rim of it was seen at the sides."""
+    body = _body(root)
+    _set(body, 'ObjectiveStatusTraining', xpos='c-150', ypos=TRAINING_Y, wide=300)   # on 4:3 clear of the Engineer's cards
+    _set(body, 'HudTrainingMsgBG', xpos=0, ypos=0, wide=300, tall=90, **_nine())
+    for n, d in (('GoalLabel', 0), ('GoalLabelShadow', 1)):
+        _set(body, n, xpos=d)
+    _set(body, 'MsgLabel', xpos=10, font='HM_NoticeBody')
+    _set(body, 'PressSpacebarToContinue', xpos=10)
+
+
 def achievement_row(root):
     """A tracked achievement's progress over the scene: the bar's ground was a faint light one, lost on a bright map
     together with the light bar on it."""
@@ -432,6 +448,7 @@ RES = {
     'resource/ui/hudpasstimeballstatus.res': passtime,
     'resource/ui/hudobjectiveplayerdestruction.res': player_destruction,
     'resource/ui/hudachievementtrackeritem.res': achievement_row,
+    'resource/ui/hudtraining.res': training,
     'resource/ui/econ/genericnotificationtoastmainmenu.res': menu_toast,
     'resource/ui/econ/tradingpanel.res': trading,
     'resource/ui/wavestatuspanel.res': mvm,

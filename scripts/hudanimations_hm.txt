@@ -141,3 +141,10 @@ event HudTournamentSetupPanelClose
 	Animate HudTournamentSetup	Position	"c-90 104"	Linear 0.0 0.001
 	Animate HudTournamentSetup	Position	"c-90 -70"	Spline 0.001 0.2
 }
+
+// the tutorial's box, with each new text: down to its place under the timer (tools/panels.py)
+event TrainingHudBounce
+{
+	Animate ObjectiveStatusTraining	Position	"c-150 -8"	Linear 0.0 0.0
+	Animate ObjectiveStatusTraining	Position	"c-150 42"	Bounce 0.0 2.0
+}
