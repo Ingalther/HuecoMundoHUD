@@ -5,9 +5,11 @@ tf/custom, or the installed copy) to it, file by file:
 
   - a file is the HUD's when the list the last sync kept beside it (LIST) names it, or the version of the repository
     checked out there holds it (update.bat fetches a new version with git before the build that lists it), or, with no
-    list yet (installs older than this module), when the repository ever shipped it (hud_files_legacy.txt), or when
-    its content shows the HUD made it (`made`). Every other file, folder and link is the player's and stays;
-  - one of the player's where the HUD needs the name is kept beside it as <name>.yours (.yours2, ...);
+    list yet (a ZIP never updated, installs older than this module), when the repository ever shipped it
+    (hud_files_legacy.txt), or when its content shows the HUD made it (`made`). Every other file, folder and link is
+    the player's and stays;
+  - one of the player's where the HUD needs the name is kept beside it as <name>.yours (.yours2, ...). Git, which brings
+    a new version before it is built, would write over it: update.bat and update.sh run make_way first;
   - the HUD's old files are moved aside, not deleted, until every new one is in place: when one cannot be replaced
     (a program holds it open, the disk is full) all of them go back and Stopped says so.
 """
@@ -153,6 +155,36 @@ def yours_name(path):
         elif rest and rest.isascii() and rest.isdigit() and len(rest) < 10:
             top = max(top, int(rest))
     return path + YOURS + (str(top + 1) if top else '')
+
+
+def make_way(root, ref):
+    """Before git puts the version ref in place: git writes over all that stands where that version has a file. What is not
+    the HUD's there is moved beside it as <name>.yours, a folder or link of the player's on the way to such a file too."""
+    def git(*args):
+        return subprocess.run(['git', '-C', root, *args], capture_output=True, timeout=120).stdout
+    have = owned(root)
+    for rel in git('ls-tree', '-r', '-z', '--name-only', ref).decode('utf-8', 'surrogateescape').split('\0'):
+        if '/' not in rel or rel.startswith('tools/'):   # the project's own files
+            continue
+        steps = rel.split('/')
+        for i in range(1, len(steps) + 1):
+            part, last = '/'.join(steps[:i]), i == len(steps)
+            path = _at(root, part)
+            if not os.path.lexists(path):
+                break
+            whole = os.path.isfile(path) and not is_link(path)
+            if not last and not whole and not is_link(path):
+                continue   # a folder: further down
+            if whole and key(part) in have:
+                break
+            if whole and last:
+                with open(path, 'rb') as f:
+                    if f.read().replace(b'\r\n', b'\n') == git('cat-file', 'blob', f'{ref}:{rel}').replace(b'\r\n', b'\n'):
+                        break   # the very file that comes
+            name = yours_name(path)
+            os.rename(path, name)
+            print(f'  WARNING: a file or folder of yours was where the new version needs its own; it is kept beside it: {name}')
+            break
 
 
 # ------------------------------------------------------------------ putting it in place
@@ -346,3 +378,10 @@ def keep_pick(store, pick, marks):
             os.remove(m)
         except OSError:
             pass
+
+
+if __name__ == '__main__':   # update.bat and update.sh, with the version git has downloaded (origin/main)
+    try:
+        make_way(os.path.dirname(HERE), sys.argv[1])
+    except (OSError, subprocess.SubprocessError) as err:
+        sys.exit(f'  A file of yours is where the new version needs its own, and it could not be kept ({err}).')

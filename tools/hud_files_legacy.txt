@@ -1,4 +1,5 @@
-# every file the HUD ever shipped: whose a file is in an install from before hud_files.txt (tools/safe.py)
+# every file the HUD ever shipped, up to 1.6.4 (a new version adds its new ones): whose a file is in a folder with no
+# hud_files.txt yet, a ZIP that was never updated or an install from before that list (tools/safe.py)
 LICENSE.txt
 README.txt
 info.vdf
@@ -69,6 +70,8 @@ materials/sprites/obj_icons/icon_obj_red_locked.vmt
 materials/sprites/obj_icons/icon_obj_skull_neutral.vmt
 materials/vgui/replay/thumbnails/hm/ammo_blade.vmt
 materials/vgui/replay/thumbnails/hm/ammo_blade.vtf
+materials/vgui/replay/thumbnails/hm/arena_page.vmt
+materials/vgui/replay/thumbnails/hm/arena_page.vtf
 materials/vgui/replay/thumbnails/hm/aura_l.vmt
 materials/vgui/replay/thumbnails/hm/aura_l.vtf
 materials/vgui/replay/thumbnails/hm/aura_r.vmt
@@ -141,8 +144,16 @@ materials/vgui/replay/thumbnails/hm/cls_spy_h.vmt
 materials/vgui/replay/thumbnails/hm/cls_spy_h.vtf
 materials/vgui/replay/thumbnails/hm/countdown_card.vmt
 materials/vgui/replay/thumbnails/hm/countdown_card.vtf
+materials/vgui/replay/thumbnails/hm/cp_capper.vmt
+materials/vgui/replay/thumbnails/hm/cp_capper.vtf
+materials/vgui/replay/thumbnails/hm/cp_count.vmt
+materials/vgui/replay/thumbnails/hm/cp_count.vtf
+materials/vgui/replay/thumbnails/hm/cp_note.vmt
+materials/vgui/replay/thumbnails/hm/cp_note.vtf
 materials/vgui/replay/thumbnails/hm/cp_rim.vmt
 materials/vgui/replay/thumbnails/hm/cp_rim.vtf
+materials/vgui/replay/thumbnails/hm/cp_timer.vmt
+materials/vgui/replay/thumbnails/hm/cp_timer.vtf
 materials/vgui/replay/thumbnails/hm/craft_chip.vmt
 materials/vgui/replay/thumbnails/hm/craft_chip.vtf
 materials/vgui/replay/thumbnails/hm/craft_list.vmt
@@ -307,6 +318,8 @@ materials/vgui/replay/thumbnails/hm/meter_item_spyknife.vmt
 materials/vgui/replay/thumbnails/hm/meter_item_spyknife.vtf
 materials/vgui/replay/thumbnails/hm/meter_metal.vmt
 materials/vgui/replay/thumbnails/hm/meter_metal.vtf
+materials/vgui/replay/thumbnails/hm/meter_nova.vmt
+materials/vgui/replay/thumbnails/hm/meter_nova.vtf
 materials/vgui/replay/thumbnails/hm/meter_uber.vmt
 materials/vgui/replay/thumbnails/hm/meter_uber.vtf
 materials/vgui/replay/thumbnails/hm/meters_center.vmt
@@ -469,6 +482,12 @@ materials/vgui/replay/thumbnails/hm/portrait_frame.vmt
 materials/vgui/replay/thumbnails/hm/portrait_frame.vtf
 materials/vgui/replay/thumbnails/hm/respawn_card.vmt
 materials/vgui/replay/thumbnails/hm/respawn_card.vtf
+materials/vgui/replay/thumbnails/hm/round_blue.vmt
+materials/vgui/replay/thumbnails/hm/round_blue.vtf
+materials/vgui/replay/thumbnails/hm/round_off.vmt
+materials/vgui/replay/thumbnails/hm/round_off.vtf
+materials/vgui/replay/thumbnails/hm/round_red.vmt
+materials/vgui/replay/thumbnails/hm/round_red.vtf
 materials/vgui/replay/thumbnails/hm/rule_v.vmt
 materials/vgui/replay/thumbnails/hm/rule_v.vtf
 materials/vgui/replay/thumbnails/hm/score_blue.vmt
@@ -509,6 +528,8 @@ materials/vgui/replay/thumbnails/hm/stat_blue.vmt
 materials/vgui/replay/thumbnails/hm/stat_blue.vtf
 materials/vgui/replay/thumbnails/hm/stat_red.vmt
 materials/vgui/replay/thumbnails/hm/stat_red.vtf
+materials/vgui/replay/thumbnails/hm/state_plate.vmt
+materials/vgui/replay/thumbnails/hm/state_plate.vtf
 materials/vgui/replay/thumbnails/hm/sticky_blue.vmt
 materials/vgui/replay/thumbnails/hm/sticky_blue.vtf
 materials/vgui/replay/thumbnails/hm/sticky_red.vmt
@@ -555,6 +576,10 @@ materials/vgui/replay/thumbnails/hm/tone.vmt
 materials/vgui/replay/thumbnails/hm/tone.vtf
 materials/vgui/replay/thumbnails/hm/top_band.vmt
 materials/vgui/replay/thumbnails/hm/top_band.vtf
+materials/vgui/replay/thumbnails/hm/wave_fill.vmt
+materials/vgui/replay/thumbnails/hm/wave_fill.vtf
+materials/vgui/replay/thumbnails/hm/wave_track.vmt
+materials/vgui/replay/thumbnails/hm/wave_track.vtf
 materials/vgui/replay/thumbnails/hm/win_page.vmt
 materials/vgui/replay/thumbnails/hm/win_page.vtf
 materials/vgui/replay/thumbnails/hm/win_seal.vmt
@@ -575,6 +600,12 @@ resource/fonts/crimsontext-bold.ttf
 resource/fonts/crimsontext-bolditalic.ttf
 resource/fonts/crimsontext-italic.ttf
 resource/fonts/crimsontext-regular.ttf
+resource/fonts/hm_barlow_bold.ttf
+resource/fonts/hm_barlow_bolditalic.ttf
+resource/fonts/hm_barlow_italic.ttf
+resource/fonts/hm_barlow_regular.ttf
+resource/fonts/hm_barlow_semibold.ttf
+resource/fonts/hm_crimson_regular.ttf
 resource/fonts/ofl.txt
 resource/game.ico
 resource/sourcescheme.res
@@ -856,9 +887,12 @@ resource/ui/hudplayerhealth.res
 resource/ui/hudpowerupeffectmeter.res
 resource/ui/hudpvewinpanel.res
 resource/ui/hudrocketpack.res
+resource/ui/hudroundcounter.res
 resource/ui/hudspellselection.res
+resource/ui/hudstalemate.res
 resource/ui/hudstopwatch.res
 resource/ui/hudteamgoal.res
+resource/ui/hudteamgoaltournament.res
 resource/ui/hudteamswitch.res
 resource/ui/hudtournament.res
 resource/ui/hudtournamentsetup.res
@@ -870,6 +904,7 @@ resource/ui/importfiledialog.res
 resource/ui/importfiletexteditdialog.res
 resource/ui/importmaterialeditdialog.res
 resource/ui/importpreviewitempanel.res
+resource/ui/ingamequeuestatus.res
 resource/ui/invitenotification.res
 resource/ui/itemquickswitch.res
 resource/ui/itemrenameconfirmationdialog.res
@@ -903,6 +938,7 @@ resource/ui/matchmakingdatacenterpopulationpanel.res
 resource/ui/matchmakingpanel.res
 resource/ui/matchmakingpingpanel.res
 resource/ui/matchmakingtooltip.res
+resource/ui/mvmcreditsubpanel.res
 resource/ui/mvmcriteria.res
 resource/ui/mvminworldcurrency.res
 resource/ui/mvmscoreboard.res
@@ -956,6 +992,7 @@ resource/ui/notifications/notify_your_flag_returned_red.res
 resource/ui/notifications/notify_your_flag_taken_blue.res
 resource/ui/notifications/notify_your_flag_taken_red.res
 resource/ui/objectivestatusescort.res
+resource/ui/objectivestatusmultipleescort.res
 resource/ui/playerticketstatus.res
 resource/ui/publishfiledialog.res
 resource/ui/quests/cyoa/questitemtrackerpanel_cyoa.res
@@ -965,6 +1002,7 @@ resource/ui/quests/questitemtrackerpanel_base.res
 resource/ui/quests/questitemtrackerpanel_ingame_base.res
 resource/ui/quests/questobjectivepanel_ingame_base.res
 resource/ui/quickplaydialog.res
+resource/ui/revivedialog.res
 resource/ui/saxxyawards_submitform.res
 resource/ui/scoreboard.res
 resource/ui/selectmosthelpfulfrienddialog.res
@@ -986,6 +1024,7 @@ resource/ui/steamworkshopitem.res
 resource/ui/streamlistpanel.res
 resource/ui/streampanel.res
 resource/ui/surveypanel_base.res
+resource/ui/tankprogressbar.res
 resource/ui/tankstatuspanel.res
 resource/ui/targetid.res
 resource/ui/teammenu.res

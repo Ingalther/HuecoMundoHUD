@@ -88,11 +88,14 @@ if [[ ! -d ".git" ]]; then
   git init -q
   git remote add origin "$REPO_URL"
   git fetch origin "$BRANCH"
+  python3 tools/safe.py "origin/$BRANCH"
   git checkout -f -B "$BRANCH" "origin/$BRANCH"
 else
   # download first: with no connection the HUD in place stays as it is (set -e stops here). Then local changes to the
-  # HUD's own files are undone; files of the player's own in its folders are not git's and stay (the build keeps them)
+  # HUD's own files are undone; files of the player's own in its folders are not git's and stay (tools/safe.py moves one
+  # aside when it stands where the new version has a file, the build keeps the rest)
   git fetch origin "$BRANCH"
+  python3 tools/safe.py "origin/$BRANCH"
   git checkout -- resource scripts materials info.vdf 2>/dev/null || true
   git reset -q --hard "origin/$BRANCH"
 fi

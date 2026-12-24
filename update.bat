@@ -12,8 +12,7 @@ if not exist ".git" if not exist "tools\build.py" goto wrongplace
 echo.
 echo  TF2 must be closed. Press any key to continue.
 pause >nul
-rem Git, Python 3, Pillow and numpy are checked before anything changes;
-rem a missing one is named and can be installed.
+rem Git, Python 3, Pillow, numpy: a missing one is named or installed.
 call :tools
 if errorlevel 1 exit /b 1
 echo.
@@ -23,15 +22,17 @@ echo  This folder has no git data yet, linking it to GitHub...
 git init -q
 git remote add origin https://github.com/Ingalther/HuecoMundoHUD.git
 git fetch origin %BRANCH% || goto nofetch
+%PY% tools\safe.py origin/%BRANCH% || goto nofiles
 git checkout -f -B %BRANCH% origin/%BRANCH% && goto pull || goto nofiles
 if errorlevel 1 goto nofiles
 
 :pull
 git fetch origin %BRANCH% || goto nofetch
-rem Downloaded: now local changes to the HUD's own files are undone so they cannot block the update; step 2
-rem rebuilds them. Files of the player's own in those folders are not git's and stay.
+rem Downloaded: local changes to the HUD's own files are undone so they cannot block the update. Files of the
+rem player's own stay: safe.py moves one aside where the new version has a file. (1.0 and 1.1: no PY here yet.)
+if defined PY %PY% tools\safe.py origin/%BRANCH% || goto nofiles
 git checkout -- resource scripts materials info.vdf 2>nul
-rem ---------------------------------------------------------------------------------------------------------------------------
+rem -----------------------------
 rem Git now swaps this file.
 git reset -q --hard origin/%BRANCH% && goto build || goto nofiles
 if errorlevel 1 goto nofiles
