@@ -1275,7 +1275,14 @@ def patch_matchstatus(root):
     if frame is not None:
         # as tall as the time and the portraits need: the stock's height ended in the time's digits, on the torn edge
         kv.setmany(frame, border='HM_TopBand', tall=panels.BAND)
-    panels.deltas(kv.find(body, 'ObjectiveStatusTimePanel'), 65)
+    # as wide in a match as outside one: when the game goes from the one layout to the other (tf_use_match_hud, a map
+    # change to or from Mann vs. Machine) it loads the timer's own file first and the panel's size after it, so the state
+    # plates, centred in the panel, stayed centred in the old width: 10 units beside the time
+    timer = kv.find(body, 'ObjectiveStatusTimePanel')
+    for blk in (timer, kv.find(timer, 'if_match')):
+        if blk is not None:
+            kv.set(blk, 'wide', panels.TIMER_W)
+    panels.deltas(timer, panels.TIMER_W // 2)
     panels.match_start(body)
     status = kv.find(body, 'TeamStatus')
     pp = kv.find(status, 'playerpanels_kv') if status is not None else None

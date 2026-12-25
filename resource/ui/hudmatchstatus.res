@@ -275,8 +275,8 @@
 		"if_match"
 		{
 			"xpos"		"cs-0.5"
-			"wide"		"130"
-			"delta_item_x"		"54"
+			"wide"		"110"
+			"delta_item_x"		"44"
 			"delta_item_start_y"		"25"
 			"delta_item_end_y"		"41"
 			"PositiveColor"		"46 214 140 255"

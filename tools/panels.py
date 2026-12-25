@@ -31,6 +31,7 @@ TIMER_STATES = ('WaitingForPlayers', 'Overtime', 'SuddenDeath', 'Setup', 'Server
 DELTA = dict(delta_item_start_y=25, delta_item_end_y=41, delta_item_font='HM_TimeAdd',
              PositiveColor='46 214 140 255', NegativeColor='222 58 72 255')
 DELTA_X = 11                               # half of "+0:30" in HM_TimeAdd
+TIMER_W = 110                              # the timer's panel (stock's outside a match; 130 in one)
 ROUND = (7, 5)                             # a round's mark
 
 
