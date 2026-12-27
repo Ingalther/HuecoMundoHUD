@@ -46,6 +46,8 @@ GOOD TO KNOW
   path sv_pure allows, so the HUD works on Valve's casual servers too.
 - No fonts to install: Bahnschrift, Segoe UI and Constantia come with Windows 10/11; on Linux the
   HUD uses fonts of its own (Barlow, Crimson Text), which come with it.
+- On a 4:3, 5:4 or 3:2 screen run update.bat once: it moves the health card left there, clear of the
+  flags. It reads the resolution TF2 last ran at: after changing it, run update.bat again.
 - Ammo or item cards gone in a match? Inspecting a teammate (F) hides them until that card
   closes; fire or tap F again.
 - Damage number colours follow hud_combattext_red / _green / _blue; 46 214 140 matches the HUD.

@@ -689,6 +689,24 @@ def patch_account(root):
 
 
 STREAK = (110, 97, 72, 24)  # tucked under the health band, like Weirdcore's skull
+PLAYER_X, STREAK_X = LAYOUTS[False]['player_x'], STREAK[0]   # on any screen but a narrow one (set_screen)
+OBJECTIVE_SIDE = 150        # how far from the middle of the screen the flags' compasses and a cart's track reach
+
+
+def set_screen(units):
+    """units: the width of the player's screen in HUD units, 480 high (None: not known). The health card stands a fixed
+    way from the left side, the objective in the middle of the screen's foot: on a narrow screen (3:2, 4:3, 5:4) the
+    card's foot lay on the BLU flag's compass and on the tracks of a payload race, and on 5:4 its end on the middle
+    cards. It goes left there until it is clear of them; where the side of the screen stops it (4:3, 5:4) its streak
+    tag goes on, under the band. 16:10 and wider are clear."""
+    global STREAK
+    x, tag = PLAYER_X, STREAK_X
+    if units and units < 760:
+        end = int(units / 2) - OBJECTIVE_SIDE - k(STREAK[2])     # where the tag starts at the latest
+        x = max(8, min(x, end - k(tag)))
+        tag = max(0, min(tag, end - x))
+    LAYOUTS[False]['player_x'] = x
+    STREAK = (tag,) + STREAK[1:]
 
 
 def patch_killstreak(root):
@@ -862,7 +880,9 @@ def meter_card_pos(slot, alt=False):
 
 
 def xshift(x, d):
-    """An xpos ('cN' from the centre or 'rN' from the right edge) moved d units right."""
+    """An xpos ('cN' from the centre, 'rN' from the right edge, N from the left one) moved d units right."""
+    if x[:1] not in ('c', 'r'):
+        return '%d' % (int(x) + d)
     return 'r%d' % (int(x[1:]) - d) if x.startswith('r') else 'c%d' % (int(x[1:]) + d)
 
 
@@ -1867,6 +1887,12 @@ def patch_hudlayout(root):
     minmode(pipes, *pipes_pos(True))
     for blk in (pipes, kv.find(body, 'CHudAccountPanel')):
         under_map_texts(blk)
+    # the health you get floats up over your character: on a narrow screen it goes with the card (set_screen)
+    heal, moved = kv.find(body, 'CHealthAccountPanel'), LAYOUTS[False]['player_x'] - PLAYER_X
+    was = kv.get(heal, 'xpos') if heal is not None else None
+    if moved and re.fullmatch(r'[cr]?-?\d+', was or ''):
+        kv.set(heal, 'xpos', xshift(was, moved))
+        minmode(heal, was, None)
     classes = kv.find(body, 'HudArenaClassLayout')      # panels.arena_classes; minmode: over its plates
     if classes is not None:
         kv.setmany(classes, ypos=155, ypos_minmode=105)
@@ -2088,7 +2114,13 @@ event HudSpyDisguiseHide
 	Animate PlayerStatusSpyOutlineImage		Alpha		"0"				Linear 0.2 0.1
 	Animate HM_Hitmarker	Alpha	"0"		Linear 0.0 0.0
 }
-'''.replace('"3 413"', '"%d %d"' % pc(*MASK)[:2]).replace('"55 55"', '"%d %d"' % pc(*MASK)[2:])
+'''
+
+
+def anims_hitmarker():
+    """ANIMS_HITMARKER with the mask where this build has it (patch_class)."""
+    return ANIMS_HITMARKER.replace('"3 413"', '"%d %d"' % pc(*MASK)[:2]).replace('"55 55"', '"%d %d"' % pc(*MASK)[2:])
+
 
 # ------------------------------------------------------------------ respawn card, menus, objectives
 SPEC_HINTS = ('ClassOrTeamLabel', 'SwitchCamModeKeyLabel', 'SwitchCamModeLabel', 'CycleTargetFwdKeyLabel',
@@ -2472,6 +2504,11 @@ def made_by_hud(path):
 
 def build_hud():
     """The whole HUD, into OUT."""
+    units, px = vpk.screen_units()
+    set_screen(units)
+    if px:
+        print(f'  screen: {px[0]}x{px[1]}' + (f' (narrow: the health card stands further left; after changing the resolution '
+                                              f'run {safe.UPDATER} again)' if LAYOUTS[False]['player_x'] != PLAYER_X else ''))
     work = tempfile.mkdtemp(prefix='hm_stock_')
     vpk.extract('../hl2/hl2_misc', ['resource/ui/basechat.res'], work)
     n = vpk.extract('tf2_misc', ['resource/*.res', 'resource/ui/*.res', 'resource/ui/*/*.res',
@@ -2596,7 +2633,7 @@ def build_hud():
     for fn, _ in linux_fonts.files():
         shutil.copy(os.path.join(HERE, 'fonts', fn), os.path.join(OUT, 'resource', 'fonts', fn))
     shutil.copy(os.path.join(HERE, 'fonts', 'OFL.txt'), os.path.join(OUT, 'resource', 'fonts', 'ofl.txt'))
-    write(os.path.join(OUT, 'scripts/hudanimations_hm.txt'), ANIMS + ANIMS_HITMARKER + ANIMS_MENU)
+    write(os.path.join(OUT, 'scripts/hudanimations_hm.txt'), ANIMS + anims_hitmarker() + ANIMS_MENU)
     write(os.path.join(OUT, 'scripts/hudanimations_manifest.txt'),
           'hudanimations_manifest\n{\n\t"file"\t\t"scripts/hudanimations.txt"\n'
           '\t"file"\t\t"scripts/hudanimations_hm.txt"\n\t"file"\t\t"scripts/hudanimations_tf.txt"\n}\n')
@@ -2616,6 +2653,7 @@ def build_hud():
         vpk.extract('tf2_textures', ['materials/vgui/class_portraits/*.vtf', 'materials/vgui/class_sel_sm_*.vtf',
                                      'materials/sprites/obj_icons/*.vtf', 'materials/hud/objectives_flagpanel*.vtf'],
                     pdir)
+        set_screen(None)       # the menu's pictures of the layouts show a wide screen, on every one
         build_art.build(OUT, portraits=pdir)
     else:
         print("  artwork: Windows fonts not found, keeping the HUD's own pictures")
