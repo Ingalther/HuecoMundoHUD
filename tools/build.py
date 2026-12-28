@@ -2636,6 +2636,7 @@ def build_hud():
     """The whole HUD, into OUT."""
     units, px = vpk.screen_units()
     set_screen(units)
+    screens.set_screen(units)
     if px:
         print(f'  screen: {px[0]}x{px[1]}' + (f' (narrow: the health card stands further left; after changing the resolution '
                                               f'run {safe.UPDATER} again)' if LAYOUTS[False]['player_x'] != PLAYER_X else ''))
