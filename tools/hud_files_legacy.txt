@@ -748,6 +748,10 @@ resource/ui/econ/confirmapplystrangerestrictionapplicationdialog.res
 resource/ui/econ/confirmapplystrangifierdialog.res
 resource/ui/econ/confirmapplyteamcolorpaintcandialog.res
 resource/ui/econ/confirmcustomizetexturedialog.res
+resource/ui/econ/confirmdialogabandonnopenalty.res
+resource/ui/econ/confirmdialogabandonpenalty.res
+resource/ui/econ/confirmdialogabandonsafe.res
+resource/ui/econ/confirmdialogoptout.res
 resource/ui/econ/confirmitempreviewdialog.res
 resource/ui/econ/confirmspellbookpageapplicationdialog.res
 resource/ui/econ/confirmtransmogrifyapplicationdialog.res
@@ -776,6 +780,7 @@ resource/ui/econ/questlogpanel.res
 resource/ui/econ/questmapnodepanel.res
 resource/ui/econ/questmappanel.res
 resource/ui/econ/questnotificationpanel_base.res
+resource/ui/econ/questviewsubpanel.res
 resource/ui/econ/scrollablequestdetails.res
 resource/ui/econ/store/v1/storehome.res
 resource/ui/econ/store/v1/storehome_freetrial.res
@@ -905,6 +910,8 @@ resource/ui/importfiletexteditdialog.res
 resource/ui/importmaterialeditdialog.res
 resource/ui/importpreviewitempanel.res
 resource/ui/ingamequeuestatus.res
+resource/ui/intromenu.res
+resource/ui/intromenu_sc.res
 resource/ui/invitenotification.res
 resource/ui/itemquickswitch.res
 resource/ui/itemrenameconfirmationdialog.res
@@ -928,11 +935,17 @@ resource/ui/lobbypanel_mvm.res
 resource/ui/mainmenuoverride.res
 resource/ui/mainmenuplaylistentry.res
 resource/ui/mapinfomenu.res
+resource/ui/mapinfomenu_sc.res
 resource/ui/matchhistoryentrypanel.res
 resource/ui/matchmakingcasualcriteria.res
 resource/ui/matchmakingcategorymappanel.res
 resource/ui/matchmakingcategorypanel.res
 resource/ui/matchmakingdashboard.res
+resource/ui/matchmakingdashboardcasualcriteria.res
+resource/ui/matchmakingdashboardcomp.res
+resource/ui/matchmakingdashboardeventmatch.res
+resource/ui/matchmakingdashboardmvmcriteria.res
+resource/ui/matchmakingdashboardplaylist.res
 resource/ui/matchmakingdashboardpopup_nextmapvoting.res
 resource/ui/matchmakingdatacenterpopulationpanel.res
 resource/ui/matchmakingpanel.res
@@ -1003,6 +1016,7 @@ resource/ui/quests/questitemtrackerpanel_ingame_base.res
 resource/ui/quests/questobjectivepanel_ingame_base.res
 resource/ui/quickplaydialog.res
 resource/ui/revivedialog.res
+resource/ui/roundinfo.res
 resource/ui/saxxyawards_submitform.res
 resource/ui/scoreboard.res
 resource/ui/selectmosthelpfulfrienddialog.res

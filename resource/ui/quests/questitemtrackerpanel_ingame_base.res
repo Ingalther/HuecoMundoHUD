@@ -274,7 +274,7 @@
 		"tall"		"20"
 		"zpos"		"4"
 		"textinsetx"		"0"
-		"fgcolor"		"TanDark"
+		"fgcolor"		"HM_GreyLow"
 		"font"		"ItemTrackerScore_InGame"
 		"TextAlignment"		"north-west"
 	}
@@ -289,7 +289,7 @@
 		"tall"		"20"
 		"zpos"		"4"
 		"textinsetx"		"0"
-		"fgcolor"		"TanDark"
+		"fgcolor"		"HM_GreyLow"
 		"font"		"ItemTrackerScore_InGame"
 		"TextAlignment"		"north-west"
 	}

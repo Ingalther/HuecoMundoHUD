@@ -148,3 +148,25 @@ event TrainingHudBounce
 	Animate ObjectiveStatusTraining	Position	"c-150 -8"	Linear 0.0 0.0
 	Animate ObjectiveStatusTraining	Position	"c-150 42"	Bounce 0.0 2.0
 }
+
+// the game's own, with the layouts' grey for the game's (grey_low): the store's cart button as something goes in (its
+// flash in the HUD's green, on which its text can be read), and the name of a casual mode the pointer has left
+event AddToCartBlink
+{
+	Animate CartButton	BgColor	"HM_GreyLow"	Linear 0.0 0.01
+	Animate CartButton	BgColor	"SaleGreen"	Linear 0.1 0.01
+	Animate CartButton	BgColor	"HM_GreyLow"	Linear 0.2 0.01
+	Animate CartButton	BgColor	"SaleGreen"	Linear 0.3 0.01
+	Animate CartButton	BgColor	"HM_GreyLow"	Linear 0.4 0.01
+	Animate CartButton	BgColor	"SaleGreen"	Linear 0.5 0.01
+	Animate CartButton	BgColor	"HM_GreyLow"	Linear 0.6 0.01
+	Animate CartButton	BgColor	"SaleGreen"	Linear 0.7 0.01
+	Animate CartButton	BgColor	"HM_GreyLow"	Linear 0.8 0.01
+	Animate CartButton	BgColor	"SaleGreen"	Linear 0.9 0.01
+	Animate CartButton	BgColor	"HM_GreyLow"	Linear 1.0 0.01
+}
+event CasualCategory_NotSelected
+{
+	Animate Shade	BgColor	"0 0 0 200"	Deaccel 0 0.2
+	Animate Title	FgColor	"HM_GreyLow"	Deaccel 0 0.2
+}

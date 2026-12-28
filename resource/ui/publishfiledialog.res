@@ -394,7 +394,7 @@
 		"brighttext"		"0"
 		"wrap"		"1"
 		"font"		"HudFontSmallest"
-		"fgcolor_override"		"TanDark"
+		"fgcolor_override"		"HM_GreyLow"
 	}
 	"TagsTitle"
 	{

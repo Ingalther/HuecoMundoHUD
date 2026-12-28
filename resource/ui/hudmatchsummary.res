@@ -247,10 +247,10 @@
 					"labelText"		"%blueteamscore%"
 					"textAlignment"		"east"
 					"xpos"		"5"
-					"ypos"		"103"
+					"ypos"		"100"
 					"zpos"		"4"
 					"wide"		"p.19"
-					"tall"		"30"
+					"tall"		"36"
 					"autoResize"		"0"
 					"pinCorner"		"0"
 					"visible"		"1"
@@ -259,6 +259,7 @@
 					{
 						"ypos"		"43"
 					}
+					"mouseinputenabled"		"0"
 				}
 				"BlueTeamScoreDropshadow"
 				{
@@ -269,10 +270,10 @@
 					"labelText"		"%blueteamscore%"
 					"textAlignment"		"east"
 					"xpos"		"6"
-					"ypos"		"104"
+					"ypos"		"101"
 					"zpos"		"3"
 					"wide"		"p.19"
-					"tall"		"30"
+					"tall"		"36"
 					"autoResize"		"0"
 					"pinCorner"		"0"
 					"visible"		"1"
@@ -281,6 +282,7 @@
 					{
 						"ypos"		"44"
 					}
+					"mouseinputenabled"		"0"
 				}
 				"BlueTeamWinner"
 				{
@@ -501,10 +503,10 @@
 					"labelText"		"%redteamscore%"
 					"textAlignment"		"west"
 					"xpos"		"r5-p.19"
-					"ypos"		"103"
+					"ypos"		"100"
 					"zpos"		"4"
 					"wide"		"p.19"
-					"tall"		"30"
+					"tall"		"36"
 					"autoResize"		"0"
 					"pinCorner"		"0"
 					"visible"		"1"
@@ -513,6 +515,7 @@
 					{
 						"ypos"		"43"
 					}
+					"mouseinputenabled"		"0"
 				}
 				"RedTeamScoreDropshadow"
 				{
@@ -523,10 +526,10 @@
 					"labelText"		"%redteamscore%"
 					"textAlignment"		"west"
 					"xpos"		"r4-p.19"
-					"ypos"		"104"
+					"ypos"		"101"
 					"zpos"		"3"
 					"wide"		"p.19"
-					"tall"		"30"
+					"tall"		"36"
 					"autoResize"		"0"
 					"pinCorner"		"0"
 					"visible"		"1"
@@ -535,6 +538,7 @@
 					{
 						"ypos"		"44"
 					}
+					"mouseinputenabled"		"0"
 				}
 				"RedTeamWinner"
 				{

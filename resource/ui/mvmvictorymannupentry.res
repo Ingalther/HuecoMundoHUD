@@ -348,7 +348,7 @@
 				"wide"		"20"
 				"tall"		"f0"
 				"visible"		"1"
-				"bgcolor_override"		"TanDark"
+				"bgcolor_override"		"HM_GreyLow"
 				"proportionalToParent"		"1"
 			}
 		}

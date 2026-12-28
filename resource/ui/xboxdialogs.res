@@ -1116,10 +1116,11 @@
 			"font"		"MatchmakingDialogTitle"
 			"xpos"		"15"
 			"xpos_lodef"		"10"
-			"ypos"		"10"
+			"ypos"		"6"
 			"wide"		"271"
 			"wide_lodef"		"145"
-			"tall"		"28"
+			"tall"		"36"
+			"mouseinputenabled"		"0"
 		}
 		"Subtitle"
 		{
@@ -1162,9 +1163,10 @@
 			"ypos"		"70"
 			"wide"		"271"
 			"wide_lodef"		"145"
-			"tall"		"24"
+			"tall"		"28"
 			"tall_lodef"		"48"
 			"textAlignment"		"north-west"
+			"mouseinputenabled"		"0"
 		}
 		"DescTwo"
 		{
@@ -1174,10 +1176,11 @@
 			"font_lodef"		"MatchmakingDialogMenuSmall"
 			"xpos"		"15"
 			"xpos_lodef"		"10"
-			"ypos"		"90"
+			"ypos"		"88"
 			"wide"		"271"
 			"wide_lodef"		"145"
-			"tall"		"24"
+			"tall"		"28"
+			"mouseinputenabled"		"0"
 		}
 		"DescThree"
 		{
@@ -1187,10 +1190,11 @@
 			"font_lodef"		"MatchmakingDialogMenuSmall"
 			"xpos"		"15"
 			"xpos_lodef"		"10"
-			"ypos"		"110"
+			"ypos"		"108"
 			"wide"		"271"
 			"wide_lodef"		"145"
-			"tall"		"24"
+			"tall"		"28"
+			"mouseinputenabled"		"0"
 		}
 	}
 	"SessionOptions.res"

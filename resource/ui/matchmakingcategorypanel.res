@@ -94,6 +94,8 @@
 				"scaleImage"		"1"
 				"proportionaltoparent"		"1"
 			}
+			"armedFgColor_override"		"HM_Ink"
+			"selectedFgColor_override"		"HM_Ink"
 		}
 		"Shade"
 		{

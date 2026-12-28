@@ -191,7 +191,7 @@
 		"defaultFgColor_override"		"208 209 209 255"
 		"defaultBgColor_override"		"40 41 41 255"
 		"armedFgColor_override"		"208 209 209 255"
-		"depressedFgColor_override"		"208 209 209 255"
+		"depressedFgColor_override"		"HM_Ink"
 		"fgcolor"		"208 209 209 255"
 	}
 }

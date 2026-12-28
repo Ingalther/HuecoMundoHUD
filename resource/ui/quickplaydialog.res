@@ -57,14 +57,15 @@
 			"labelText"		"#TF_Quickplay_Title"
 			"textAlignment"		"center"
 			"xpos"		"40"
-			"ypos"		"15"
+			"ypos"		"13"
 			"zpos"		"1"
 			"wide"		"320"
-			"tall"		"20"
+			"tall"		"24"
 			"autoResize"		"1"
 			"pinCorner"		"0"
 			"visible"		"1"
 			"enabled"		"1"
+			"mouseinputenabled"		"0"
 		}
 		"SimplifiedOptionsContainer"
 		{

@@ -102,11 +102,11 @@
 		"xpos"		"c-184"
 		"xpos_lodef"		"c-174"
 		"xpos_hidef"		"c-174"
-		"ypos"		"95"
+		"ypos"		"93"
 		"ypos_lodef"		"110"
 		"zpos"		"1"
 		"wide"		"225"
-		"tall"		"24"
+		"tall"		"28"
 		"autoResize"		"0"
 		"pinCorner"		"0"
 		"visible"		"1"
@@ -115,6 +115,7 @@
 		"textAlignment"		"west"
 		"font"		"ChalkboardTitle"
 		"fgcolor"		"White"
+		"mouseinputenabled"		"0"
 	}
 	"MapInfoType"
 	{

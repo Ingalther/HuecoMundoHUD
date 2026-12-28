@@ -279,6 +279,7 @@
 		"armedBgColor_override"		"200 80 60 255"
 		"defaultBgColor_override"		"208 209 209 255"
 		"disabledfgcolor2_override"		"0 0 0 255"
+		"armedFgColor_override"		"HM_Ink"
 	}
 	"MyReadyImageBGCenter"
 	{

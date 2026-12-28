@@ -405,7 +405,7 @@
 			"ControlName"		"Label"
 			"fieldName"		"MissingTicketsLabel"
 			"font"		"HudFontSmallestBold"
-			"fgcolor_override"		"TanDark"
+			"fgcolor_override"		"HM_GreyLow"
 			"labelText"		"#TF_Matchmaking_CantQueue_NoTicket"
 			"textAlignment"		"south-west"
 			"wrap"		"1"

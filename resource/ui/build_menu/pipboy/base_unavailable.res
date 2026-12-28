@@ -94,7 +94,7 @@
 		"ControlName"		"CExLabel"
 		"fieldName"		"ModeLabel"
 		"font"		"DefaultSmall"
-		"fgcolor"		"TanDark"
+		"fgcolor"		"HM_GreyLow"
 		"xpos"		"33"
 		"ypos"		"17"
 		"zpos"		"1"

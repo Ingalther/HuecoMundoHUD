@@ -112,10 +112,11 @@
 		"labelText"		"%ratingshadow%"
 		"textAlignment"		"center"
 		"xpos"		"126"
-		"ypos"		"26"
+		"ypos"		"24"
 		"wide"		"70"
-		"tall"		"20"
+		"tall"		"24"
 		"fgcolor"		"Black"
+		"mouseinputenabled"		"0"
 	}
 	"CreditRatingLabel"
 	{
@@ -125,9 +126,10 @@
 		"labelText"		"%rating%"
 		"textAlignment"		"center"
 		"xpos"		"125"
-		"ypos"		"25"
+		"ypos"		"23"
 		"wide"		"70"
-		"tall"		"20"
+		"tall"		"24"
 		"fgcolor"		"tanlight"
+		"mouseinputenabled"		"0"
 	}
 }

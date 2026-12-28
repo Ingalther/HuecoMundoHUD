@@ -155,9 +155,9 @@
 					"labeltext"		"6"
 					"font"		"MarlettSmall"
 					"textAlignment"		"west"
-					"defaultFgColor_override"		"TanDark"
-					"armedFgColor_override"		"TanDark"
-					"selectedFgColor_override"		"TanDark"
+					"defaultFgColor_override"		"HM_GreyLow"
+					"armedFgColor_override"		"HM_GreyLow"
+					"selectedFgColor_override"		"HM_GreyLow"
 				}
 				"ResultButton"
 				{
@@ -176,7 +176,7 @@
 					"fgcolor_override"		"141 63 63 255"
 					"textAlignment"		"west"
 					"textinsetx"		"15"
-					"defaultFgColor_override"		"TanDark"
+					"defaultFgColor_override"		"HM_GreyLow"
 					"armedFgColor_override"		"Orange"
 					"selectedFgColor_override"		"TanLight"
 					"image_selectedcolor"		"255 255 255 255"
@@ -186,7 +186,7 @@
 					"actionsignallevel"		"4"
 					"sound_depressed"		"UI/buttonclick.wav"
 					"sound_released"		"UI/buttonclickrelease.wav"
-					"fgcolor"		"TanDark"
+					"fgcolor"		"HM_GreyLow"
 					"depressedFgColor_override"		"Orange"
 				}
 				"DateButton"
@@ -206,7 +206,7 @@
 					"fgcolor_override"		"TanLight"
 					"textAlignment"		"west"
 					"textinsetx"		"15"
-					"defaultFgColor_override"		"TanDark"
+					"defaultFgColor_override"		"HM_GreyLow"
 					"armedFgColor_override"		"Orange"
 					"selectedFgColor_override"		"TanLight"
 					"image_selectedcolor"		"255 255 255 255"
@@ -216,7 +216,7 @@
 					"actionsignallevel"		"4"
 					"sound_depressed"		"UI/buttonclick.wav"
 					"sound_released"		"UI/buttonclickrelease.wav"
-					"fgcolor"		"TanDark"
+					"fgcolor"		"HM_GreyLow"
 					"depressedFgColor_override"		"Orange"
 				}
 				"MapButton"
@@ -236,7 +236,7 @@
 					"fgcolor_override"		"TanLight"
 					"textAlignment"		"west"
 					"textinsetx"		"15"
-					"defaultFgColor_override"		"TanDark"
+					"defaultFgColor_override"		"HM_GreyLow"
 					"armedFgColor_override"		"Orange"
 					"selectedFgColor_override"		"TanLight"
 					"image_selectedcolor"		"255 255 255 255"
@@ -246,7 +246,7 @@
 					"actionsignallevel"		"4"
 					"sound_depressed"		"UI/buttonclick.wav"
 					"sound_released"		"UI/buttonclickrelease.wav"
-					"fgcolor"		"TanDark"
+					"fgcolor"		"HM_GreyLow"
 					"depressedFgColor_override"		"Orange"
 				}
 				"KDRButton"
@@ -264,7 +264,7 @@
 					"font"		"HudFontSmallest"
 					"fgcolor_override"		"TanLight"
 					"textAlignment"		"west"
-					"defaultFgColor_override"		"TanDark"
+					"defaultFgColor_override"		"HM_GreyLow"
 					"armedFgColor_override"		"Orange"
 					"selectedFgColor_override"		"TanLight"
 					"image_selectedcolor"		"255 255 255 255"
@@ -274,7 +274,7 @@
 					"actionsignallevel"		"4"
 					"sound_depressed"		"UI/buttonclick.wav"
 					"sound_released"		"UI/buttonclickrelease.wav"
-					"fgcolor"		"TanDark"
+					"fgcolor"		"HM_GreyLow"
 					"depressedFgColor_override"		"Orange"
 				}
 			}
@@ -302,7 +302,7 @@
 					"proportionaltoparent"		"1"
 					"Slider"
 					{
-						"fgcolor_override"		"TanDark"
+						"fgcolor_override"		"HM_GreyLow"
 					}
 					"UpButton"
 					{

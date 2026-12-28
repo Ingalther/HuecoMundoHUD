@@ -31,7 +31,7 @@
 		"Yellow"		"226 226 220 255"
 		"TransparentYellow"		"226 226 220 140"
 		"BrightYellow"		"226 226 220 255"
-		"GreenSolid"		"46 214 140 255"
+		"GreenSolid"		"30 110 76 255"
 		"Black"		"10 10 12 255"
 		"TransparentBlack"		"4 4 5 215"
 		"TransparentLightBlack"		"0 0 0 110"
@@ -63,7 +63,7 @@
 		"HudTimerProgressInActive"		"28 28 30 255"
 		"HudTimerProgressWarning"		"222 58 72 255"
 		"HudTrainingHint"		"46 214 140 255"
-		"TanDark"		"112 114 114 255"
+		"TanDark"		"158 160 158 255"
 		"TanLight"		"226 226 220 255"
 		"TanDarker"		"14 14 16 255"
 		"StoreDarkTan"		"60 62 62 255"
@@ -162,6 +162,7 @@
 		"HM_BoneMid"		"184 186 180 255"
 		"HM_Ash"		"122 124 124 255"
 		"HM_AshDim"		"122 124 124 120"
+		"HM_GreyLow"		"112 114 114 255"
 		"HM_Ink"		"8 9 10 255"
 		"HM_InkSoft"		"8 9 10 200"
 		"HM_Shadow"		"0 0 0 190"
@@ -184,7 +185,7 @@
 		"ReplayBrowser.CollectionTitle.FgColor"		"LightRed"
 		"ReplayBrowser.Warning.FgColor"		"White"
 		"ReplayBrowser.ScrollBar.SliderButton.FgColor"		"TransparentYellow"
-		"ReplayBrowser.Search.BgColor"		"TanDark"
+		"ReplayBrowser.Search.BgColor"		"HM_GreyLow"
 		"ReplayBrowser.Search.FgColor"		"White"
 		"Replay.RenderDialog.BgColor"		"LighterDarkBrown"
 		"Econ.Dialog.BgColor"		"Blank"
@@ -245,13 +246,13 @@
 		"FrameTitleBar.DisabledBgColor"		"Blank"
 		"GraphPanel.FgColor"		"Orange"
 		"GraphPanel.BgColor"		"TransparentBlack"
-		"Label.TextDullColor"		"TanDark"
+		"Label.TextDullColor"		"HM_GreyLow"
 		"Label.TextColor"		"TanLight"
 		"Label.TextBrightColor"		"TanLight"
 		"Label.SelectedTextColor"		"White"
 		"Label.BgColor"		"Blank"
 		"Label.DisabledFgColor1"		"Blank"
-		"Label.DisabledFgColor2"		"TanDark"
+		"Label.DisabledFgColor2"		"HM_GreyLow"
 		"ListPanel.TextColor"		"Orange"
 		"ListPanel.BgColor"		"TransparentBlack"
 		"ListPanel.SelectedTextColor"		"HM_Bone"
@@ -303,7 +304,7 @@
 		"SectionedListPanel.OutOfFocusSelectedBgColor"		"255 255 255 16"
 		"Slider.NobColor"		"HM_Emerald"
 		"Slider.TextColor"		"127 140 127 255"
-		"Slider.TrackColor"		"30 31 32 255"
+		"Slider.TrackColor"		"106 108 108 255"
 		"Slider.DisabledTextColor1"		"117 117 117 255"
 		"Slider.DisabledTextColor2"		"30 30 30 255"
 		"TextEntry.TextColor"		"Gray"
@@ -3960,7 +3961,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"0 1"
 				}
 			}
@@ -3968,7 +3969,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"1 0"
 				}
 			}
@@ -3976,7 +3977,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"0 0"
 				}
 			}
@@ -3984,7 +3985,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"0 0"
 				}
 			}
@@ -4177,7 +4178,7 @@
 		{
 			"bordertype"		"scalable_image"
 			"backgroundtype"		"2"
-			"image"		"replay/thumbnails/hm/panel_clear"
+			"image"		"replay/thumbnails/hm/panel"
 			"src_corner_height"		"8"
 			"src_corner_width"		"8"
 			"draw_corner_width"		"2"
@@ -5354,7 +5355,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"0 1"
 				}
 			}
@@ -5362,7 +5363,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"1 0"
 				}
 			}
@@ -5370,7 +5371,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"0 0"
 				}
 			}
@@ -5378,7 +5379,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"0 0"
 				}
 			}
@@ -5709,7 +5710,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"0 1"
 				}
 			}
@@ -5717,7 +5718,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"1 0"
 				}
 			}
@@ -5725,7 +5726,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"0 0"
 				}
 			}
@@ -5733,7 +5734,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"0 0"
 				}
 			}
@@ -5745,7 +5746,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"1 0"
 				}
 			}
@@ -5757,7 +5758,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"0 1"
 				}
 			}
@@ -5765,7 +5766,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"1 0"
 				}
 			}
@@ -5773,7 +5774,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"0 0"
 				}
 			}
@@ -5781,7 +5782,7 @@
 			{
 				"1"
 				{
-					"color"		"TanDark"
+					"color"		"HM_GreyLow"
 					"offset"		"0 0"
 				}
 			}

@@ -436,9 +436,11 @@ def classselection(root):
         if num:
             # italic digits lean out of an east-aligned box (the slant is about 1 in 3, so 3 units at this size): a
             # right inset keeps them whole, and the box keeps its width (the stock autoResize shrank it to the digit,
-            # which cut its slanted right side off)
-            kv.setmany(kv.find(body, num), xpos=(16 + W - 30) if col == 0 else f'r{16 + 30}', ypos=y + 4, wide=24,
-                       tall=14, zpos=9, textAlignment='east', fgcolor='46 214 140 255', font='HM_ClassCount',
+            # which cut its slanted right side off). On a server with class limits the game writes them beside the
+            # number, "1 (Max 2)", "2 (Full)": room for that, up to the end of the longest name under it
+            w = 60
+            kv.setmany(kv.find(body, num), xpos=(16 + W - 6 - w) if col == 0 else f'r{16 + 6 + w}', ypos=y + 1, wide=w,
+                       tall=20, zpos=9, textAlignment='east', fgcolor='46 214 140 255', font='HM_ClassCount',
                        autoResize=0, pinCorner=0, textinsetx=4, use_proportional_insets=1)
     for n in ('Offense', 'Defense', 'Support', 'ClassTipsPanel', 'localPlayerImage', 'localPlayerBG', 'CountLabel'):
         blk = kv.find(body, n)
@@ -726,6 +728,17 @@ def crafting_dialog(root):
             ink_button(e[1])
 
 
+def leave_dialog(root):
+    """The window before leaving a match, or on the way back to one. The game sets its buttons 15 units under the
+    text's last line (CConfirmDialog::PerformLayout), wherever the icon beside it ends: with a line of text they lay
+    over the icon's foot, in the stock too. The line stands at the icon's middle now and they clear it."""
+    body = _root(root)
+    icon, text = kv.find(body, 'AbandonIcon'), kv.find(body, 'ExplanationLabel')
+    if icon is not None and text is not None:
+        kv.setmany(icon, ypos=52, wide=36, tall=36)
+        kv.set(text, 'ypos', 64)
+
+
 # ------------------------------------------------------------------ scoreboard
 def in_mvm(body, name, **keys):
     """A scoreboard panel in Mann vs. Machine: the game lays its if_mvm keys over the panel's own there."""
@@ -748,6 +761,11 @@ def scoreboard(root):
     # bone kanji stamps on the outer ends of the team banners (青 BLU, 赤 RED); the names move in beside them
     add(body, 'HM_BlueSeal', image('HM_BlueSeal', 8, 9, 28, 32, T + 'score_seal_blue', z=1))
     add(body, 'HM_RedSeal', image('HM_RedSeal', 604, 9, 28, 32, T + 'score_seal_red', z=1))
+    # two parties against each other: the game shows their leaders' pictures. Over the stamps: in the stock's place they
+    # lay on the player count and the team's name
+    for team, x in (('Blue', 6), ('Red', 602)):
+        kv.setmany(kv.find(body, team + 'LeaderAvatarBG'), xpos=x, ypos=9, wide=32, tall=32)
+        kv.setmany(kv.find(body, team + 'LeaderAvatar'), xpos=x + 2, ypos=11, wide=28, tall=28)
 
     # the game only shows the team names in tournament mode (small, under the count then); the player count takes
     # the name's place, big, beside the 青 / 赤 stamp. zpos above the banner art (same zpos drew them under it)

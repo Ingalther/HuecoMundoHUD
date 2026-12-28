@@ -21,10 +21,10 @@
 		"fieldName"		"TitleLabel"
 		"font"		"HudFontMediumBold"
 		"xpos"		"0"
-		"ypos"		"10"
+		"ypos"		"8"
 		"zpos"		"0"
 		"wide"		"400"
-		"tall"		"20"
+		"tall"		"24"
 		"autoResize"		"0"
 		"pinCorner"		"0"
 		"visible"		"1"
@@ -34,6 +34,7 @@
 		"textAlignment"		"center"
 		"fgcolor_override"		"46 214 140 255"
 		"bgcolor_override"		"0 0 0 0"
+		"mouseinputenabled"		"0"
 	}
 	"RecipeItemModelPanel"
 	{

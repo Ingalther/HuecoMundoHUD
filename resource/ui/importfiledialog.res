@@ -478,7 +478,7 @@
 			"tall"		"20"
 			"visible"		"0"
 			"PaintBackgroundType"		"2"
-			"bgcolor_override"		"TanDark"
+			"bgcolor_override"		"HM_GreyLow"
 		}
 		"ClassButton1"
 		{
@@ -503,7 +503,7 @@
 			"tall"		"20"
 			"visible"		"0"
 			"PaintBackgroundType"		"2"
-			"bgcolor_override"		"TanDark"
+			"bgcolor_override"		"HM_GreyLow"
 		}
 		"ClassButton2"
 		{
@@ -528,7 +528,7 @@
 			"tall"		"20"
 			"visible"		"0"
 			"PaintBackgroundType"		"2"
-			"bgcolor_override"		"TanDark"
+			"bgcolor_override"		"HM_GreyLow"
 		}
 		"ClassButton3"
 		{
@@ -553,7 +553,7 @@
 			"tall"		"20"
 			"visible"		"0"
 			"PaintBackgroundType"		"2"
-			"bgcolor_override"		"TanDark"
+			"bgcolor_override"		"HM_GreyLow"
 		}
 		"ClassButton4"
 		{
@@ -578,7 +578,7 @@
 			"tall"		"20"
 			"visible"		"0"
 			"PaintBackgroundType"		"2"
-			"bgcolor_override"		"TanDark"
+			"bgcolor_override"		"HM_GreyLow"
 		}
 		"ClassButton5"
 		{
@@ -603,7 +603,7 @@
 			"tall"		"20"
 			"visible"		"0"
 			"PaintBackgroundType"		"2"
-			"bgcolor_override"		"TanDark"
+			"bgcolor_override"		"HM_GreyLow"
 		}
 		"ClassButton6"
 		{
@@ -628,7 +628,7 @@
 			"tall"		"20"
 			"visible"		"0"
 			"PaintBackgroundType"		"2"
-			"bgcolor_override"		"TanDark"
+			"bgcolor_override"		"HM_GreyLow"
 		}
 		"ClassButton7"
 		{
@@ -653,7 +653,7 @@
 			"tall"		"20"
 			"visible"		"0"
 			"PaintBackgroundType"		"2"
-			"bgcolor_override"		"TanDark"
+			"bgcolor_override"		"HM_GreyLow"
 		}
 		"ClassButton8"
 		{
@@ -678,7 +678,7 @@
 			"tall"		"20"
 			"visible"		"0"
 			"PaintBackgroundType"		"2"
-			"bgcolor_override"		"TanDark"
+			"bgcolor_override"		"HM_GreyLow"
 		}
 		"ClassButton9"
 		{

@@ -212,14 +212,15 @@
 			"labelText"		"%storecart%"
 			"textAlignment"		"west"
 			"xpos"		"c-300"
-			"ypos"		"25"
+			"ypos"		"23"
 			"zpos"		"1"
 			"wide"		"350"
-			"tall"		"20"
+			"tall"		"24"
 			"autoResize"		"1"
 			"pinCorner"		"0"
 			"visible"		"1"
 			"enabled"		"1"
+			"mouseinputenabled"		"0"
 		}
 		"SeparatorLine"
 		{

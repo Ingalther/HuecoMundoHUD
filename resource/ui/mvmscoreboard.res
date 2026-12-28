@@ -57,10 +57,11 @@
 			"labelText"		"%difficultyvalue%"
 			"textAlignment"		"center"
 			"xpos"		"0"
-			"ypos"		"9"
+			"ypos"		"7"
 			"wide"		"150"
-			"tall"		"10"
+			"tall"		"14"
 			"fgcolor"		"tanlight"
+			"mouseinputenabled"		"0"
 		}
 	}
 	"PlayerListBackground"

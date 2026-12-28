@@ -84,7 +84,7 @@
 		"ypos"		"r42"
 		"zpos"		"2"
 		"wide"		"50"
-		"tall"		"20"
+		"tall"		"24"
 		"pinCorner"		"2"
 		"visible"		"1"
 		"enabled"		"1"
@@ -95,5 +95,6 @@
 		"brighttext"		"0"
 		"font"		"HudFontMedium"
 		"proportionalToParent"		"1"
+		"mouseinputenabled"		"0"
 	}
 }

@@ -103,7 +103,7 @@
 		"sound_released"		"UI/buttonclickrelease.wav"
 		"defaultFgColor_override"		"TanLight"
 		"armedFgColor_override"		"TanLight"
-		"depressedFgColor_override"		"TanLight"
+		"depressedFgColor_override"		"HM_Ink"
 		"fgcolor"		"TanLight"
 	}
 	"MatchmakingBanPanel"

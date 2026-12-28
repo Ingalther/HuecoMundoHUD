@@ -73,6 +73,8 @@
 		"tall"		"26"
 		"xpos_minmode"		"c-36"
 		"ypos_minmode"		"322"
+		"zpos"		"-1"
+		"zpos_minmode"		"0"
 	}
 	"HudDemomanCharge"
 	{
@@ -80,10 +82,10 @@
 		"visible"		"1"
 		"enabled"		"1"
 		"xpos"		"c-30"
-		"ypos"		"411"
-		"zpos"		"5"
+		"ypos"		"410"
+		"zpos"		"3"
 		"wide"		"60"
-		"tall"		"5"
+		"tall"		"4"
 		"MeterFG"		"46 214 140 255"
 		"MeterBG"		"122 124 124 110"
 		"xpos_minmode"		"c-30"
@@ -95,10 +97,10 @@
 		"visible"		"1"
 		"enabled"		"1"
 		"xpos"		"c-30"
-		"ypos"		"411"
-		"zpos"		"5"
+		"ypos"		"410"
+		"zpos"		"3"
 		"wide"		"60"
-		"tall"		"5"
+		"tall"		"4"
 		"MeterFG"		"46 214 140 255"
 		"MeterBG"		"122 124 124 110"
 		"xpos_minmode"		"c-30"
@@ -110,10 +112,10 @@
 		"visible"		"1"
 		"enabled"		"1"
 		"xpos"		"c-30"
-		"ypos"		"411"
-		"zpos"		"5"
+		"ypos"		"410"
+		"zpos"		"3"
 		"wide"		"60"
-		"tall"		"5"
+		"tall"		"4"
 		"MeterFG"		"46 214 140 255"
 		"MeterBG"		"122 124 124 110"
 		"xpos_minmode"		"c-30"
@@ -197,6 +199,8 @@
 		"visible"		"1"
 		"enabled"		"1"
 		"PaintBackgroundType"		"2"
+		"xpos_minmode"		"c-141"
+		"ypos_minmode"		"292"
 	}
 	"CDamageAccountPanel"
 	{
@@ -315,7 +319,7 @@
 	{
 		"ControlName"		"CCurrencyStatusPanel"
 		"fieldName"		"CurrencyStatusPanel"
-		"xpos"		"0"
+		"xpos"		"196"
 		"ypos"		"r100"
 		"wide"		"100"
 		"tall"		"100"
@@ -517,10 +521,11 @@
 		"tall"		"480"
 		"zpos"		"2"
 		"xpos"		"130"
-		"ypos"		"r61"
+		"ypos"		"312"
 		"TextFont"		"Default"
 		"ItemFont"		"Default"
 		"ItemFontPulsing"		"Default"
+		"ypos_minmode"		"366"
 	}
 	"HudCloseCaption"
 	{
@@ -657,7 +662,7 @@
 		"xpos"		"r210" [$X360]
 		"ypos"		"0" [$X360]
 		"wide"		"145"
-		"tall"		"400"
+		"tall"		"290"
 		"item_wide"		"135"
 		"show_avatar"		"0"
 		"show_dead_icon"		"1"
@@ -770,6 +775,7 @@
 		"ypos"		"250"
 		"wide"		"450"
 		"tall"		"218"
+		"zpos"		"4"
 	}
 	"PVEWinPanel"
 	{
@@ -780,6 +786,7 @@
 		"ypos"		"255"
 		"wide"		"300"
 		"tall"		"215"
+		"zpos"		"4"
 	}
 	"StatPanel"
 	{

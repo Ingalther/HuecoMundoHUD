@@ -501,14 +501,15 @@
 			"labelText"		"#Store_Case_Label"
 			"textAlignment"		"west"
 			"xpos"		"0"
-			"ypos"		"0"
+			"ypos"		"-2"
 			"zpos"		"0"
 			"wide"		"200"
-			"tall"		"20"
+			"tall"		"24"
 			"autoresize"		"1"
 			"pinCorner"		"0"
 			"visible"		"0"
 			"enabled"		"1"
+			"mouseinputenabled"		"0"
 		}
 		"KeyLabel"
 		{
@@ -518,14 +519,15 @@
 			"labelText"		"#Store_Key_Label"
 			"textAlignment"		"west"
 			"xpos"		"0"
-			"ypos"		"70"
+			"ypos"		"68"
 			"zpos"		"0"
 			"wide"		"200"
-			"tall"		"20"
+			"tall"		"24"
 			"autoresize"		"1"
 			"pinCorner"		"0"
 			"visible"		"0"
 			"enabled"		"1"
+			"mouseinputenabled"		"0"
 		}
 		"TauntLabel"
 		{
@@ -535,14 +537,15 @@
 			"labelText"		"#Store_Taunt_Label"
 			"textAlignment"		"west"
 			"xpos"		"0"
-			"ypos"		"140"
+			"ypos"		"138"
 			"zpos"		"0"
 			"wide"		"200"
-			"tall"		"20"
+			"tall"		"24"
 			"autoresize"		"1"
 			"pinCorner"		"0"
 			"visible"		"0"
 			"enabled"		"1"
+			"mouseinputenabled"		"0"
 		}
 	}
 }

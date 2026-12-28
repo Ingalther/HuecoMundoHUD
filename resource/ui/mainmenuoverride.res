@@ -961,7 +961,7 @@
 			"defaultFgColor_override"		"208 209 209 255"
 			"defaultBgColor_override"		"40 41 41 255"
 			"armedFgColor_override"		"208 209 209 255"
-			"depressedFgColor_override"		"208 209 209 255"
+			"depressedFgColor_override"		"HM_Ink"
 			"fgcolor"		"208 209 209 255"
 		}
 		"MOTD_PrevButton"
@@ -2477,7 +2477,7 @@
 				"proportionaltoparent"		"1"
 				"Slider"
 				{
-					"fgcolor_override"		"TanDark"
+					"fgcolor_override"		"HM_GreyLow"
 				}
 				"UpButton"
 				{
@@ -2864,7 +2864,7 @@
 			"paintbackground"		"1"
 			"defaultFgColor_override"		"200 200 196 255"
 			"armedFgColor_override"		"255 255 255 255"
-			"depressedFgColor_override"		"226 226 220 255"
+			"depressedFgColor_override"		"HM_Ink"
 			"image_drawcolor"		"208 209 209 255"
 			"image_armedcolor"		"208 209 209 255"
 			"proportionaltoparent"		"1"
@@ -2926,7 +2926,7 @@
 			"paintbackground"		"1"
 			"defaultFgColor_override"		"200 200 196 255"
 			"armedFgColor_override"		"255 255 255 255"
-			"depressedFgColor_override"		"226 226 220 255"
+			"depressedFgColor_override"		"HM_Ink"
 			"image_drawcolor"		"208 209 209 255"
 			"image_armedcolor"		"208 209 209 255"
 			"proportionaltoparent"		"1"
@@ -2988,7 +2988,7 @@
 			"paintbackground"		"1"
 			"defaultFgColor_override"		"200 200 196 255"
 			"armedFgColor_override"		"255 255 255 255"
-			"depressedFgColor_override"		"226 226 220 255"
+			"depressedFgColor_override"		"HM_Ink"
 			"image_drawcolor"		"208 209 209 255"
 			"image_armedcolor"		"208 209 209 255"
 			"proportionaltoparent"		"1"
@@ -3050,7 +3050,7 @@
 			"paintbackground"		"1"
 			"defaultFgColor_override"		"200 200 196 255"
 			"armedFgColor_override"		"255 255 255 255"
-			"depressedFgColor_override"		"226 226 220 255"
+			"depressedFgColor_override"		"HM_Ink"
 			"image_drawcolor"		"208 209 209 255"
 			"image_armedcolor"		"208 209 209 255"
 			"proportionaltoparent"		"1"

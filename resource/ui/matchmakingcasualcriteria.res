@@ -184,7 +184,7 @@
 			"labeltext"		"%selected_maps_count%"
 			"textAlignment"		"west"
 			"font"		"HudFontSmallest"
-			"fgcolor_override"		"TanDark"
+			"fgcolor_override"		"HM_GreyLow"
 			"mouseinputenabled"		"1"
 		}
 		"QueueEstimation"
@@ -245,7 +245,7 @@
 				"proportionaltoparent"		"1"
 				"Slider"
 				{
-					"fgcolor_override"		"TanDark"
+					"fgcolor_override"		"HM_GreyLow"
 				}
 				"UpButton"
 				{

@@ -67,10 +67,10 @@
 		"fieldName"		"TitleLabel"
 		"font"		"HudFontGiantBold"
 		"xpos"		"31"
-		"ypos"		"8"
+		"ypos"		"5"
 		"zpos"		"2"
 		"wide"		"300"
-		"tall"		"38"
+		"tall"		"44"
 		"autoResize"		"0"
 		"pinCorner"		"0"
 		"visible"		"1"
@@ -80,6 +80,7 @@
 		"dulltext"		"0"
 		"brighttext"		"0"
 		"fgcolor"		"0 255 0 255"
+		"mouseinputenabled"		"0"
 	}
 	"CancelLabel"
 	{

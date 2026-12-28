@@ -583,10 +583,11 @@
 				"labelText"		"#TF_Matchmaking_Party"
 				"textAlignment"		"west"
 				"xpos"		"5"
-				"ypos"		"5"
+				"ypos"		"3"
 				"zpos"		"0"
 				"wide"		"120"
-				"tall"		"20"
+				"tall"		"24"
+				"mouseinputenabled"		"0"
 			}
 			"InviteButton"
 			{

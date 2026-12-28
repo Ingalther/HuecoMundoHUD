@@ -207,7 +207,7 @@
 					"paintbackground"		"1"
 					"defaultFgColor_override"		"TanLight"
 					"armedFgColor_override"		"TanLight"
-					"depressedFgColor_override"		"TanLight"
+					"depressedFgColor_override"		"HM_Ink"
 					"proportionaltoparent"		"1"
 					"fgcolor"		"TanLight"
 				}

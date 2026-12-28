@@ -70,7 +70,7 @@
 			"mouseinputenabled"		"1"
 			"Slider"
 			{
-				"fgcolor_override"		"TanDark"
+				"fgcolor_override"		"HM_GreyLow"
 				"mouseinputenabled"		"1"
 			}
 			"UpButton"

@@ -34,15 +34,15 @@
 		"ControlName"		"Label"
 		"fieldName"		"Title"
 		"xpos"		"13"
-		"ypos"		"20"
+		"ypos"		"18"
 		"zpos"		"99"
 		"wide"		"f0"
-		"tall"		"20"
+		"tall"		"24"
 		"proportionaltoparent"		"1"
 		"labeltext"		"#TF_MM_OpenSettings"
 		"textAlignment"		"west"
 		"font"		"HudFontMediumBold"
-		"fgcolor_override"		"TanDark"
+		"fgcolor_override"		"HM_GreyLow"
 		"mouseinputenabled"		"0"
 	}
 	"InviteModeLabel"
@@ -59,7 +59,7 @@
 		"textAlignment"		"west"
 		"font"		"HudFontSmallestBold"
 		"smallcheckimage"		"1"
-		"fgcolor_override"		"TanDark"
+		"fgcolor_override"		"HM_GreyLow"
 		"sound_depressed"		"UI/buttonclickrelease.wav"
 		"button_activation_type"		"1"
 	}
@@ -135,7 +135,7 @@
 		"smallcheckimage"		"1"
 		"sound_depressed"		"UI/buttonclickrelease.wav"
 		"button_activation_type"		"1"
-		"fgcolor_override"		"TanDark"
+		"fgcolor_override"		"HM_GreyLow"
 	}
 	"CustomPingCheckButton"
 	{
@@ -266,7 +266,7 @@
 				"proportionaltoparent"		"1"
 				"Slider"
 				{
-					"fgcolor_override"		"TanDark"
+					"fgcolor_override"		"HM_GreyLow"
 				}
 				"UpButton"
 				{

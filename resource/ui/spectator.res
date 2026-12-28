@@ -148,7 +148,7 @@
 		"ControlName"		"CExLabel"
 		"fieldName"		"SwitchCamModeKeyLabel"
 		"xpos"		"5" [$WIN32]
-		"ypos"		"r110"
+		"ypos"		"r126"
 		"xpos"		"53" [$X360]
 		"wide"		"60" [$WIN32]
 		"wide"		"60" [$X360]
@@ -167,7 +167,7 @@
 		"ControlName"		"CExLabel"
 		"fieldName"		"SwitchCamModeLabel"
 		"xpos"		"80" [$WIN32]
-		"ypos"		"r110"
+		"ypos"		"r126"
 		"xpos"		"128" [$X360]
 		"wide"		"125" [$WIN32]
 		"wide"		"95" [$X360]
@@ -186,7 +186,7 @@
 		"ControlName"		"CExLabel"
 		"fieldName"		"CycleTargetFwdKeyLabel"
 		"xpos"		"5" [$WIN32]
-		"ypos"		"r100"
+		"ypos"		"r116"
 		"xpos"		"53" [$X360]
 		"wide"		"60" [$WIN32]
 		"wide"		"60" [$X360]
@@ -205,7 +205,7 @@
 		"ControlName"		"CExLabel"
 		"fieldName"		"CycleTargetFwdLabel"
 		"xpos"		"80" [$WIN32]
-		"ypos"		"r100"
+		"ypos"		"r116"
 		"xpos"		"128" [$X360]
 		"wide"		"125" [$WIN32]
 		"wide"		"95" [$X360]
@@ -224,7 +224,7 @@
 		"ControlName"		"CExLabel"
 		"fieldName"		"CycleTargetRevKeyLabel"
 		"xpos"		"5" [$WIN32]
-		"ypos"		"r90"
+		"ypos"		"r106"
 		"xpos"		"53" [$X360]
 		"wide"		"60" [$WIN32]
 		"wide"		"60" [$X360]
@@ -243,7 +243,7 @@
 		"ControlName"		"CExLabel"
 		"fieldName"		"CycleTargetRevLabel"
 		"xpos"		"80" [$WIN32]
-		"ypos"		"r90"
+		"ypos"		"r106"
 		"xpos"		"128" [$X360]
 		"wide"		"125" [$WIN32]
 		"wide"		"95" [$X360]
@@ -261,16 +261,16 @@
 	{
 		"ControlName"		"CExLabel"
 		"fieldName"		"TipLabel"
-		"xpos"		"15"
+		"xpos"		"10"
 		"xpos_hidef"		"60"
 		"xpos_lodef"		"45"
-		"ypos"		"r67"
+		"ypos"		"r83"
 		"ypos_lodef"		"28"
 		"ypos_hidef"		"35"
-		"wide"		"145"
+		"wide"		"140"
 		"wide_hidef"		"230"
 		"wide_lodef"		"240"
-		"tall"		"64"
+		"tall"		"80"
 		"tall_hidef"		"70"
 		"tall_lodef"		"70"
 		"autoResize"		"0"

@@ -526,11 +526,14 @@
 				"mouseinputenabled"		"1"
 				"keyboardinputenabled"		"0"
 				"actionsignallevel"		"3"
-				"armedBgColor_override"		"CreditsGreen"
+				"armedBgColor_override"		"38 160 108 255"
 				"defaultBgColor_override"		"SaleGreen"
 				"sound_depressed"		"UI/buttonclick.wav"
 				"sound_released"		"UI/buttonclickrelease.wav"
 				"disabledfgcolor2_override"		"0 0 0 255"
+				"armedFgColor_override"		"HM_Ink"
+				"depressedBgColor_override"		"HM_Emerald"
+				"depressedFgColor_override"		"HM_Ink"
 			}
 		}
 		"QuitButton"
