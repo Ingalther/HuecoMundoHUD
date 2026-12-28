@@ -13,6 +13,7 @@ tf/custom, or the installed copy) to it, file by file:
   - the HUD's old files are moved aside, not deleted, until every new one is in place: when one cannot be replaced
     (a program holds it open, the disk is full) all of them go back and Stopped says so.
 """
+import contextlib
 import errno
 import filecmp
 import os
@@ -94,6 +95,17 @@ def delete_tree(path, must=False):
         shutil.rmtree(path, ignore_errors=True)
     if must and os.path.lexists(path):
         raise OSError(f'{path} could not be deleted (a program has a file in it open)')
+
+
+@contextlib.contextmanager
+def temp_folder(prefix):
+    """A folder of the build's own among the system's temporary ones, gone afterwards, also when the build stopped. What
+    an antivirus scan holds open in it stays there: no reason for an update to fail."""
+    path = tempfile.mkdtemp(prefix=prefix)
+    try:
+        yield path
+    finally:
+        delete_tree(path)
 
 
 # ------------------------------------------------------------------ whose a file is

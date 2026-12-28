@@ -12,11 +12,11 @@ re-skinned through the scheme and patched where the layout changes. Only files t
 """
 import colorsys
 import copy
+import errno
 import os
 import re
 import shutil
 import sys
-import tempfile
 
 import kv
 import linux_fonts
@@ -2599,8 +2599,9 @@ def main():
                            'Nothing was changed.')
     install = '--install' in sys.argv
     if not os.path.isfile(os.path.join(vpk.TF, 'tf2_misc_dir.vpk')):  # update.bat shows this and stops
-        raise safe.Stopped(f"TF2's game files are not in {vpk.TF}\n"
-                           f'Put this HUD folder into {CUSTOM_HINT} and run {safe.UPDATER} from there.')
+        raise safe.Stopped(f"TF2's game files are not in {vpk.TF}\n" + (
+            'Let Steam finish installing or updating TF2, then run the update again.' if IN_CUSTOM else
+            f'Put this HUD folder into {CUSTOM_HINT} and run {safe.UPDATER} from there.'))
     held = safe.lock(PROJECT)
     if install:
         install_target()   # stops here, before anything is made, when the HUD cannot go where it should
@@ -2609,6 +2610,13 @@ def main():
     try:
         build_hud()
         put_in_place(OUT, install)
+    except vpk.Damaged as e:
+        raise safe.Stopped(f"one of TF2's game files is not whole ({e}).\nLet Steam finish updating TF2, or have it check "
+                           'them (TF2 > Properties > Installed Files), then run the update again.') from e
+    except OSError as e:
+        if e.errno != errno.ENOSPC:
+            raise
+        raise safe.Stopped('the disk is full. Make some room on it, then run the update again.') from e
     finally:
         safe.delete_tree(os.path.join(PROJECT, safe.TMP))
         if held:
@@ -2631,12 +2639,21 @@ def build_hud():
     if px:
         print(f'  screen: {px[0]}x{px[1]}' + (f' (narrow: the health card stands further left; after changing the resolution '
                                               f'run {safe.UPDATER} again)' if LAYOUTS[False]['player_x'] != PLAYER_X else ''))
-    work = tempfile.mkdtemp(prefix='hm_stock_')
+    with safe.temp_folder('hm_stock_') as work:
+        build_files(work)
+    redirect_objective_materials()
+
+
+def build_files(work):
+    """TF2's own files into work, the HUD made of them into OUT."""
     vpk.extract('../hl2/hl2_misc', ['resource/ui/basechat.res'], work)
     n = vpk.extract('tf2_misc', ['resource/*.res', 'resource/ui/*.res', 'resource/ui/*/*.res',
                                  'resource/ui/*/*/*.res', 'resource/ui/*/*/*/*.res', 'scripts/hudlayout.res',
                                  'scripts/hudanimations_manifest.txt'], work)
     print(f'extracted {n} stock files')
+    if vpk.CHANGED:
+        warn(f"{len(vpk.CHANGED)} of TF2's own files are not as it shipped them, e.g. {vpk.CHANGED[0]}: a mod changed them, "
+             'or Steam was still updating TF2 (then let it finish and run the update again)')
     # The artwork is drawn with Windows fonts (Bahnschrift, Constantia...). Without them (Linux) the pictures the
     # repository ships stay as they are (the same ones a Windows build draws): materials/ is kept, not redrawn.
     import art
@@ -2790,8 +2807,6 @@ def build_hud():
         build_art.build(OUT, portraits=pdir)
     else:
         print("  artwork: Windows fonts not found, keeping the HUD's own pictures")
-    redirect_objective_materials()
-    shutil.rmtree(work, ignore_errors=True)
 
 
 def linux_texts(root):
@@ -2913,7 +2928,7 @@ def put_in_place(new, install):
     dst = install_target()
     if dst != PROJECT:
         # the project's own copy is the source: only the HUD's files in it, not the player's
-        with tempfile.TemporaryDirectory(prefix='hud_copy_') as tmp:
+        with safe.temp_folder('hud_copy_') as tmp:
             have = safe.owned(PROJECT)
             for rel in safe.files_in(PROJECT, HUD_PARTS) + ['README.txt', 'LICENSE.txt']:
                 src = os.path.join(PROJECT, *rel.split('/'))

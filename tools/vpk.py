@@ -3,6 +3,7 @@ import os
 import re
 import struct
 import sys
+import zlib
 
 
 def _linux_steam_roots():
@@ -97,9 +98,16 @@ def screen_units():
     return 480 * w / h, (w, h)
 
 
+class Damaged(Exception):
+    """One of TF2's own files is not whole: Steam is at work on them, or a disk error."""
+
+
+CHANGED = []       # files whose content is not what the VPK's directory says: patched by a mod, or an update halfway
+
+
 def read_vpk(dirpath):
-    f = open(dirpath, 'rb')
-    data = f.read()
+    with open(dirpath, 'rb') as f:
+        data = f.read()
     sig, ver, tree = struct.unpack_from('<III', data, 0)
     hdr = 12 if ver == 1 else 28
     p = hdr
@@ -129,28 +137,39 @@ def read_vpk(dirpath):
                 preload = data[p:p + pre]
                 p += pre
                 full = (path + '/' if path != ' ' else '') + name + '.' + ext
-                entries[full.lower()] = (pre, preload, arch, off, ln)
+                entries[full.lower()] = (crc, preload, arch, off, ln)
     return entries, data, hdr + tree
 
 
 def extract(vpkname, patterns, out):
     d = os.path.join(TF, vpkname + '_dir.vpk')
-    entries, data, dataoff = read_vpk(d)
+    try:
+        entries, data, dataoff = read_vpk(d)
+    except (OSError, ValueError, struct.error) as e:
+        raise Damaged(f'{os.path.normpath(d)}: {e}') from e
     n = 0
-    for k, (pre, preload, arch, off, ln) in entries.items():
+    for k, (crc, preload, arch, off, ln) in entries.items():
         if not any(fnmatch.fnmatch(k, pat) for pat in patterns):
             continue
         if arch == 0x7fff:
             body = data[dataoff + off: dataoff + off + ln]
         elif ln:
-            with open(os.path.join(TF, '%s_%03d.vpk' % (vpkname, arch)), 'rb') as a:
-                a.seek(off)
-                body = a.read(ln)
+            try:
+                with open(os.path.join(TF, '%s_%03d.vpk' % (vpkname, arch)), 'rb') as a:
+                    a.seek(off)
+                    body = a.read(ln)
+            except OSError as e:
+                raise Damaged(str(e)) from e
         else:
             body = b''
+        if len(body) != ln:
+            raise Damaged(f'{k} in {os.path.normpath(d)} is cut short')
+        if zlib.crc32(preload + body) != crc:
+            CHANGED.append(k)
         o = os.path.join(out, k)
         os.makedirs(os.path.dirname(o), exist_ok=True)
-        open(o, 'wb').write(preload + body)
+        with open(o, 'wb') as f:
+            f.write(preload + body)
         n += 1
     return n
 
