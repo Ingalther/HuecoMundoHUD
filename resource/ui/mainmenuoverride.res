@@ -754,7 +754,7 @@
 		{
 			"ControlName"		"CExImageButton"
 			"fieldName"		"MOTD_CloseButton"
-			"xpos"		"610"
+			"xpos"		"604"
 			"ypos"		"14"
 			"zpos"		"10"
 			"wide"		"14"

@@ -263,7 +263,8 @@ def hud_settings_popup(motd):
     for e in motd:
         if isinstance(e[1], list) and e[0].startswith('MOTD_') and e[0] != 'MOTD_CloseButton':
             kv.setmany(e[1], xpos=OFF, visible=0)
-    kv.setmany(kv.find(motd, 'MOTD_CloseButton'), xpos=POPUP_W - 30, ypos=14, zpos=10, wide=14, tall=14)
+    # over the end of the contents: a 5:4 screen is 600 units wide, the window's outer 20 are off it on both sides
+    kv.setmany(kv.find(motd, 'MOTD_CloseButton'), xpos=POPUP_W - 36, ypos=14, zpos=10, wide=14, tall=14)
     add(motd, 'HM_PopupBG', image('HM_PopupBG', 0, 0, POPUP_W, POPUP_H, T + 'popup', z=-1))
     add(motd, 'HM_PopupTitle', {'ControlName': 'CExLabel', 'fieldName': 'HM_PopupTitle', 'xpos': 22, 'ypos': 12,
                                 'zpos': 2, 'wide': 250, 'tall': 24, 'visible': 1, 'enabled': 1,
