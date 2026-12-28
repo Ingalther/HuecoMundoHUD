@@ -257,7 +257,7 @@
 					"enabled"		"1"
 					"if_large"
 					{
-						"ypos"		"43"
+						"ypos"		"40"
 					}
 					"mouseinputenabled"		"0"
 				}
@@ -280,7 +280,7 @@
 					"enabled"		"1"
 					"if_large"
 					{
-						"ypos"		"44"
+						"ypos"		"41"
 					}
 					"mouseinputenabled"		"0"
 				}
@@ -513,7 +513,7 @@
 					"enabled"		"1"
 					"if_large"
 					{
-						"ypos"		"43"
+						"ypos"		"40"
 					}
 					"mouseinputenabled"		"0"
 				}
@@ -536,7 +536,7 @@
 					"enabled"		"1"
 					"if_large"
 					{
-						"ypos"		"44"
+						"ypos"		"41"
 					}
 					"mouseinputenabled"		"0"
 				}
